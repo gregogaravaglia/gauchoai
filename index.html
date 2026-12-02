@@ -149,7 +149,7 @@ label{display:grid;gap:4px;font-size:13px;color:var(--soft)}
 .chips span{background:var(--tag);color:var(--tagink);border-radius:6px 6px 10px 10px;padding:2px 10px;font-weight:600;font-size:14px}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .q{flex:1 1 180px;max-width:260px}
-.scroll{overflow-x:auto}
+.scroll{overflow-x:auto;position:relative}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th{text-align:left;font-weight:600;font-size:13px;color:var(--soft);padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
 td{padding:4px;border-bottom:1px solid var(--line);vertical-align:middle}
@@ -197,133 +197,304 @@ td select.r-preñada{color:var(--ok);font-weight:600}td select.r-vacía{color:va
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}.cost{grid-template-columns:repeat(3,minmax(0,1fr))}.costout{grid-column:1/-1}.rounds{max-height:200px}}
 @media(max-width:600px){.top{flex-direction:column}.hero{grid-template-columns:minmax(0,1fr)}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;padding-top:10px;font-size:13px;color:var(--soft)}.meta,.cost{grid-template-columns:minmax(0,1fr)}.colx span:nth-child(even){visibility:hidden}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ===== v2 layout: app shell with tabs ===== */
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body{padding-bottom:24px}
+.topbar{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:10px;padding:10px max(4vw,14px);padding-top:max(10px,env(safe-area-inset-top));background:var(--grad);color:#fff;min-height:62px}
+.brandbtn{background:none;border:0;color:#fff;cursor:pointer;padding:4px 0;flex:none}
+.brand.sm{font-size:27px;line-height:1;margin:0}
+.estchip{min-width:0;display:flex;align-items:center;gap:8px;background:#ffffff1a;border:1px solid #ffffff33;color:#fff;border-radius:999px;padding:6px 8px 6px 14px;min-height:40px;cursor:pointer;max-width:320px}
+.estchip:hover{background:#ffffff2a}
+.estchip .estn{font:500 16px/1.15 'Bodoni Moda',Didot,Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-r{display:flex;gap:6px;margin-left:auto;flex:none}
+.iconbtn{width:42px;height:42px;border-radius:12px;border:1px solid #ffffff33;background:#ffffff14;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.iconbtn:hover{background:#ffffff2a}
+.iconbtn b{font:700 21px/1 'Bodoni Moda',Georgia,serif}
+.flagbtn svg{width:26px;height:17px;border-radius:2px;display:block}
+.langwrap{position:relative}
+.langwrap .lang{position:absolute;right:0;top:50px;z-index:30;background:#06200f;border-color:#ffffff33;box-shadow:0 14px 40px -12px #000c}
+.tabs{display:flex;gap:4px;position:sticky;top:62px;z-index:14;background:var(--paper);border-bottom:1px solid var(--line);padding:0 max(4vw,14px)}
+.tab{display:flex;align-items:center;gap:8px;border:0;background:none;color:var(--soft);font-weight:500;padding:14px 14px 12px;min-height:50px;cursor:pointer;border-bottom:3px solid transparent;font-size:15px}
+.tab:hover{color:var(--ink)}
+.tab[aria-current=page]{color:var(--field);border-bottom-color:var(--field);font-weight:600}
+.ti{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tabs.bottom{display:none}
+main#work{display:block;max-width:1180px;margin:0 auto;padding:18px max(4vw,14px) 32px}
+.view{display:grid;gap:16px;align-content:start;grid-template-columns:minmax(0,1fr)}.view>*{min-width:0}.tblwrap{max-width:100%}
+.card.pad{padding:clamp(14px,2.4vw,24px);display:grid;gap:12px;align-content:start}
+.card h2{font-size:24px}
+.hello{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:4px 16px}
+.hello h1{font:500 clamp(30px,5vw,46px)/1.05 'Bodoni Moda',Didot,Georgia,serif;margin:0;color:var(--ink)}
+.hello .note{margin:0}
+.eyebrow{margin:0 0 4px;font-size:14px;color:var(--soft)}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.qa{display:grid;gap:2px;justify-items:start;align-content:start;text-align:left;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--paper);cursor:pointer;min-height:104px;color:var(--ink);box-shadow:0 1px 0 #0000000a}
+.qa:hover{border-color:var(--field)}
+.qa svg{color:var(--field);margin-bottom:8px}
+.qa b{font-size:16px;line-height:1.2}.qa small{color:var(--soft);font-size:13px;line-height:1.3}
+#qa-iatf{background:var(--grad);color:#fff;border:0}#qa-iatf svg{color:#fff}#qa-iatf small{color:#cfe3d4}#qa-iatf svg circle{fill:#05461a}
+.agenda{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.agenda li{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;background:var(--bg)}
+.agenda .dot{width:10px;height:10px;border-radius:50%;flex:none;align-self:flex-start;margin-top:7px}
+.agenda .txt{flex:1;min-width:0}
+.agenda .when{display:block;font-size:13px;color:var(--soft)}
+.agenda .btn{min-height:38px;padding:0 12px}
+footer.by{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--grad);border-radius:14px;padding:14px;color:#cfe3d4;font-size:13px;margin:0}
+.roundbar{display:flex;gap:8px;align-items:stretch;overflow-x:auto;padding:2px 0 4px;scroll-snap-type:x proximity}
+.roundbar .rounds{display:flex;gap:8px;max-height:none;overflow:visible;flex-wrap:nowrap}
+.roundbar .rounds li{flex:none;scroll-snap-align:start}
+.roundbar .rounds button{min-width:180px;max-width:240px;background:var(--paper);border:1px solid var(--line);height:100%}
+.chipbtn{flex:none;border:1.5px dashed var(--field);color:var(--field);background:none;border-radius:12px;min-height:58px;padding:0 16px;font-weight:600;cursor:pointer;white-space:nowrap}
+.chipbtn:hover{background:var(--hover)}
+.meta{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr)}
+#authors{margin:0}#authors:empty{display:none}
+.loadcard .steps{display:grid;grid-template-columns:1fr 1fr;justify-self:stretch}
+.loadcard .steps button{text-align:center}
+.loadrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
+.btn.big{min-height:58px;font-size:17px;padding:0 22px;gap:10px}
+.drop{padding:10px 18px;min-height:58px}
+.drop strong{font-size:16px}
+.tools.small{gap:0 18px}
+.tools.small .linkbtn{font-size:15px;min-height:40px;padding:4px 0}
+.listhead{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.listhead h2{display:flex;align-items:center;gap:8px}
+.cnt.dark{background:var(--field);color:#fff;font:600 13px/1.6 Archivo,sans-serif}
+.q{max-width:300px}
+.miniksp{display:flex;gap:6px;flex-wrap:wrap}.miniksp:empty{display:none}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600;white-space:nowrap;background:var(--hover);color:var(--soft)}
+.pill.r-preñada{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.pill.r-vacía{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.pill.warnp{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+.cards{display:none}
+.acard{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--paper);min-height:62px}
+.acard.uns{border-color:var(--warn);box-shadow:inset 3px 0 0 var(--warn)}
+.acard .open{display:flex;align-items:center;gap:10px;flex:1;min-width:0;background:none;border:0;padding:0;text-align:left;cursor:pointer;color:inherit;min-height:44px}
+.tg{background:var(--tag);color:var(--tagink);font-weight:700;border-radius:6px 6px 12px 12px;padding:6px 8px;min-width:78px;text-align:center;font-size:15px;white-space:nowrap;flex:none}
+.tg.dup{box-shadow:0 0 0 2px var(--bad)}
+.ai{flex:1;min-width:0}.ai b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai small{color:var(--soft);font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv{display:flex;gap:4px;flex:none}
+.pv button{width:48px;height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:700;cursor:pointer;color:var(--soft);font-size:16px}
+.pv button.on.p{background:var(--ok);color:#fff;border-color:var(--ok)}
+.pv button.on.v{background:var(--bad);color:#fff;border-color:var(--bad)}
+.chev{color:var(--soft);font-size:22px;flex:none;padding:0 4px}
+.legend{margin:0}
+.tools.foot{justify-content:space-between;border-top:1px solid var(--line);padding-top:12px}
+#tbl{min-width:1140px}
+#tbl select{min-width:118px}#tbl input[type=date]{min-width:150px}
+#tbl [data-f=bull]{min-width:170px}#tbl [data-f=technician]{min-width:130px}#tbl [data-f=notes]{min-width:190px}
+#tbl td input.tag{min-width:104px}
+.rephead{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}.rephead .note{margin:0}
+.hero .stack100{margin-top:14px}
+.stackg{display:grid;gap:14px}
+.rlist{display:grid;gap:8px}
+.ficha{border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.ficha summary{display:flex;align-items:center;gap:10px;padding:8px 10px;cursor:pointer;list-style:none;min-height:60px}
+.ficha summary::-webkit-details-marker{display:none}
+.ficha[open] summary{border-bottom:1px solid var(--line)}
+.ficha table{font-size:14px;margin:4px 0}
+.ficha .fbody{padding:6px 10px 10px;overflow-x:auto}
+.filt{gap:6px}
+.filt button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;min-height:38px;cursor:pointer;font-size:14px;color:var(--ink)}
+.filt button[aria-pressed=true]{background:var(--field);color:#fff;border-color:var(--field)}
+.filt button span{opacity:.75;margin-left:4px}
+.rainform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr) minmax(0,1.4fr) auto;gap:10px;align-items:end}
+.rainform input,.lot input,.lot select{border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;background:var(--bg);font-size:16px;color:var(--ink);width:100%}
+.rainlist{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+.rainlist li{display:flex;align-items:center;gap:12px;padding:6px 4px;border-bottom:1px solid var(--line);font-size:15px}
+.rainlist b{min-width:70px;font-variant-numeric:tabular-nums}
+.rainlist span{flex:1;color:var(--soft)}
+.lot{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end;padding:12px;border-radius:12px;background:var(--bg)}
+.lot label{font-size:12px}
+.lot .notes{grid-column:1/-2}
+.sheet .seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg3 button{min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer;color:var(--ink);font-size:15px}
+.seg3 button.on{background:var(--hover);border-color:var(--ink)}
+.seg3 button.on.r-preñada{background:var(--ok);border-color:var(--ok);color:#fff}
+.seg3 button.on.r-vacía{background:var(--bad);border-color:var(--bad);color:#fff}
+.edhead{display:flex;align-items:center;gap:12px;padding-right:44px}.edhead .tg{font-size:20px;padding:8px 14px}
+.no-ver_rondas #hist-card{display:none!important}
+@media(max-width:899px){
+  body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+  .tabs:not(.bottom){display:none}
+  .tabs.bottom{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;top:auto;z-index:16;padding:4px 4px calc(4px + env(safe-area-inset-bottom));border-top:1px solid var(--line);border-bottom:0;box-shadow:0 -8px 24px -18px #0006}
+  .tabs.bottom .tab{flex-direction:column;gap:3px;padding:6px 2px;font-size:11.5px;min-height:56px;border:0;border-radius:12px;justify-content:center}
+  .tabs.bottom .tab[aria-current=page]{background:var(--hover)}
+  .tabs.bottom .ti{width:24px;height:24px}
+  .cards{display:grid;gap:8px}.tblwrap{display:none}
+  .quick{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .meta{grid-template-columns:repeat(2,minmax(0,1fr))}.meta .m-wide,.meta .m-ranch{grid-column:1/-1}
+  .rainform{grid-template-columns:repeat(2,minmax(0,1fr))}.rainform label:nth-child(3),.rainform button{grid-column:1/-1}
+  .lot{grid-template-columns:repeat(2,minmax(0,1fr))}.lot .lname,.lot .notes{grid-column:1/-1}
+  .estchip{max-width:none;flex:1}
+  .brand.sm{font-size:23px}
+}
+@media(max-width:600px){
+  .loadrow{grid-template-columns:minmax(0,1fr)}
+  .drop{display:none}
+  main#work{padding-top:14px}
+  .hero{gap:14px}
+  .q{max-width:none;flex:1 1 100%}
+}
+@media(max-width:600px){
+.bt thead{display:none}.bt,.bt tbody{display:block}
+.bt tr{display:grid!important;grid-template-columns:1fr auto auto;gap:4px 10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.bt td{padding:0!important;border:0!important;display:block!important}.bt td::before{display:none!important}
+.bt td:nth-child(1){grid-column:1}.bt td:nth-child(2){grid-column:2;color:var(--soft)}.bt td:nth-child(3){grid-column:3;font-size:18px}
+.bt td:nth-child(4){grid-column:1/-1}.bt td:nth-child(4) .ci{min-width:0}
+.bt td:nth-child(5){display:none!important}
+.bt td:nth-child(6){grid-column:1/-1;display:flex!important;align-items:center;gap:8px}
+.bt td:nth-child(6)::after{content:attr(data-l);order:-1;font-size:13px;color:var(--soft)}
+.bt .refin{width:80px}.bt .warnsm{display:block}
+}
+#m-edit .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.edfoot{position:sticky;bottom:calc(-1*clamp(18px,3vw,28px));background:var(--paper);margin:0 calc(-1*clamp(18px,3vw,28px)) calc(-1*clamp(18px,3vw,28px));padding:12px clamp(18px,3vw,28px) calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+@media(max-width:899px){.lot{position:relative;padding-top:8px}.lot .del{position:absolute;top:4px;right:4px}.lot .lname{padding-right:40px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header class="band">
-  <div class="top">
-    <div>
-      <div class="brand" aria-label="GauchoAI"><b>Gaucho</b><span>AI</span></div>
-      <h1 data-i="title">Libreta de IATF</h1>
-      <p data-i="sub">Sacá una foto de la planilla de inseminación y la pasamos en limpio. Cuando llega el tacto, subís esa planilla y se arma solo el informe de preñez.</p>
-      <div class="by"><span data-i="by">Un producto de</span><img class="logo" src="logo.png" alt="Livestock · Servicios agroganaderos" width="900" height="189"></div>
-    </div>
-    <div class="hdr-r"><button class="helpbtn" id="help"><b>?</b><span data-i="help">Ayuda</span></button>
-    <div class="lang" role="group" aria-label="Idioma / Language / Idioma">
-      <button id="l-es" aria-pressed="true" title="Español"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#74acdf"/><rect y="6.67" width="30" height="6.66" fill="#fff"/><circle cx="15" cy="10" r="2.3" fill="#f6b40e" stroke="#85340a" stroke-width=".4"/></svg><span>ES</span></button><button id="l-en" aria-pressed="false" title="English"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><g fill="#b22234"><rect y="0.00" width="30" height="1.54"/><rect y="3.08" width="30" height="1.54"/><rect y="6.15" width="30" height="1.54"/><rect y="9.23" width="30" height="1.54"/><rect y="12.31" width="30" height="1.54"/><rect y="15.38" width="30" height="1.54"/><rect y="18.46" width="30" height="1.54"/></g><rect width="13" height="10.77" fill="#3c3b6e"/><g fill="#fff"><circle cx="1.60" cy="1.50" r=".45"/><circle cx="4.05" cy="1.50" r=".45"/><circle cx="6.50" cy="1.50" r=".45"/><circle cx="8.95" cy="1.50" r=".45"/><circle cx="11.40" cy="1.50" r=".45"/><circle cx="1.60" cy="4.10" r=".45"/><circle cx="4.05" cy="4.10" r=".45"/><circle cx="6.50" cy="4.10" r=".45"/><circle cx="8.95" cy="4.10" r=".45"/><circle cx="11.40" cy="4.10" r=".45"/><circle cx="1.60" cy="6.70" r=".45"/><circle cx="4.05" cy="6.70" r=".45"/><circle cx="6.50" cy="6.70" r=".45"/><circle cx="8.95" cy="6.70" r=".45"/><circle cx="11.40" cy="6.70" r=".45"/><circle cx="1.60" cy="9.30" r=".45"/><circle cx="4.05" cy="9.30" r=".45"/><circle cx="6.50" cy="9.30" r=".45"/><circle cx="8.95" cy="9.30" r=".45"/><circle cx="11.40" cy="9.30" r=".45"/></g></svg><span>EN</span></button><button id="l-pt" aria-pressed="false" title="Português"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><path d="M15 2.2 27.2 10 15 17.8 2.8 10z" fill="#ffdf00"/><circle cx="15" cy="10" r="4.3" fill="#002776"/><path d="M10.9 9.1c2.7-.6 5.6-.2 8 1.1" stroke="#fff" stroke-width=".7" fill="none"/></svg><span>PT</span></button>
-    </div></div>
+<header class="topbar">
+  <button class="brandbtn" id="gohome" aria-label="GauchoAI"><span class="brand sm"><b>Gaucho</b><span>AI</span></span></button>
+  <button class="estchip" id="teambtn"><span class="estn" id="estn"></span><span class="cnt" id="teamn"></span></button>
+  <div class="tb-r">
+    <button class="iconbtn" id="help" aria-label="Ayuda"><b>?</b><span class="sr" data-i="help">Ayuda</span></button>
+    <div class="langwrap"><button class="iconbtn flagbtn" id="langbtn" aria-haspopup="true" aria-expanded="false" aria-label="Idioma"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#74acdf"/><rect y="6.67" width="30" height="6.66" fill="#fff"/><circle cx="15" cy="10" r="2.3" fill="#f6b40e" stroke="#85340a" stroke-width=".4"/></svg></button>
+      <div class="lang" id="langpop" role="group" aria-label="Idioma / Language" hidden><button id="l-es" aria-pressed="true" title="Español"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#74acdf"/><rect y="6.67" width="30" height="6.66" fill="#fff"/><circle cx="15" cy="10" r="2.3" fill="#f6b40e" stroke="#85340a" stroke-width=".4"/></svg><span>ES</span></button><button id="l-en" aria-pressed="false" title="English"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><g fill="#b22234"><rect y="0.00" width="30" height="1.54"/><rect y="3.08" width="30" height="1.54"/><rect y="6.15" width="30" height="1.54"/><rect y="9.23" width="30" height="1.54"/><rect y="12.31" width="30" height="1.54"/><rect y="15.38" width="30" height="1.54"/><rect y="18.46" width="30" height="1.54"/></g><rect width="13" height="10.77" fill="#3c3b6e"/><g fill="#fff"><circle cx="1.60" cy="1.50" r=".45"/><circle cx="4.05" cy="1.50" r=".45"/><circle cx="6.50" cy="1.50" r=".45"/><circle cx="8.95" cy="1.50" r=".45"/><circle cx="11.40" cy="1.50" r=".45"/><circle cx="1.60" cy="4.10" r=".45"/><circle cx="4.05" cy="4.10" r=".45"/><circle cx="6.50" cy="4.10" r=".45"/><circle cx="8.95" cy="4.10" r=".45"/><circle cx="11.40" cy="4.10" r=".45"/><circle cx="1.60" cy="6.70" r=".45"/><circle cx="4.05" cy="6.70" r=".45"/><circle cx="6.50" cy="6.70" r=".45"/><circle cx="8.95" cy="6.70" r=".45"/><circle cx="11.40" cy="6.70" r=".45"/><circle cx="1.60" cy="9.30" r=".45"/><circle cx="4.05" cy="9.30" r=".45"/><circle cx="6.50" cy="9.30" r=".45"/><circle cx="8.95" cy="9.30" r=".45"/><circle cx="11.40" cy="9.30" r=".45"/></g></svg><span>EN</span></button><button id="l-pt" aria-pressed="false" title="Português"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><path d="M15 2.2 27.2 10 15 17.8 2.8 10z" fill="#ffdf00"/><circle cx="15" cy="10" r="4.3" fill="#002776"/><path d="M10.9 9.1c2.7-.6 5.6-.2 8 1.1" stroke="#fff" stroke-width=".7" fill="none"/></svg><span>PT</span></button></div></div>
   </div>
 </header>
-<main>
-  <aside class="card">
-    <div class="teamcard"><div class="estn" id="estn"></div><div class="note" id="whoami"></div><button class="btn" id="teambtn"><svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><circle cx="7" cy="5" r="3.2" fill="currentColor"/><path d="M1 15c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5z" fill="currentColor"/><circle cx="14.5" cy="5.5" r="2.6" fill="currentColor" opacity=".6"/><path d="M12.5 10c3 0 5.6 1.6 6.1 5h-4.4c-.3-2-1-3.5-1.7-5z" fill="currentColor" opacity=".6"/></svg><span data-i="team">Equipo</span><span class="cnt" id="teamn"></span></button></div>
-    <h2 data-i="rounds">Rondas</h2>
-    <ul class="rounds" id="rounds"></ul>
-    <button class="btn main edit-only" id="new" data-i="new">+ Nueva ronda</button>
-    <button class="btn" id="install" hidden><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v9M5 7l4 4 4-4M3 14h12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i="install">Instalar como app</span></button>
+<nav class="tabs" id="tabs" aria-label="Secciones"><button class="tab" data-tab="inicio" id="tab-inicio"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg><span data-i="tab-inicio">Inicio</span></button><button class="tab" data-tab="libreta" id="tab-libreta"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span data-i="tab-libreta">Libreta</span></button><button class="tab" data-tab="informe" id="tab-informe"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M10 20V5M15 20v-7M20 20V8"/></svg><span data-i="tab-informe">Informe</span></button><button class="tab" data-tab="rodeo" id="tab-rodeo"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9c1.5-3 4-4 8-4s6.5 1 8 4l-2 1c-.3 4-2.6 8-6 8s-5.7-4-6-8z"/><path d="M4 9 2.5 6.5M20 9l1.5-2.5"/><circle cx="9.5" cy="11" r=".6"/><circle cx="14.5" cy="11" r=".6"/></svg><span data-i="tab-rodeo">Rodeo</span></button><button class="tab" data-tab="campo" id="tab-campo"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 20c0-5 2-8 6-11M12 20V9M18 20c0-5-2-8-6-11"/><path d="M15.5 4.5c1.8.2 3 1.4 3 3.2-1.8-.2-3-1.4-3-3.2zM8.5 4.5c-1.8.2-3 1.4-3 3.2 1.8-.2 3-1.4 3-3.2z"/></svg><span data-i="tab-campo">Campo</span></button></nav>
+<main id="work">
+
+<section class="view" id="v-inicio" data-view="inicio">
+  <div class="hello">
+    <div><p class="eyebrow" id="whoami"></p><h1 id="hello-t">La Esperanza</h1></div>
     <p class="note" id="dbnote"></p>
-    <div class="tools export-only"><button class="btn" id="bk" data-i="backup">Copia de seguridad</button><label class="btn" for="bkin" style="display:inline-flex"><span data-i="restore">Restaurar copia</span></label><input type="file" id="bkin" accept=".json,application/json" hidden></div>
-    <div id="hist"></div>
-  </aside>
-  <section class="card work" id="work">
+  </div>
+  <div class="quick" id="quick">
+    <button class="qa edit-only" id="qa-iatf"><svg width="22" height="20" viewBox="0 0 20 18" aria-hidden="true"><rect x="1" y="4" width="18" height="13" rx="3" fill="currentColor"/><rect x="6" y="1" width="8" height="4" rx="1.5" fill="currentColor"/><circle cx="10" cy="10.5" r="3.6" fill="var(--field)"/></svg><b data-i="qa-iatf">Nueva IATF</b><small data-i="qa-iatf-s">Foto de la planilla</small></button>
+    <button class="qa edit-only" id="qa-tacto"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12.5 10 17 19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-i="qa-tacto">Cargar tacto</b><small id="qa-tacto-s"></small></button>
+    <button class="qa" id="qa-rain"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3c3 4.2 6 7.3 6 10.5A6 6 0 0 1 6 13.5C6 10.3 9 7.2 12 3z" fill="currentColor"/></svg><b data-i="qa-rain">Lluvia</b><small id="qa-rain-s"></small></button>
+    <button class="qa" id="qa-find"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15 15 5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><b data-i="qa-find">Buscar animal</b><small data-i="qa-find-s">Ficha por caravana</small></button>
+  </div>
+  <div class="kpis" id="home-kpis"></div>
+  <div class="card pad"><h2 data-i="agenda">Agenda</h2><ul class="agenda" id="agenda"></ul></div>
+  <div class="card pad export-only"><h2 data-i="data">Tus datos</h2>
+    <div class="tools"><button class="btn" id="bk" data-i="backup">Copia de seguridad</button><label class="btn edit-only" for="bkin"><span data-i="restore">Restaurar copia</span></label><input type="file" id="bkin" accept=".json,application/json" class="vh" tabindex="-1">
+    <button class="btn" id="install" hidden><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v9M5 7l4 4 4-4M3 14h12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i="install">Instalar como app</span></button></div>
+  </div>
+  <footer class="by"><span data-i="by">Un producto de</span><img class="logo" src="logo.png" alt="Livestock · Servicios agroganaderos" width="900" height="189"></footer>
+</section>
+
+<section class="view" id="v-libreta" data-view="libreta" hidden>
+  <div class="roundbar"><ul class="rounds" id="rounds"></ul><button class="chipbtn edit-only" id="new" data-i="new">+ Nueva ronda</button></div>
+  <div class="card pad">
     <div class="meta c-meta">
-      <label><span data-i="f-name">Nombre de la ronda</span><input id="m-name"></label>
-      <label><span data-i="f-ranch">Establecimiento</span><input id="m-ranch"></label>
+      <label class="m-wide"><span data-i="f-name">Nombre de la ronda</span><input id="m-name"></label>
       <label><span data-i="f-date">Fecha de IATF</span><input id="m-date" type="date"></label>
       <label><span data-i="f-tech">Inseminador</span><input id="m-tech"></label>
+      <label class="m-ranch"><span data-i="f-ranch">Establecimiento</span><input id="m-ranch"></label>
     </div>
-    <p class="note" id="authors" style="margin:-12px 0 0"></p>
-    <div class="steps edit-only" role="group" aria-label="Paso">
+    <p class="note" id="authors"></p>
+  </div>
+  <div class="card pad loadcard edit-only">
+    <div class="steps" role="group" aria-label="Paso">
       <button id="st-iatf" aria-pressed="true"><span data-i="st1">1 · Inseminación (IATF)</span><small data-i="st1s">el día del servicio</small></button>
       <button id="st-tacto" aria-pressed="false"><span data-i="st2">2 · Tacto</span><small id="st2s">30–60 días después</small></button>
     </div>
-    <label class="drop edit-only" id="drop" for="file">
-      <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#021a0b"/><stop offset="1" stop-color="#0b7d2a"/></linearGradient></defs><rect x="6" y="12" width="44" height="34" rx="7" fill="url(#g)"/><rect x="20" y="7" width="16" height="9" rx="3" fill="url(#g)"/><circle cx="28" cy="29" r="10" fill="#fff"/><circle cx="28" cy="29" r="5.5" fill="#0b7d2a"/></svg>
-      <div><strong id="dropT">Subir foto de la planilla de IATF</strong><span id="dropS">Tocá para elegir o arrastrá una o varias fotos. Funciona con letra a mano.</span></div>
-      <input type="file" id="file" accept="image/*" multiple class="vh" tabindex="-1">
-    </label>
-    <div class="tools edit-only" id="camrow"><label class="btn main" for="cam" style="display:inline-flex"><svg width="20" height="18" viewBox="0 0 20 18" aria-hidden="true"><rect x="1" y="4" width="18" height="13" rx="3" fill="currentColor"/><rect x="6" y="1" width="8" height="4" rx="1.5" fill="currentColor"/><circle cx="10" cy="10.5" r="3.6" fill="var(--field)"/></svg><span data-i="takePhoto">Sacar foto con la cámara</span></label><input type="file" id="cam" accept="image/*" capture="environment" class="vh" tabindex="-1"></div>
+    <div class="loadrow">
+      <label class="btn main big" for="cam"><svg width="22" height="20" viewBox="0 0 20 18" aria-hidden="true"><rect x="1" y="4" width="18" height="13" rx="3" fill="currentColor"/><rect x="6" y="1" width="8" height="4" rx="1.5" fill="currentColor"/><circle cx="10" cy="10.5" r="3.6" fill="var(--field)"/></svg><span data-i="takePhoto">Sacar foto</span></label>
+      <label class="drop" id="drop" for="file"><span><strong id="dropT">Subir foto de la planilla</strong><span id="dropS">o arrastrala acá</span></span><input type="file" id="file" accept="image/*" multiple class="vh" tabindex="-1"></label>
+      <input type="file" id="cam" accept="image/*" capture="environment" class="vh" tabindex="-1">
+    </div>
+    <div class="tools small">
+      <label class="linkbtn" for="csvin"><span data-i="import">Importar CSV / Excel</span></label><input type="file" id="csvin" accept=".csv,.txt,.tsv,text/csv" class="vh" tabindex="-1">
+      <button class="linkbtn" id="add" data-i="add">+ Agregar animal a mano</button>
+      <button class="linkbtn" id="example">Cargar ejemplo</button>
+    </div>
     <p class="alert" id="noai" hidden><span data-i="noai">La lectura de fotos con IA funciona en la versión de Claude:</span> <a href="https://claude.ai/artifact/DALD35s8foPJmo1d5tDs4K">claude.ai/artifact/DALD35s8foPJmo1d5tDs4K</a>. <span data-i="noai2">Acá podés cargar a mano o importar un CSV.</span></p>
     <p class="status" id="status" aria-live="polite"></p>
     <div class="thumbs" id="thumbs"></div>
     <div class="unm" id="unm" hidden></div>
-    <div class="tools">
-      <button class="btn edit-only" id="add" data-i="add">+ Agregar fila</button>
-      <button class="btn edit-only" id="example">Cargar ejemplo</button>
-      <label class="btn edit-only" for="csvin" style="display:inline-flex"><span data-i="import">Importar CSV / Excel</span></label>
-      <input type="file" id="csvin" accept=".csv,.txt,.tsv,text/csv" hidden>
-      <input class="q" id="q" type="search" placeholder="Buscar caravana o toro" aria-label="Buscar">
-      <span class="legend"><i></i><span data-i="legend">= revisar: la IA no estaba segura</span></span>
-    </div>
+  </div>
+  <div class="card pad listcard">
+    <div class="listhead"><h2><span data-i="animals-t">Animales</span> <span class="cnt dark" id="acount">0</span></h2><input class="q" id="q" type="search" placeholder="Buscar caravana o toro" aria-label="Buscar"></div>
+    <div class="miniksp" id="miniksp"></div>
     <p class="dupnote" id="dupnote" hidden></p>
-    <div class="scroll">
-      <table class="stack" id="tbl">
-        <thead><tr><th data-i="c-tag">Caravana</th><th data-i="c-cat">Categoría</th><th class="c-det" data-i="c-date">Fecha IATF</th><th class="c-det" data-i="c-bull">Toro / pajuela</th><th class="c-det" data-i="c-tech">Inseminador</th><th data-i="c-res">Tacto</th><th class="c-det" data-i="c-tdate">Fecha tacto</th><th class="c-det" data-i="c-calv">Parto probable</th><th class="c-det" data-i="c-notes">Notas</th><th class="edit-only"><span style="position:absolute;left:-9999px">·</span></th></tr></thead>
+    <div class="cards" id="cards"></div>
+    <div class="scroll tblwrap">
+      <table id="tbl">
+        <thead><tr><th data-i="c-tag">Caravana</th><th data-i="c-cat">Categoría</th><th class="c-det" data-i="c-date">Fecha IATF</th><th class="c-det" data-i="c-bull">Toro / pajuela</th><th class="c-det" data-i="c-tech">Inseminador</th><th data-i="c-res">Tacto</th><th class="c-det" data-i="c-tdate">Fecha tacto</th><th class="c-det" data-i="c-calv">Parto probable</th><th class="c-det" data-i="c-notes">Notas</th><th class="edit-only"><span class="sr">·</span></th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
-      <div class="empty" id="empty" data-i="empty">Todavía no hay animales. Subí una foto, importá un CSV o agregá una fila.</div>
     </div>
+    <div class="empty" id="empty" data-i="empty">Todavía no hay animales. Sacá una foto de la planilla, importá un CSV o agregalos a mano.</div>
+    <p class="legend"><i></i><span data-i="legend">= revisar: la IA no estaba segura</span></p>
+    <div class="tools foot"><span class="note" id="savenote"></span><button class="btn danger sm edit-only" id="delround" data-i="delround">Eliminar ronda</button></div>
+  </div>
+</section>
 
-    <div class="sec" id="report">
-      <h2 data-i="report">Informe de la ronda</h2>
-      <div class="hero">
-        <div class="big" id="rate">—<small data-i="rateL">preñez</small></div>
-        <div>
-          <div class="kpis" id="kpis"></div>
-          <div class="stack100" id="sbar" style="margin-top:14px"></div>
-          <div class="key"><span><i style="background:var(--ok)"></i><span data-i="k-p">Preñadas</span></span><span><i style="background:var(--bad)"></i><span data-i="k-v">Vacías</span></span><span><i style="background:var(--pend)"></i><span data-i="k-pe">Sin tacto</span></span></div>
-        </div>
-      </div>
-      <p class="alert" id="tactoTip" hidden></p>
-      <div class="grid2">
-        <div class="panel"><h3 data-i="ch-bull">Preñez por toro</h3><div id="ch-bull"></div></div>
-        <div class="panel"><h3 data-i="ch-tech">Preñez por inseminador</h3><div id="ch-tech"></div></div>
-        <div class="panel"><h3 data-i="ch-cat">Vacas vs. vaquillonas</h3><div id="ch-cat"></div></div>
-        <div class="panel"><h3 data-i="ch-calv">Partos esperados por semana</h3><div id="ch-calv"></div></div>
-      </div>
-      <p class="note" data-i="refnote">La línea vertical en las barras marca la preñez promedio de la ronda.</p>
-    </div>
-
-    <div class="sec" id="bulls-sec">
-      <h2 data-i="bullsT">Toros: preñez histórica</h2>
-      <p class="note" style="margin:0" data-i="bullsS"></p>
-      <div id="bulls-tbl"></div>
-    </div>
-
-    <div class="sec" id="cost-sec">
-      <h2 data-i="costs">Costos</h2>
-      <div class="cost">
-        <label><span data-i="c1">Semen por dosis (US$)</span><input id="c-dose" type="number" min="0" step="0.5" inputmode="decimal"></label>
-        <label><span data-i="c2">Protocolo hormonal por vaca (US$)</span><input id="c-proto" type="number" min="0" step="0.5" inputmode="decimal"></label>
-        <label><span data-i="c3">Servicio por vaca (US$)</span><input id="c-serv" type="number" min="0" step="0.5" inputmode="decimal"></label>
-        <div class="costout"><span data-i="cpp">Costo por preñez</span><b id="cpp">—</b><span id="ctot"></span></div>
+<section class="view" id="v-informe" data-view="informe" hidden>
+  <div class="card pad" id="report">
+    <div class="rephead"><h2 id="rep-t" data-i="report">Informe de la ronda</h2><p class="note" id="rep-s"></p></div>
+    <div class="hero">
+      <div class="big" id="rate">—<small data-i="rateL">preñez</small></div>
+      <div>
+        <div class="kpis" id="kpis"></div>
+        <div class="stack100" id="sbar"></div>
+        <div class="key"><span><i style="background:var(--ok)"></i><span data-i="k-p">Preñadas</span></span><span><i style="background:var(--bad)"></i><span data-i="k-v">Vacías</span></span><span><i style="background:var(--pend)"></i><span data-i="k-pe">Sin tacto</span></span></div>
       </div>
     </div>
-
-    <div class="sec" id="senasa-sec">
-      <h2 data-i="senasaT">SENASA y TRAZA</h2>
-      <p class="note" style="margin:0" data-i="senasaS"></p>
-      <div id="senasa-body" style="display:grid;gap:14px"></div>
+    <p class="alert" id="tactoTip" hidden></p>
+    <div class="grid2">
+      <div class="panel"><h3 data-i="ch-bull">Preñez por toro</h3><div id="ch-bull"></div></div>
+      <div class="panel"><h3 data-i="ch-tech">Preñez por inseminador</h3><div id="ch-tech"></div></div>
+      <div class="panel"><h3 data-i="ch-cat">Vacas vs. vaquillonas</h3><div id="ch-cat"></div></div>
+      <div class="panel"><h3 data-i="ch-calv">Partos esperados por semana</h3><div id="ch-calv"></div></div>
     </div>
-
-    <div class="sec">
-      <h2 data-i="actions">Vacías y resumen</h2>
-      <div id="empties"></div>
-      <div class="tools">
-        <button class="btn main export-only" id="wa" data-i="wa">Copiar resumen para WhatsApp</button>
-        <button class="btn export-only" id="csv" data-i="csv">Descargar CSV</button>
-        <button class="btn export-only" id="copy" data-i="copy">Copiar para Google Sheets</button>
-        <button class="btn danger edit-only" id="delround" data-i="delround">Eliminar ronda</button>
-        <span class="note" id="savenote"></span>
-      </div>
+    <p class="note" data-i="refnote">La línea vertical en las barras marca la preñez promedio de la ronda.</p>
+  </div>
+  <div class="card pad"><h2 data-i="actions">Vacías y resumen</h2><div id="empties"></div>
+    <div class="tools export-only"><button class="btn main" id="wa" data-i="wa">Copiar resumen para WhatsApp</button><button class="btn" id="csv" data-i="csv">Descargar CSV</button><button class="btn" id="copy" data-i="copy">Copiar para Google Sheets</button></div>
+  </div>
+  <div class="card pad" id="hist-card"><div id="hist"></div></div>
+  <div class="card pad" id="bulls-sec"><h2 data-i="bullsT">Toros: preñez histórica</h2><p class="note" data-i="bullsS"></p><div id="bulls-tbl"></div></div>
+  <div class="card pad" id="cost-sec"><h2 data-i="costs">Costos</h2>
+    <div class="cost">
+      <label><span data-i="c1">Semen por dosis (US$)</span><input id="c-dose" type="number" min="0" step="0.5" inputmode="decimal"></label>
+      <label><span data-i="c2">Protocolo hormonal por vaca (US$)</span><input id="c-proto" type="number" min="0" step="0.5" inputmode="decimal"></label>
+      <label><span data-i="c3">Servicio por vaca (US$)</span><input id="c-serv" type="number" min="0" step="0.5" inputmode="decimal"></label>
+      <div class="costout"><span data-i="cpp">Costo por preñez</span><b id="cpp">—</b><span id="ctot"></span></div>
     </div>
-  </section>
+  </div>
+</section>
+
+<section class="view" id="v-rodeo" data-view="rodeo" hidden>
+  <div class="card pad"><div class="listhead"><h2 data-i="rodeoT">Fichas del rodeo</h2><input class="q" id="rq" type="search" placeholder="Buscar caravana" aria-label="Buscar caravana"></div>
+    <div class="chips filt" id="rfilt"></div>
+    <div id="rlist" class="rlist"></div>
+  </div>
+  <div class="card pad" id="senasa-sec"><h2 data-i="senasaT">SENASA y TRAZA</h2><p class="note" data-i="senasaS"></p><div id="senasa-body" class="stackg"></div></div>
+</section>
+
+<section class="view" id="v-campo" data-view="campo" hidden>
+  <div class="card pad"><h2 data-i="rainT">Lluvias</h2><p class="note" data-i="rainS"></p>
+    <form class="rainform edit-only" id="rainform"><label><span data-i="date">Fecha</span><input type="date" id="r-date"></label><label><span>mm</span><input type="number" id="r-mm" min="0" max="500" step="0.5" inputmode="decimal" required></label><label><span data-i="gauge">Pluviómetro / lugar</span><input id="r-where" list="gauges"></label><button class="btn main" type="submit" data-i="save">Guardar</button></form>
+    <datalist id="gauges"></datalist>
+    <div class="kpis" id="rain-kpis"></div><div id="rain-chart"></div><ul class="rainlist" id="rain-list"></ul>
+  </div>
+  <div class="card pad"><h2 data-i="lotsT">Potreros y lotes</h2><p class="note" data-i="lotsS"></p>
+    <div class="kpis" id="lot-kpis"></div><div id="lot-list" class="stackg"></div>
+    <button class="btn edit-only" id="lot-add" data-i="lotAdd">+ Agregar potrero o lote</button>
+  </div>
+</section>
 </main>
+<nav class="tabs bottom" id="tabsb" aria-label="Secciones"><button class="tab" data-tab="inicio" id="tabb-inicio"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg><span data-i="tab-inicio">Inicio</span></button><button class="tab" data-tab="libreta" id="tabb-libreta"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span data-i="tab-libreta">Libreta</span></button><button class="tab" data-tab="informe" id="tabb-informe"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M10 20V5M15 20v-7M20 20V8"/></svg><span data-i="tab-informe">Informe</span></button><button class="tab" data-tab="rodeo" id="tabb-rodeo"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9c1.5-3 4-4 8-4s6.5 1 8 4l-2 1c-.3 4-2.6 8-6 8s-5.7-4-6-8z"/><path d="M4 9 2.5 6.5M20 9l1.5-2.5"/><circle cx="9.5" cy="11" r=".6"/><circle cx="14.5" cy="11" r=".6"/></svg><span data-i="tab-rodeo">Rodeo</span></button><button class="tab" data-tab="campo" id="tabb-campo"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 20c0-5 2-8 6-11M12 20V9M18 20c0-5-2-8-6-11"/><path d="M15.5 4.5c1.8.2 3 1.4 3 3.2-1.8-.2-3-1.4-3-3.2zM8.5 4.5c-1.8.2-3 1.4-3 3.2 1.8-.2 3-1.4 3-3.2z"/></svg><span data-i="tab-campo">Campo</span></button></nav>
 <div class="modal" id="m-auth" hidden role="dialog" aria-modal="true" aria-labelledby="auth-t"></div>
 <div class="modal" id="m-onb" hidden role="dialog" aria-modal="true" aria-labelledby="onb-t"></div>
 <div class="modal" id="m-team" hidden role="dialog" aria-modal="true"></div>
 <div class="modal" id="m-tour" hidden role="dialog" aria-modal="true" aria-labelledby="tour-t"></div>
+<div class="modal" id="m-edit" hidden role="dialog" aria-modal="true" aria-labelledby="edit-t"></div>
 <div class="toast" id="toast" hidden><span id="toastmsg"></span><button id="toastbtn"></button></div>
 <script>
 {
@@ -346,6 +517,12 @@ senasaT:"SENASA and TRAZA",senasaS:"Calves from this round and their electronic 
 Object.assign(T.pt,{"p-ver_rondas":"Ver rodadas completas (touros, inseminador, notas)","p-editar":"Lançar e editar","p-ver_informe":"Ver relatório e gráficos","p-ver_costos":"Ver custos","p-exportar":"Exportar e compartilhar","p-admin_equipo":"Administrar a equipe",permsT:"Permissões por função",permsS:"O proprietário vê tudo. Escolha o que cada função pode fazer. Quem não vê as rodadas completas ainda vê brincos, categoria, resultado do diagnóstico e a lista de vazias.",permsLocal:"Nesta versão as permissões organizam a tela, mas qualquer pessoa que use este dispositivo pode trocar de perfil. Para permissões que protejam de verdade os dados, use a versão na nuvem com contas.",cloudAdd:"Para adicionar alguém, envie o convite: a pessoa entra com a própria conta e depois você atribui a função.",joinRole:"Você entra como Peão / equipe de campo. O proprietário atribui sua função.",
 bullsT:"Touros: prenhez histórica",bullsS:"Calculada com todas as rodadas desta fazenda. Se o catálogo ou a central de inseminação publicar um dado de fertilidade, lance como referência.",nobulls:"Aparece quando houver diagnósticos com o touro de cada vaca.","b-n":"Prenhes / serviços","b-pc":"Prenhez","b-ci":"Faixa provável (95%)","b-r":"Rodadas","b-ref":"Referência (%)","b-few":"poucos dados","b-avg":(a,n)=>`Média da fazenda: ${a}% em ${n} serviços (linha fina). A barra mostra onde provavelmente está a prenhez real de cada touro.`,
 senasaT:"SENASA e TRAZA",senasaS:"Bezerros desta rodada e seu brinco eletrônico.","s-exp":"prenhes (bezerros esperados)","s-born":"bezerros lançados","s-withid":"com brinco eletrônico","s-missing":"sem identificar","s-todo":n=>`Faltam identificar ${n} ${n===1?"bezerro":"bezerros"}: o SENASA (Argentina) exige o brinco eletrônico na desmama ou antes do primeiro movimento.`,"s-mom":"Mãe","s-rfid":"Nº eletrônico (15 dígitos)","s-vis":"Brinco visual","s-sex":"Sexo","s-birth":"Nascimento (mês)","s-breed":"Raça","s-15":"Precisa ter 15 dígitos","s-dup":"Repetido","s-add":"+ Adicionar bezerro","s-csv":"Baixar planilha (CSV)","s-copy":"Copiar planilha","s-note":"Inclui os dados que o SENASA pede ao registrar os dispositivos: número, sexo, mês e ano de nascimento e raça. Antes de enviar um arquivo ao SIGSA, confira o formato exato no manual do SENASA.","s-link":"Página do SENASA","sex-M":"Macho","sex-H":"Fêmea","tz-note":"O TRAZA (Argentina) é opcional e acessado com chave fiscal. O GauchoAI não se conecta sozinho: monta um resumo de estoque com o último estado de cada matriz, para consultar ou mostrar ao banco.","tz-copy":"Copiar resumo de estoque","tz-head":"Resumo de estoque","tz-date":"Data","tz-calves":"Bezerros registrados","tz-foot":"Gerado com o GauchoAI. Dados lançados pela fazenda, não oficiais."});
+Object.assign(T.es,{"tab-inicio":"Inicio","tab-libreta":"Libreta","tab-informe":"Informe","tab-rodeo":"Rodeo","tab-campo":"Campo","qa-iatf":"Nueva IATF","qa-iatf-s":"Foto de la planilla","qa-tacto":"Cargar tacto",qaTS:n=>`${n} ${n===1?"vaca":"vacas"} sin tacto`,qaT0:"Todo al día","qa-rain":"Lluvia",qaRS:n=>`${n} mm este mes`,"qa-find":"Buscar animal","qa-find-s":"Ficha por caravana",agenda:"Agenda",data:"Tus datos","animals-t":"Animales",rodeoT:"Fichas del rodeo",rainT:"Lluvias",rainS:"Registrá cada lluvia y mirá el acumulado por mes. Sirve para la hacienda y para la agricultura.",date:"Fecha",gauge:"Pluviómetro o lugar",save:"Guardar",lotsT:"Potreros y lotes",lotsS:"Primer paso hacia la agricultura: cargá cada potrero o lote con sus hectáreas, uso y cultivo.",lotAdd:"+ Agregar potrero o lote","ag-tacto":(n,c)=>`Tacto de «${n}»: ${c} ${c===1?"vaca":"vacas"} sin resultado`,"ag-late":"Atrasado","ag-now":"Ahora","ag-soon":"Próximo","ag-calv":n=>`${n} ${n===1?"parto esperado":"partos esperados"} en los próximos 90 días`,"ag-calves":n=>`${n} ${n===1?"ternero":"terneros"} sin caravana electrónica`,"ag-cull":n=>`${n} ${n===1?"vaca vacía":"vacas vacías"} en 2 servicios o más: candidatas a descarte`,"ag-none":"Todo al día. Cuando cargues rondas, acá vas a ver los tactos, partos y trámites pendientes.","ag-go":"Ir","hk-cows":"vientres en el rodeo","hk-rate":"preñez última ronda","hk-calv":"partos próximos 90 días","hk-rain":"mm de lluvia este mes","rf-all":"Todas","rf-p":"Preñadas","rf-v":"Vacías","rf-pe":"Sin tacto","rf-cull":"Para descarte","r-serv":(n,p)=>`${n} ${n===1?"servicio":"servicios"} · ${p} ${p===1?"preñez":"preñeces"}`,"r-cull":"descarte","r-none":"Todavía no hay animales. Aparecen acá cuando cargás rondas en la Libreta.","r-more":(a,b)=>`Mostrando ${a} de ${b}. Buscá por caravana para ver el resto.`,"r-round":"Ronda",senasaRound:n=>`Ronda: ${n} (la cambiás en la Libreta)`,ok:"Listo",del:"Eliminar",prevA:"Anterior",nextA:"Siguiente",check:"revisar","rk-month":"mm este mes","rk-12":"mm últimos 12 meses","rk-year":"mm en el año","rk-n":"registros","rain-none":"Todavía no hay lluvias registradas.",rainSaved:"Lluvia guardada.","l-name":"Nombre","l-ha":"Hectáreas","l-use":"Uso","l-crop":"Cultivo o pastura","l-sow":"Siembra","l-notes":"Notas","lot-none":"Todavía no cargaste potreros ni lotes.","lk-ha":"hectáreas en total","lk-n":"potreros y lotes","u-pastura":"Pastura","u-verdeo":"Verdeo","u-agricola":"Cultivo agrícola","u-natural":"Campo natural","u-rastrojo":"Rastrojo",newLot:"Potrero",drop:"Subir foto de la planilla de IATF",drop2:"Una o varias fotos · funciona con letra a mano",dropT:"Subir foto de la planilla de tacto",drop2T:"Se cruza solo con las caravanas de la IATF",takePhoto:"Sacar foto",add:"+ Agregar animal a mano",empty:"Todavía no hay animales. Sacá una foto de la planilla, importá un CSV o agregalos a mano."});
+Object.assign(T.en,{"tab-inicio":"Home","tab-libreta":"Log","tab-informe":"Report","tab-rodeo":"Herd","tab-campo":"Farm","qa-iatf":"New FTAI","qa-iatf-s":"Photo of the sheet","qa-tacto":"Load preg. check",qaTS:n=>`${n} not checked`,qaT0:"All up to date","qa-rain":"Rain",qaRS:n=>`${n} mm this month`,"qa-find":"Find an animal","qa-find-s":"Record by ear tag",agenda:"To do",data:"Your data","animals-t":"Animals",rodeoT:"Herd records",rainT:"Rainfall",rainS:"Log every rain and see the monthly total. Useful for cattle and for crops.",date:"Date",gauge:"Rain gauge or place",save:"Save",lotsT:"Paddocks and fields",lotsS:"A first step into crops: enter each paddock or field with its hectares, use and crop.",lotAdd:"+ Add paddock or field","ag-tacto":(n,c)=>`Pregnancy check for “${n}”: ${c} without a result`,"ag-late":"Overdue","ag-now":"Now","ag-soon":"Upcoming","ag-calv":n=>`${n} expected ${n===1?"calving":"calvings"} in the next 90 days`,"ag-calves":n=>`${n} ${n===1?"calf":"calves"} without an electronic tag`,"ag-cull":n=>`${n} ${n===1?"cow":"cows"} open in 2 or more services: cull candidates`,"ag-none":"All up to date. Once you load rounds, pending checks, calvings and paperwork show up here.","ag-go":"Go","hk-cows":"females in the herd","hk-rate":"pregnancy, last round","hk-calv":"calvings next 90 days","hk-rain":"mm of rain this month","rf-all":"All","rf-p":"Pregnant","rf-v":"Open","rf-pe":"Not checked","rf-cull":"To cull","r-serv":(n,p)=>`${n} ${n===1?"service":"services"} · ${p} ${p===1?"pregnancy":"pregnancies"}`,"r-cull":"cull","r-none":"No animals yet. They show up here once you load rounds in the Log.","r-more":(a,b)=>`Showing ${a} of ${b}. Search by ear tag to see the rest.`,"r-round":"Round",senasaRound:n=>`Round: ${n} (change it in the Log)`,ok:"Done",del:"Delete",prevA:"Previous",nextA:"Next",check:"check","rk-month":"mm this month","rk-12":"mm last 12 months","rk-year":"mm this year","rk-n":"entries","rain-none":"No rain logged yet.",rainSaved:"Rain saved.","l-name":"Name","l-ha":"Hectares","l-use":"Use","l-crop":"Crop or pasture","l-sow":"Sowing","l-notes":"Notes","lot-none":"No paddocks or fields yet.","lk-ha":"hectares in total","lk-n":"paddocks and fields","u-pastura":"Pasture","u-verdeo":"Forage crop","u-agricola":"Cash crop","u-natural":"Native grassland","u-rastrojo":"Stubble",newLot:"Paddock",drop:"Upload a photo of the FTAI sheet",drop2:"One or more photos · works with handwriting",dropT:"Upload a photo of the check sheet",drop2T:"Matched automatically to the FTAI ear tags",takePhoto:"Take photo",add:"+ Add an animal by hand",empty:"No animals yet. Take a photo of the sheet, import a CSV or add them by hand."});
+Object.assign(T.pt,{"tab-inicio":"Início","tab-libreta":"Caderneta","tab-informe":"Relatório","tab-rodeo":"Rebanho","tab-campo":"Campo","qa-iatf":"Nova IATF","qa-iatf-s":"Foto da planilha","qa-tacto":"Lançar diagnóstico",qaTS:n=>`${n} sem diagnóstico`,qaT0:"Tudo em dia","qa-rain":"Chuva",qaRS:n=>`${n} mm este mês`,"qa-find":"Buscar animal","qa-find-s":"Ficha por brinco",agenda:"Agenda",data:"Seus dados","animals-t":"Animais",rodeoT:"Fichas do rebanho",rainT:"Chuvas",rainS:"Registre cada chuva e veja o acumulado por mês. Serve para a pecuária e para a agricultura.",date:"Data",gauge:"Pluviômetro ou local",save:"Salvar",lotsT:"Piquetes e talhões",lotsS:"Primeiro passo para a agricultura: lance cada piquete ou talhão com hectares, uso e cultura.",lotAdd:"+ Adicionar piquete ou talhão","ag-tacto":(n,c)=>`Diagnóstico de «${n}»: ${c} sem resultado`,"ag-late":"Atrasado","ag-now":"Agora","ag-soon":"Próximo","ag-calv":n=>`${n} ${n===1?"parto previsto":"partos previstos"} nos próximos 90 dias`,"ag-calves":n=>`${n} ${n===1?"bezerro":"bezerros"} sem brinco eletrônico`,"ag-cull":n=>`${n} ${n===1?"vaca vazia":"vacas vazias"} em 2 serviços ou mais: candidatas a descarte`,"ag-none":"Tudo em dia. Quando você lançar rodadas, aqui aparecem diagnósticos, partos e trâmites pendentes.","ag-go":"Ir","hk-cows":"matrizes no rebanho","hk-rate":"prenhez última rodada","hk-calv":"partos próximos 90 dias","hk-rain":"mm de chuva este mês","rf-all":"Todas","rf-p":"Prenhes","rf-v":"Vazias","rf-pe":"Sem diagnóstico","rf-cull":"Para descarte","r-serv":(n,p)=>`${n} ${n===1?"serviço":"serviços"} · ${p} ${p===1?"prenhez":"prenhezes"}`,"r-cull":"descarte","r-none":"Ainda não há animais. Aparecem aqui quando você lança rodadas na Caderneta.","r-more":(a,b)=>`Mostrando ${a} de ${b}. Busque pelo brinco para ver o resto.`,"r-round":"Rodada",senasaRound:n=>`Rodada: ${n} (troque na Caderneta)`,ok:"Pronto",del:"Excluir",prevA:"Anterior",nextA:"Próximo",check:"revisar","rk-month":"mm este mês","rk-12":"mm últimos 12 meses","rk-year":"mm no ano","rk-n":"registros","rain-none":"Ainda não há chuvas registradas.",rainSaved:"Chuva salva.","l-name":"Nome","l-ha":"Hectares","l-use":"Uso","l-crop":"Cultura ou pastagem","l-sow":"Plantio","l-notes":"Notas","lot-none":"Ainda não há piquetes nem talhões.","lk-ha":"hectares no total","lk-n":"piquetes e talhões","u-pastura":"Pastagem","u-verdeo":"Forrageira anual","u-agricola":"Lavoura","u-natural":"Campo nativo","u-rastrojo":"Restolho",newLot:"Piquete",drop:"Enviar foto da planilha de IATF",drop2:"Uma ou várias fotos · funciona com letra à mão",dropT:"Enviar foto da planilha de diagnóstico",drop2T:"Cruzado sozinho com os brincos da IATF",takePhoto:"Tirar foto",add:"+ Adicionar animal à mão",empty:"Ainda não há animais. Tire uma foto da planilha, importe um CSV ou adicione à mão."});
+T.es.tour[0]=["Bienvenido a GauchoAI","Tu mano derecha en el campo. Abajo tenés las pestañas: Inicio (agenda del día), Libreta (IATF y tacto), Informe, Rodeo (fichas por animal y SENASA) y Campo (lluvias y potreros)."];
+T.en.tour[0]=["Welcome to GauchoAI","Your right hand on the ranch. The tabs: Home (today's to-dos), Log (FTAI and checks), Report, Herd (records per animal and SENASA) and Farm (rain and paddocks)."];
+T.pt.tour[0]=["Bem-vindo ao GauchoAI","Seu braço direito no campo. As abas: Início (agenda do dia), Caderneta (IATF e diagnóstico), Relatório, Rebanho (fichas por animal e SENASA) e Campo (chuvas e piquetes)."];
 const ROLES=["dueno","encargado","inseminador","veterinario","personal"];
 let lang=/^pt/i.test(navigator.language||"")?"pt":"es";try{lang=localStorage.getItem("gaucho-lang")||lang}catch(e){}
 const $=id=>document.getElementById(id);
@@ -390,6 +567,7 @@ function applyLang(){
   ["es","en","pt"].forEach(l=>$("l-"+l).setAttribute("aria-pressed",lang===l));
   document.querySelectorAll(".stack td").forEach(td=>td.removeAttribute("data-l"));
   modeText();renderRounds();renderRows();renderUnm();setDbNote();renderTeamCard();renderAuthors();renderSenasa();
+  syncFlag();if(est){renderHome();if(curTab==="rodeo")renderRodeo();if(curTab==="campo")renderCampo()}
   if(!$("m-onb").hidden)renderOnb();if(!$("m-auth").hidden&&sb)renderAuth();if(!$("m-team").hidden)renderTeam();if(!$("m-tour").hidden)renderTour();
 }
 function setLang(l){lang=l;try{localStorage.setItem("gaucho-lang",l)}catch(e){}applyLang()}
@@ -400,7 +578,7 @@ function rateOf(r){const rows=r.rows||[];const p=rows.filter(x=>x.result==="pre�
 function renderRounds(){
   const list=vis().sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.updated||0)-(a.updated||0));
   $("rounds").innerHTML=list.map(r=>{const n=(r.rows||[]).length,rt=rateOf(r);return `<li><button data-id="${esc(r.id)}" aria-current="${!!(cur&&r.id===cur.id)}">${esc(r.name||t("untitled"))}<small>${esc(fmt(r.date))} · ${n} ${esc(t("animals"))}${rt?" · "+rt.pc+"%":""}${memName(r.createdBy)?" · "+esc(t("by2")+" "+memName(r.createdBy)):""}</small></button></li>`}).join("");
-  renderHist();
+  renderHist();if(est&&curTab==="inicio")renderHome();if(est&&curTab==="rodeo")renderRodeo();
 }
 function renderHist(){
   const done=vis().map(r=>({r,rt:rateOf(r)})).filter(x=>x.rt).sort((a,b)=>(a.r.date||"").localeCompare(b.r.date||"")).slice(-8);
@@ -443,7 +621,7 @@ function renderRows(){
   const q=$("q").value.trim().toLowerCase(),rows=cur?cur.rows:[];
   const idx=rows.map((r,i)=>i).filter(i=>!q||(rows[i].tag+" "+rows[i].bull).toLowerCase().includes(q));
   $("rows").innerHTML=idx.map(i=>rowHTML(rows[i],i)).join("");
-  $("empty").hidden=rows.length>0;markDups();
+  $("empty").hidden=rows.length>0;markDups();renderCards(idx);renderMini();
   renderReport();
 }
 $("q").addEventListener("input",renderRows);
@@ -466,6 +644,7 @@ $("rows").addEventListener("input",e=>{
 $("rows").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;const i=+b.dataset.del,id=cur.id,[row]=cur.rows.splice(i,1);touch();renderRows();
   toast(t("deleted")+(row.tag?": "+row.tag:""),t("undo"),()=>{if(cur.id!==id)return;cur.rows.splice(i,0,row);touch();renderRows()})});
 $("add").onclick=()=>{const r=blank();r.date=cur.date||"";r.technician=cur.tech||"";cur.rows.push(r);$("q").value="";touch();renderRows();
+  if(isMobile()){openEdit(cur.rows.length-1);return}
   const ins=$("rows").querySelectorAll("tr:last-child input.tag");if(ins[0])ins[0].focus()};
 
 /* ---------- report ---------- */
@@ -477,6 +656,7 @@ function hbars(entries,avg){
 function renderReport(){
   const rows=cur?cur.rows:[];const p=rows.filter(r=>r.result==="preñada").length,v=rows.filter(r=>r.result==="vacía").length,pe=rows.length-p-v,n=rows.length;
   const avg=p+v?Math.round(100*p/(p+v)):null;
+  $("rep-s").textContent=cur?[cur.name||t("untitled"),fmt(cur.date)].filter(Boolean).join(" · "):"";
   $("rate").firstChild.textContent=avg!=null?avg+"%":"—";
   const calvs=rows.map(calvOf).filter(Boolean).sort();
   $("kpis").innerHTML=[[n,t("animals")],[p,t("pregd")],[v,t("emp")],[pe,t("pend")],[calvs[0]?fmtS(calvs[0]):"—",t("firstc")]].map(([a,b])=>`<div class="kpi"><b>${esc(a)}</b>${esc(b)}</div>`).join("");
@@ -681,17 +861,17 @@ $("wa").onclick=()=>{
 };
 
 /* ---------- backup ---------- */
-$("bk").onclick=async()=>{flush();const name="gauchoai-copia-"+today()+".json",data=JSON.stringify({app:"gauchoai",v:2,est,rounds:vis()},null,1);
+$("bk").onclick=async()=>{flush();const name="gauchoai-copia-"+today()+".json",data=JSON.stringify({app:"gauchoai",v:3,est,rounds:vis().concat(campoDoc()?[campoDoc()]:[])},null,1);
   if(downloads){try{await downloads.save({filename:name,data:new Blob([data],{type:"application/json"})});return}catch(e){}}
   if(!inClaude){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));a.download=name;document.body.append(a);a.click();a.remove();return}
   copyText(data)};
 $("bkin").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
   let j;try{j=JSON.parse(await f.text())}catch(x){}
   if(!j||j.app!=="gauchoai"||!Array.isArray(j.rounds)){toast(t("badbackup"));return}
-  const ok=j.rounds.filter(r=>r&&typeof r.id==="string"&&Array.isArray(r.rows));if(est)ok.forEach(r=>{r.estId=est.code});
+  const ok=j.rounds.filter(r=>r&&typeof r.id==="string"&&(Array.isArray(r.rows)||r.kind==="campo"));if(est)ok.forEach(r=>{r.estId=est.code;if(r.kind==="campo")r.id="campo-"+est.code});
   for(const r of ok){const i=rounds.findIndex(x=>x.id===r.id);if(i<0)rounds.push(r);else rounds[i]=r;
     if(online()){try{const {id,...body}=r;await db.collection("rondas").doc(id).set(body)}catch(x){}}}
-  if(!online())saveLocal();renderRounds();if(ok[0])open(clone(ok[0]));toast(tf("restored",ok.length))};
+  if(!online())saveLocal();renderRounds();const fr=ok.find(r=>r.kind!=="campo");if(fr)open(clone(fr));toast(tf("restored",ok.length))};
 
 /* ---------- permissions ---------- */
 const PERMS=["ver_rondas","editar","ver_informe","ver_costos","exportar","admin_equipo"];
@@ -733,7 +913,7 @@ function renderSenasa(){
   const dupC={};calves.forEach(c=>{const k=String(c.rfid||"").replace(/\s/g,"");if(k)dupC[k]=(dupC[k]||0)+1});
   const withId=calves.filter(c=>rfidOk(c.rfid)).length,missing=calves.length-withId;
   const expected=moms.length;
-  box.innerHTML=`<div class="kpis"><div class="kpi"><b>${expected}</b>${esc(t("s-exp"))}</div><div class="kpi"><b>${calves.length}</b>${esc(t("s-born"))}</div><div class="kpi"><b>${withId}</b>${esc(t("s-withid"))}</div><div class="kpi${missing?" kwarn":""}"><b>${missing}</b>${esc(t("s-missing"))}</div></div>
+  box.innerHTML=`<p class="note" style="margin:0">${esc(tf("senasaRound",cur.name||t("untitled")))}</p><div class="kpis"><div class="kpi"><b>${expected}</b>${esc(t("s-exp"))}</div><div class="kpi"><b>${calves.length}</b>${esc(t("s-born"))}</div><div class="kpi"><b>${withId}</b>${esc(t("s-withid"))}</div><div class="kpi${missing?" kwarn":""}"><b>${missing}</b>${esc(t("s-missing"))}</div></div>
 ${missing?`<p class="alert">${esc(tf("s-todo",missing))}</p>`:""}
 <label class="renspa"><span>RENSPA</span><input id="renspa" value="${esc(est.renspa||"")}" placeholder="00.000.0.00000/00"${can("admin_equipo")?"":" disabled"}></label>
 <div class="scroll"><table class="stack"><thead><tr><th>${esc(t("s-mom"))}</th><th>${esc(t("s-rfid"))}</th><th>${esc(t("s-vis"))}</th><th>${esc(t("s-sex"))}</th><th>${esc(t("s-birth"))}</th><th>${esc(t("s-breed"))}</th><th></th></tr></thead><tbody>
@@ -799,7 +979,7 @@ async function saveEst(){est.updated=Date.now();
   if(online()){const {code,online:_o,...body}=est;try{await db.doc("establecimientos/"+code).set(body)}catch(e){toast(t("cantSave"))}}
   else saveLocalEst(est);
   renderTeamCard()}
-const vis=()=>est?rounds.filter(r=>r.estId===est.code):rounds;
+const vis=()=>(est?rounds.filter(r=>r.estId===est.code):rounds).filter(r=>r.kind!=="campo");
 const memName=id=>{const m=est&&id&&est.members.find(x=>x.id===id);return m?m.name:""};
 const initials=n=>String(n||"?").trim().split(/\s+/).map(w=>w[0]||"").slice(0,2).join("").toUpperCase()||"?";
 const COLORS=["#0b7d2a","#1f6f8b","#8a5a12","#7b3f8c","#b3412c","#2d5a3a"];
@@ -808,7 +988,7 @@ const av=m=>`<span class="av" style="background:${colorOf(m.id)}">${esc(initials
 const roleOpts=sel=>ROLES.map(r=>`<option value="${r}"${r===sel?" selected":""}>${esc(t("role-"+r))}</option>`).join("");
 function renderTeamCard(){
   if(!est){$("estn").textContent=t("loading");$("whoami").textContent="";$("teamn").textContent="";return}
-  $("estn").textContent=est.name;$("whoami").textContent=me?`${t("youAre")}: ${me.name} · ${t("role-"+me.role)}`:"";
+  $("estn").textContent=est.name;$("hello-t").textContent=est.name;$("whoami").textContent=me?`${me.name} · ${t("role-"+me.role)}`:"";
   $("teamn").textContent=String(est.members.length);
 }
 function renderAuthors(){const el=$("authors");if(!cur||!est){el.textContent="";return}
@@ -823,6 +1003,7 @@ async function enterEst(e,pid){
   if(online())subscribe();else{if(unsubR)unsubR();if(unsubE)unsubE();unsubR=unsubE=null;rounds=loadLocal()}
   setDbNote();
   const v=vis().sort((a,b)=>(b.updated||0)-(a.updated||0));open(v[0]?clone(v[0]):fresh());applyPerms();
+  const h=location.hash.slice(1);go(TABS.includes(h)?h:"inicio",true);
   let seen=true;try{seen=!!localStorage.getItem("gauchoai-tour")}catch(e){}
   if(!seen)openTour();
 }
@@ -954,7 +1135,7 @@ function renderTour(){
   $("tr-x").onclick=close;if($("tr-d"))$("tr-d").onclick=close;
   if($("tr-p"))$("tr-p").onclick=()=>{tourI--;renderTour()};if($("tr-n"))$("tr-n").onclick=()=>{tourI++;renderTour()};
   M.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{tourI=+b.dataset.go;renderTour()});
-  if($("tr-ex"))$("tr-ex").onclick=()=>{close();if(!est){openOnb("create");return}setMode("iatf");if(cur&&cur.rows.length){flush();open(fresh())}$("example").click();$("work").scrollIntoView({behavior:"smooth"})};
+  if($("tr-ex"))$("tr-ex").onclick=()=>{close();if(!est){openOnb("create");return}setMode("iatf");if(cur&&cur.rows.length){flush();open(fresh())}$("example").click();go("libreta")};
 }
 $("help").onclick=openTour;
 document.addEventListener("keydown",e=>{
@@ -1043,6 +1224,162 @@ async function cloudLatest(){
   const {data}=await sb.from("establecimientos").select("code,data").order("updated_at",{ascending:false}).limit(20);
   return (data||[]).map(r=>({...r.data,code:r.code,online:true}));
 }
+/* ---------- v2: tabs, cards, home, rodeo, campo ---------- */
+const TABS=["inicio","libreta","informe","rodeo","campo"];let curTab="inicio";
+function go(tab,noHash){if(!TABS.includes(tab))tab="inicio";curTab=tab;
+  document.querySelectorAll(".view").forEach(v=>{v.hidden=v.dataset.view!==tab});
+  document.querySelectorAll(".tab").forEach(b=>{if(b.dataset.tab===tab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  if(!noHash&&location.hash!=="#"+tab){try{history.replaceState(null,"","#"+tab)}catch(e){location.hash=tab}}
+  if(tab==="inicio")renderHome();if(tab==="rodeo"){renderRodeo();renderSenasa()}if(tab==="campo")renderCampo();if(tab==="informe"){renderReport();renderHist()}
+  window.scrollTo({top:0})}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>go(b.dataset.tab));
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(TABS.includes(h)&&h!==curTab)go(h,true)});
+$("gohome").onclick=()=>go("inicio");
+/* language popover */
+$("langbtn").onclick=e=>{e.stopPropagation();const p=$("langpop");p.hidden=!p.hidden;$("langbtn").setAttribute("aria-expanded",String(!p.hidden))};
+document.addEventListener("click",e=>{if(!e.target.closest(".langwrap")){$("langpop").hidden=true;$("langbtn").setAttribute("aria-expanded","false")}});
+function syncFlag(){const s=$("l-"+lang).querySelector("svg");if(s)$("langbtn").innerHTML=s.outerHTML;$("langpop").hidden=true}
+const isMobile=()=>matchMedia("(max-width:899px)").matches;
+
+/* ---------- mobile animal cards + edit sheet ---------- */
+function renderCards(idx){
+  const rows=cur?cur.rows:[],box=$("cards");if(!box)return;
+  const c={};rows.forEach(r=>{const k=norm(r.tag);if(k)c[k]=(c[k]||0)+1});
+  const quick=mode==="tacto"&&can("editar");
+  box.innerHTML=idx.map(i=>{const r=rows[i],uns=(r.unsure||[]).length>0,dup=c[norm(r.tag)]>1;
+    const sub=[t(r.category),r.bull].filter(Boolean).join(" · "),sub2=[r.technician,r.notes].filter(Boolean).join(" · ");
+    return `<div class="acard${uns?" uns":""}"><button class="open" data-edit="${i}"><span class="tg${dup?" dup":""}">${esc(r.tag||"—")}</span><span class="ai"><b>${esc(sub||t("vaca"))}</b><small>${uns?`<span class="pill warnp">${esc(t("check"))}</span> `:""}${esc(sub2||fmt(r.date))}</small></span></button>
+${quick?`<span class="pv"><button class="p${r.result==="preñada"?" on":""}" data-q="${i}" data-v="preñada" aria-label="${esc(t("preñada"))}">P</button><button class="v${r.result==="vacía"?" on":""}" data-q="${i}" data-v="vacía" aria-label="${esc(t("vacía"))}">V</button></span>`:`<span class="pill r-${esc(r.result)}">${esc(t(r.result))}</span><span class="chev" aria-hidden="true">›</span>`}</div>`}).join("");
+}
+$("cards").addEventListener("click",e=>{
+  const q=e.target.closest("[data-q]");if(q){const r=cur.rows[+q.dataset.q],v=q.dataset.v;r.result=r.result===v?"pendiente":v;if(r.result!=="pendiente"&&!r.tactoDate)r.tactoDate=today();r.unsure=(r.unsure||[]).filter(f=>f!=="result");touch();renderRows();return}
+  const o=e.target.closest("[data-edit]");if(o)openEdit(+o.dataset.edit)});
+function renderMini(){const rows=cur?cur.rows:[],p=rows.filter(r=>r.result==="preñada").length,v=rows.filter(r=>r.result==="vacía").length,pe=rows.length-p-v;
+  $("acount").textContent=String(rows.length);
+  $("miniksp").innerHTML=rows.length?`<span class="pill r-preñada">${p} ${esc(t("pregd"))}</span><span class="pill r-vacía">${v} ${esc(t("emp"))}</span><span class="pill">${pe} ${esc(t("pend"))}</span>`:""}
+function openEdit(i){
+  const r=cur&&cur.rows[i];if(!r)return;const D=can("editar")?"":" disabled",n=cur.rows.length;
+  const bulls=[...new Set(cur.rows.map(x=>x.bull).filter(Boolean))],techs=[...new Set(cur.rows.map(x=>x.technician).filter(Boolean))];
+  const u=f=>(r.unsure||[]).includes(f)?" uns":"";
+  $("m-edit").innerHTML=`<div class="sheet"><button class="xbtn" id="ed-x" aria-label="${esc(t("close"))}">×</button>
+<div class="edhead"><span class="tg" id="ed-tag">${esc(r.tag||"—")}</span><span class="note">${i+1} / ${n}</span></div>
+<div class="two"><label><span>${esc(t("c-tag"))}</span><input data-ef="tag" class="${u("tag")}" value="${esc(r.tag)}"${D}></label><label><span>${esc(t("c-cat"))}</span><select data-ef="category"${D}>${CATS.map(o=>`<option value="${o}"${o===r.category?" selected":""}>${esc(t(o))}</option>`).join("")}</select></label></div>
+<label><span>${esc(t("c-res"))}</span><div class="seg3">${RES.map(o=>`<button type="button" data-res="${o}" class="${r.result===o?"on r-"+o:""}"${D}>${esc(t(o))}</button>`).join("")}</div></label>
+<div class="two c-det"><label><span>${esc(t("c-date"))}</span><input type="date" data-ef="date" class="${u("date")}" value="${esc(r.date||"")}"${D}></label><label><span>${esc(t("c-tdate"))}</span><input type="date" data-ef="tactoDate" value="${esc(r.tactoDate||"")}"${D}></label></div>
+<div class="two c-det"><label><span>${esc(t("c-bull"))}</span><input data-ef="bull" class="${u("bull")}" list="ed-bulls" value="${esc(r.bull||"")}"${D}></label><label><span>${esc(t("c-tech"))}</span><input data-ef="technician" list="ed-techs" value="${esc(r.technician||"")}"${D}></label></div>
+<label class="c-det"><span>${esc(t("c-notes"))}</span><input data-ef="notes" value="${esc(r.notes||"")}"${D}></label>
+<p class="note c-det" id="ed-calv" style="margin:0">${calvOf(r)?esc(t("c-calv"))+": "+esc(fmt(calvOf(r))):""}</p>
+<datalist id="ed-bulls">${bulls.map(b=>`<option value="${esc(b)}">`).join("")}</datalist><datalist id="ed-techs">${techs.map(b=>`<option value="${esc(b)}">`).join("")}</datalist>
+<div class="tools edfoot" style="justify-content:space-between">${D?"<span></span>":`<button class="btn danger" id="ed-del">${esc(t("del"))}</button>`}<span class="tools"><button class="btn" id="ed-p" aria-label="${esc(t("prevA"))}"${i?"":" disabled"}>‹</button><button class="btn" id="ed-n" aria-label="${esc(t("nextA"))}"${i<n-1?"":" disabled"}>›</button><button class="btn main" id="ed-ok">${esc(t("ok"))}</button></span></div></div>`;
+  const M=$("m-edit"),close=()=>{M.hidden=true;renderRows()};
+  M.querySelectorAll("[data-ef]").forEach(el=>el.addEventListener("input",()=>{const f=el.dataset.ef;r[f]=el.value;r.unsure=(r.unsure||[]).filter(x=>x!==f);el.classList.remove("uns");if(f==="tag")$("ed-tag").textContent=r.tag||"—";$("ed-calv").textContent=calvOf(r)?t("c-calv")+": "+fmt(calvOf(r)):"";touch()}));
+  M.querySelectorAll("[data-res]").forEach(b=>b.onclick=()=>{r.result=b.dataset.res;if(r.result!=="pendiente"&&!r.tactoDate){r.tactoDate=today();M.querySelector('[data-ef="tactoDate"]').value=r.tactoDate}r.unsure=(r.unsure||[]).filter(x=>x!=="result");M.querySelectorAll("[data-res]").forEach(x=>x.className=x===b?"on r-"+r.result:"");$("ed-calv").textContent=calvOf(r)?t("c-calv")+": "+fmt(calvOf(r)):"";touch()});
+  $("ed-x").onclick=close;$("ed-ok").onclick=close;
+  $("ed-p").onclick=()=>openEdit(i-1);$("ed-n").onclick=()=>openEdit(i+1);
+  if($("ed-del"))$("ed-del").onclick=()=>{const id=cur.id,[row]=cur.rows.splice(i,1);touch();close();toast(t("deleted")+(row.tag?": "+row.tag:""),t("undo"),()=>{if(cur.id!==id)return;cur.rows.splice(i,0,row);touch();renderRows()})};
+  M.hidden=false;
+  if(!r.tag&&!D)setTimeout(()=>{const f=M.querySelector('[data-ef="tag"]');if(f)f.focus()},50);
+}
+$("m-edit").addEventListener("click",e=>{if(e.target.id==="m-edit"){$("m-edit").hidden=true;renderRows()}});
+
+/* ---------- herd (rodeo) ---------- */
+let rfilt="all";
+function animals(){
+  const m=new Map();
+  vis().slice().sort((a,b)=>(a.date||"").localeCompare(b.date||"")).forEach(r=>(r.rows||[]).forEach(x=>{const k=norm(x.tag);if(!k)return;
+    const a=m.get(k)||{tag:x.tag,cat:x.category,hist:[]};a.tag=x.tag;a.cat=x.category||a.cat;
+    a.hist.push({rid:r.id,round:r.name||t("untitled"),date:x.date||r.date||"",bull:x.bull||"",result:x.result,calv:calvOf({...x,date:x.date||r.date})});m.set(k,a)}));
+  return [...m.values()].map(a=>{const last=a.hist[a.hist.length-1],v=a.hist.filter(h=>h.result==="vacía").length,p=a.hist.filter(h=>h.result==="preñada").length;return{...a,last,v,p,cull:v>=2}});
+}
+function renderRodeo(){
+  const all=animals(),q=$("rq").value.trim().toLowerCase();
+  const F={all:()=>true,p:a=>a.last.result==="preñada",v:a=>a.last.result==="vacía",pe:a=>a.last.result==="pendiente",cull:a=>a.cull};
+  const cnt=k=>all.filter(F[k]).length;
+  $("rfilt").innerHTML=[["all","rf-all"],["p","rf-p"],["v","rf-v"],["pe","rf-pe"],["cull","rf-cull"]].map(([k,l])=>`<button data-rf="${k}" aria-pressed="${rfilt===k}">${esc(t(l))}<span>${cnt(k)}</span></button>`).join("");
+  $("rfilt").querySelectorAll("[data-rf]").forEach(b=>b.onclick=()=>{rfilt=b.dataset.rf;renderRodeo()});
+  const list=all.filter(F[rfilt]).filter(a=>!q||a.tag.toLowerCase().includes(q)).sort((a,b)=>b.cull-a.cull||a.tag.localeCompare(b.tag,undefined,{numeric:true}));
+  if(!all.length){$("rlist").innerHTML=`<p class="empty">${esc(t("r-none"))}</p>`;return}
+  const show=list.slice(0,150);
+  $("rlist").innerHTML=show.map(a=>`<details class="ficha"><summary><span class="tg">${esc(a.tag)}</span><span class="ai"><b>${esc(t(a.cat))}${a.cull?` <span class="pill r-vacía">${esc(t("r-cull"))}</span>`:""}</b><small>${esc(tf("r-serv",a.hist.length,a.p))}</small></span><span class="pill r-${esc(a.last.result)}">${esc(t(a.last.result))}</span></summary>
+<div class="fbody"><table><thead><tr><th>${esc(t("date"))}</th><th>${esc(t("r-round"))}</th><th class="c-det">${esc(t("c-bull"))}</th><th>${esc(t("c-res"))}</th><th class="c-det">${esc(t("c-calv"))}</th></tr></thead><tbody>${a.hist.slice().reverse().map(h=>`<tr><td>${esc(fmt(h.date))}</td><td>${esc(h.round)}</td><td class="c-det">${esc(h.bull)}</td><td><span class="pill r-${esc(h.result)}">${esc(t(h.result))}</span></td><td class="c-det">${esc(fmt(h.calv))}</td></tr>`).join("")}</tbody></table></div></details>`).join("")+(list.length>show.length?`<p class="note">${esc(tf("r-more",show.length,list.length))}</p>`:"")+(!list.length?`<p class="note">—</p>`:"");
+}
+$("rq").addEventListener("input",renderRodeo);
+
+/* ---------- home ---------- */
+function agendaItems(){
+  const td=today(),items=[];
+  vis().forEach(r=>{const rows=r.rows||[],pe=rows.filter(x=>x.result==="pendiente").length;
+    if(rows.length&&pe&&isD(r.date)){const a=addDays(r.date,30),b=addDays(r.date,60),k=td<a?"soon":td<=b?"now":"late";
+      items.push({k,sort:a,txt:tf("ag-tacto",r.name||t("untitled"),pe),when:`${t("ag-"+k)} · ${fmt(a)} – ${fmt(b)}`,act:()=>{flush();open(clone(r));setMode("tacto");go("libreta")}})}
+    const cv=(r.calves||[]).filter(c=>!/^\d{15}$/.test(String(c.rfid||"").replace(/\s/g,""))).length;
+    if(cv)items.push({k:"now",sort:td,txt:tf("ag-calves",cv),when:r.name||"",act:()=>{flush();open(clone(r));go("rodeo")}});
+  });
+  const lim=addDays(td,90),cs=[];vis().forEach(r=>(r.rows||[]).forEach(x=>{const c=calvOf({...x,date:x.date||r.date});if(c&&c>=td&&c<=lim)cs.push(c)}));cs.sort();
+  if(cs.length)items.push({k:"soon",sort:cs[0],txt:tf("ag-calv",cs.length),when:`${fmt(cs[0])} – ${fmt(cs[cs.length-1])}`,act:()=>go("informe")});
+  const cull=animals().filter(a=>a.cull).length;
+  if(cull)items.push({k:"info",sort:"9",txt:tf("ag-cull",cull),when:"",act:()=>{rfilt="cull";go("rodeo")}});
+  const o={late:0,now:1,soon:2,info:3};return items.sort((a,b)=>o[a.k]-o[b.k]||a.sort.localeCompare(b.sort));
+}
+function renderHome(){
+  if(!est)return;
+  $("hello-t").textContent=est.name;
+  const all=animals(),td=today(),month=td.slice(0,7);
+  const withT=vis().filter(r=>rateOf(r)).sort((a,b)=>(b.date||"").localeCompare(a.date||""))[0],rt=withT&&rateOf(withT);
+  const lim=addDays(td,90);let calv=0;vis().forEach(r=>(r.rows||[]).forEach(x=>{const c=calvOf({...x,date:x.date||r.date});if(c&&c>=td&&c<=lim)calv++}));
+  const c=campoDoc(),rain=c?c.lluvias.filter(l=>(l.date||"").startsWith(month)).reduce((s,l)=>s+(+l.mm||0),0):0;
+  $("home-kpis").innerHTML=[[all.length,t("hk-cows")],[rt?rt.pc+"%":"—",t("hk-rate")],[calv,t("hk-calv")],[Math.round(rain*10)/10,t("hk-rain")]].map(([a,b])=>`<div class="kpi"><b>${esc(a)}</b>${esc(b)}</div>`).join("");
+  const pend=vis().reduce((s,r)=>s+(r.rows||[]).filter(x=>x.result==="pendiente").length,0);
+  $("qa-tacto-s").textContent=pend?tf("qaTS",pend):t("qaT0");
+  $("qa-rain-s").textContent=tf("qaRS",Math.round(rain*10)/10);
+  const it=agendaItems(),col={late:"var(--bad)",now:"var(--warn)",soon:"var(--field)",info:"var(--soft)"};
+  $("agenda").innerHTML=it.length?it.map((x,i)=>`<li><span class="dot" style="background:${col[x.k]}"></span><span class="txt">${esc(x.txt)}${x.when?`<span class="when">${esc(x.when)}</span>`:""}</span><button class="btn sm" data-ag="${i}">${esc(t("ag-go"))}</button></li>`).join(""):`<li><span class="dot" style="background:var(--ok)"></span><span class="txt">${esc(t("ag-none"))}</span></li>`;
+  $("agenda").querySelectorAll("[data-ag]").forEach(b=>b.onclick=()=>it[+b.dataset.ag].act());
+}
+$("qa-iatf").onclick=()=>{flush();const v=vis();const empty=cur&&!cur.rows.length;if(!empty)open(fresh());setMode("iatf");go("libreta")};
+$("qa-tacto").onclick=()=>{flush();const r=vis().filter(r=>(r.rows||[]).some(x=>x.result==="pendiente")).sort((a,b)=>(b.date||"").localeCompare(a.date||""))[0];if(r)open(clone(r));setMode("tacto");go("libreta")};
+$("qa-rain").onclick=()=>{go("campo");setTimeout(()=>{if(can("editar"))$("r-mm").focus()},60)};
+$("qa-find").onclick=()=>{go("rodeo");setTimeout(()=>$("rq").focus(),60)};
+
+/* ---------- campo: rain + paddocks ---------- */
+const USOS=["pastura","verdeo","agricola","natural","rastrojo"];
+function campoDoc(){if(!est)return null;let c=rounds.find(r=>r.kind==="campo"&&r.estId===est.code);
+  if(!c){c={id:"campo-"+est.code,kind:"campo",estId:est.code,lluvias:[],lotes:[],updated:0};rounds.push(c)}
+  c.lluvias=c.lluvias||[];c.lotes=c.lotes||[];return c}
+let campoT;
+function saveCampo(){const c=campoDoc();if(!c)return;c.updated=Date.now();clearTimeout(campoT);
+  campoT=setTimeout(async()=>{if(online()){const {id,...body}=c;try{await db.collection("rondas").doc(id).set(body)}catch(e){toast(t("cantSave"))}}else saveLocal()},500)}
+function renderCampo(){
+  const c=campoDoc();if(!c)return;const ed=can("editar");
+  if(!$("r-date").value)$("r-date").value=today();
+  const L=c.lluvias.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")),td=today(),month=td.slice(0,7),year=td.slice(0,4);
+  const sum=f=>Math.round(L.filter(f).reduce((s,l)=>s+(+l.mm||0),0)*10)/10;
+  const months=[];let d=new Date(td.slice(0,7)+"-15T12:00:00Z");for(let i=11;i>=0;i--){const x=new Date(d);x.setUTCMonth(d.getUTCMonth()-i);months.push(x.toISOString().slice(0,7))}
+  const mm=months.map(m=>sum(l=>(l.date||"").startsWith(m)));
+  $("rain-kpis").innerHTML=[[sum(l=>(l.date||"").startsWith(month)),t("rk-month")],[mm.reduce((a,b)=>a+b,0).toFixed(0),t("rk-12")],[sum(l=>(l.date||"").startsWith(year)),t("rk-year")],[L.length,t("rk-n")]].map(([a,b])=>`<div class="kpi"><b>${esc(a)}</b>${esc(b)}</div>`).join("");
+  const mx=Math.max(...mm,1),loc=lang==="pt"?"pt-BR":lang==="en"?"en-US":"es-AR";
+  $("rain-chart").innerHTML=L.length?`<div class="cols">${mm.map(v=>`<div class="col"><b>${v?Math.round(v):""}</b><i style="height:${v?Math.max(4,100*v/mx):0}%;background:#2f7fb5"></i></div>`).join("")}</div><div class="colx">${months.map(m=>`<span>${esc(new Date(m+"-15T12:00:00Z").toLocaleDateString(loc,{month:"short"}))}</span>`).join("")}</div>`:`<p class="empty" style="padding:12px">${esc(t("rain-none"))}</p>`;
+  $("rain-list").innerHTML=L.slice(0,15).map(l=>`<li><b>${esc(l.mm)} mm</b><span>${esc(fmt(l.date))}${l.where?" · "+esc(l.where):""}</span>${ed?`<button class="del" data-rd="${esc(l.id)}" aria-label="${esc(t("del"))}">×</button>`:""}</li>`).join("");
+  $("rain-list").querySelectorAll("[data-rd]").forEach(b=>b.onclick=()=>{const i=c.lluvias.findIndex(x=>x.id===b.dataset.rd);if(i<0)return;const [x]=c.lluvias.splice(i,1);saveCampo();renderCampo();toast(t("deleted"),t("undo"),()=>{c.lluvias.push(x);saveCampo();renderCampo()})});
+  $("gauges").innerHTML=[...new Set(c.lluvias.map(l=>l.where).filter(Boolean))].map(g=>`<option value="${esc(g)}">`).join("");
+  // lots
+  const ha=c.lotes.reduce((s,l)=>s+(+l.ha||0),0),byUse={};c.lotes.forEach(l=>{byUse[l.uso]=(byUse[l.uso]||0)+(+l.ha||0)});
+  $("lot-kpis").innerHTML=c.lotes.length?[[Math.round(ha),t("lk-ha")],[c.lotes.length,t("lk-n")],...Object.entries(byUse).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([u,h])=>[Math.round(h)+" ha",t("u-"+u)])].map(([a,b])=>`<div class="kpi"><b>${esc(a)}</b>${esc(b)}</div>`).join(""):"";
+  const D=ed?"":" disabled";
+  $("lot-list").innerHTML=c.lotes.length?c.lotes.map((l,i)=>`<div class="lot" data-lot="${i}">
+<label class="lname"><span>${esc(t("l-name"))}</span><input data-lf="name" value="${esc(l.name||"")}"${D}></label>
+<label><span>${esc(t("l-ha"))}</span><input data-lf="ha" type="number" min="0" step="0.5" inputmode="decimal" value="${esc(l.ha||"")}"${D}></label>
+<label><span>${esc(t("l-use"))}</span><select data-lf="uso"${D}>${USOS.map(u=>`<option value="${u}"${u===l.uso?" selected":""}>${esc(t("u-"+u))}</option>`).join("")}</select></label>
+<label><span>${esc(t("l-crop"))}</span><input data-lf="cultivo" value="${esc(l.cultivo||"")}" list="crops"${D}></label>
+<label><span>${esc(t("l-sow"))}</span><input data-lf="siembra" type="date" value="${esc(l.siembra||"")}"${D}></label>
+${ed?`<button class="del" data-ld="${i}" aria-label="${esc(t("del"))}">×</button>`:"<span></span>"}
+<label class="notes"><span>${esc(t("l-notes"))}</span><input data-lf="notas" value="${esc(l.notas||"")}"${D}></label></div>`).join("")+`<datalist id="crops">${["Soja","Maíz","Trigo","Girasol","Sorgo","Avena","Alfalfa","Raigrás","Festuca","Moha"].map(x=>`<option value="${x}">`).join("")}</datalist>`:`<p class="empty" style="padding:12px">${esc(t("lot-none"))}</p>`;
+  $("lot-list").querySelectorAll("[data-lf]").forEach(el=>el.addEventListener("change",()=>{const i=+el.closest("[data-lot]").dataset.lot;c.lotes[i][el.dataset.lf]=el.value.trim();saveCampo();renderCampo()}));
+  $("lot-list").querySelectorAll("[data-ld]").forEach(b=>b.onclick=()=>{const i=+b.dataset.ld,[x]=c.lotes.splice(i,1);saveCampo();renderCampo();toast(t("deleted"),t("undo"),()=>{c.lotes.splice(i,0,x);saveCampo();renderCampo()})});
+}
+$("rainform").addEventListener("submit",e=>{e.preventDefault();const c=campoDoc();if(!c)return;const mm=parseFloat($("r-mm").value);if(!(mm>=0))return;
+  c.lluvias.push({id:uid(),date:$("r-date").value||today(),mm,where:$("r-where").value.trim(),by:me?me.id:""});saveCampo();$("r-mm").value="";renderCampo();toast(t("rainSaved"))});
+$("lot-add").onclick=()=>{const c=campoDoc();if(!c)return;c.lotes.push({name:t("newLot")+" "+(c.lotes.length+1),ha:"",uso:"pastura",cultivo:"",siembra:"",notas:""});saveCampo();renderCampo();
+  const ins=$("lot-list").querySelectorAll('[data-lf="name"]');if(ins.length){ins[ins.length-1].focus();ins[ins.length-1].select()}};
 /* ---------- start ---------- */
 rounds=loadLocal();
 applyLang();
