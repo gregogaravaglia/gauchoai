@@ -21,16 +21,16 @@ const PROMPTS: Record<string, (y: string) => string> = {
 Extract every animal row you can see. Do not invent rows. Keep ear-tag numbers exactly as written (letters, dashes, spaces).
 Abbreviations: "vaq", "vq", "nov" = vaquillona; "v", "vaca", "mult" = vaca. A bull may be written as a name, code or straw (pajuela) reference.
 Dates are day/month. If a year is missing assume ${year}. Use YYYY-MM-DD or "" if unknown. A date or technician written once at the top applies to all rows.
-If a cell is hard to read, give your best guess and add that field's name to "unsure".
+If a cell is empty, or you cannot read it with reasonable confidence, leave that field as an empty string "". Do not guess: the user fills in blanks by hand.
 Reply with ONLY this JSON:
-{"header":{"ranch":"","date":"","technician":""},"rows":[{"tag":"","category":"vaca|vaquillona","date":"","bull":"","technician":"","notes":"","unsure":["tag"]}]}`,
+{"header":{"ranch":"","date":"","technician":""},"rows":[{"tag":"","category":"vaca|vaquillona","date":"","bull":"","technician":"","notes":""}]}`,
   tacto: (year) => `You are reading photo(s) of a handwritten cattle pregnancy-check sheet (tacto rectal or ecografía) from a ranch in Argentina or Uruguay, done weeks after a fixed-time insemination round. Text is usually Spanish, often abbreviated. ${COMUN}
 Extract every animal row. Do not invent rows. Keep ear-tag numbers exactly as written.
 Result: "P", "+", "preñ", "pr", "sí", a number of days or a size (e.g. "60d", "cabeza", "cuerpo", "cola", "chica", "grande") = preñada; "V", "-", "vac", "0", "no" = vacía. Put any extra detail (days of gestation, cabeza/cuerpo/cola, observations) in "notes".
 Dates are day/month. If a year is missing assume ${year}. Use YYYY-MM-DD or "". A date written once at the top applies to all rows.
-If a cell is hard to read, give your best guess and add that field's name to "unsure".
+If a cell is empty, or you cannot read it with reasonable confidence, leave that field as an empty string "". Do not guess: the user fills in blanks by hand.
 Reply with ONLY this JSON:
-{"header":{"date":""},"rows":[{"tag":"","result":"preñada|vacía","notes":"","unsure":["tag"]}]}`,
+{"header":{"date":""},"rows":[{"tag":"","result":"preñada|vacía|","notes":""}]}`,
 };
 
 Deno.serve(async (req) => {

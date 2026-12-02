@@ -1,5 +1,5 @@
 // GauchoAI service worker: la app abre aunque no haya señal.
-const CACHE = "gauchoai-v2";
+const CACHE = "gauchoai-v4";
 const SHELL = ["./", "index.html", "config.js", "logo.png", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {

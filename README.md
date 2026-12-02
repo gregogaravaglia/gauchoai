@@ -30,6 +30,12 @@ En la versión en la nube los permisos los hace cumplir la base de datos: los co
 
 > Seguridad: es un prototipo. Los perfiles no tienen contraseña, y quien tenga el link y el código puede ver y editar las rondas de ese establecimiento.
 
+## Campo: clima, lluvias y lotes
+
+- **Clima**: pronóstico de 7 días, temperatura, humedad, viento, alertas de helada, calor fuerte y lluvia fuerte (también aparecen en la agenda de Inicio), y balance hídrico de la última semana (lluvia menos evapotranspiración). Usa [Open-Meteo](https://open-meteo.com/), que es gratis y no pide clave. La ubicación se elige buscando la localidad o con el GPS del celular. Desde la versión de Claude puede no funcionar porque esa versión bloquea pedidos a otros sitios; en tu sitio web sí funciona.
+- **Lluvias**: registro por pluviómetro, acumulado del mes, del año y de 12 meses. Se puede pasar la lluvia estimada de los últimos 7 días al registro con un botón.
+- **Lotes**: hectáreas, uso, cultivo y fecha de siembra.
+
 ## Dos versiones
 
 | Versión | Lectura de fotos con IA | Dónde se guardan los datos |
