@@ -235,3 +235,18 @@ do $$ declare f text; begin
     execute format('grant execute on function public.%s to authenticated', f);
   end loop;
 end $$;
+
+-- ---------- Notificaciones push ----------
+-- Un registro por cada celular o navegador que activó las notificaciones.
+create table if not exists public.push_subs (
+  endpoint text primary key,
+  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  p256dh text not null,
+  auth text not null,
+  lang text not null default 'es',
+  created_at timestamptz not null default now()
+);
+alter table public.push_subs enable row level security;
+drop policy if exists push_propias on public.push_subs;
+create policy push_propias on public.push_subs for all
+  using (user_id = auth.uid()) with check (user_id = auth.uid());

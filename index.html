@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>GauchoAI · Libreta de IATF</title>
 <meta name="description" content="GauchoAI, un producto de Livestock: pasá en limpio la planilla de IATF con una foto, cargá el tacto y mirá la preñez por toro.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b7d2a'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='white' font-family='Georgia'%3EG%3C/text%3E%3C/svg%3E">
@@ -376,6 +376,30 @@ td .miss,.sheet .miss{border:1.5px dashed var(--warn)!important;background:#fff8
 .wxd span{font-size:22px}.wxd small{color:var(--soft);font-size:12px}.wxd .mm{color:#2f7fb5;font-weight:600}
 .okc{color:var(--ok)}.badc{color:var(--bad)}
 #wx-import{white-space:normal;text-align:center;line-height:1.3;padding-block:10px}
+.tab{position:relative}
+.tbadge{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--bad);color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center}
+.tabs:not(.bottom) .tbadge{position:static;margin-left:6px;display:inline-block}
+.tbadge[hidden]{display:none!important}
+.avh{font-size:15px;margin:0 0 8px;font-family:inherit;font-weight:700}
+.avlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.avi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px;border-radius:12px;background:var(--bg)}
+.avi.news{grid-template-columns:1fr;gap:6px}
+.avi b{display:block;font-weight:600}.avi small{color:var(--soft);font-size:13px}.avi p{margin:4px 0;font-size:14px;color:var(--ink)}
+.avi.new{box-shadow:inset 3px 0 0 var(--field);background:color-mix(in srgb,var(--field) 7%,var(--bg))}
+.avic{width:10px;height:10px;border-radius:50%;background:var(--soft)}
+.avic.t-tacto,.avic.t-res{background:var(--ok)}.avic.t-iatf{background:var(--tag)}.avic.t-rain{background:#2f7fb5}
+.avsrc{justify-self:start;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--hover);color:var(--ink)}
+.avsrc.s-senasa{background:#e3eefb;color:#1d4f7a}.avsrc.s-livestock{background:#111;color:#fff}
+@media(max-width:899px){
+  .tabs.bottom{grid-template-columns:repeat(6,minmax(0,1fr));padding:4px max(10px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+  .tabs.bottom .tab{font-size:11px;padding:6px 0;min-width:0}
+  .tabs.bottom .tab span[data-i]{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+html{-webkit-text-size-adjust:100%;touch-action:manipulation}
+button,a,label,input,select,textarea,.acard{touch-action:manipulation}
+input,select,textarea{font-size:max(16px,1em)}
+.newsf{margin-top:14px;display:grid;gap:8px}.newsf summary{cursor:pointer;font-weight:600}.newsf input,.newsf textarea{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--ink);width:100%;font:inherit;font-size:16px;margin-top:8px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -389,7 +413,7 @@ td .miss,.sheet .miss{border:1.5px dashed var(--warn)!important;background:#fff8
       <div class="lang" id="langpop" role="group" aria-label="Idioma / Language" hidden><button id="l-es" aria-pressed="true" title="Español"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#74acdf"/><rect y="6.67" width="30" height="6.66" fill="#fff"/><circle cx="15" cy="10" r="2.3" fill="#f6b40e" stroke="#85340a" stroke-width=".4"/></svg><span>ES</span></button><button id="l-en" aria-pressed="false" title="English"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><g fill="#b22234"><rect y="0.00" width="30" height="1.54"/><rect y="3.08" width="30" height="1.54"/><rect y="6.15" width="30" height="1.54"/><rect y="9.23" width="30" height="1.54"/><rect y="12.31" width="30" height="1.54"/><rect y="15.38" width="30" height="1.54"/><rect y="18.46" width="30" height="1.54"/></g><rect width="13" height="10.77" fill="#3c3b6e"/><g fill="#fff"><circle cx="1.60" cy="1.50" r=".45"/><circle cx="4.05" cy="1.50" r=".45"/><circle cx="6.50" cy="1.50" r=".45"/><circle cx="8.95" cy="1.50" r=".45"/><circle cx="11.40" cy="1.50" r=".45"/><circle cx="1.60" cy="4.10" r=".45"/><circle cx="4.05" cy="4.10" r=".45"/><circle cx="6.50" cy="4.10" r=".45"/><circle cx="8.95" cy="4.10" r=".45"/><circle cx="11.40" cy="4.10" r=".45"/><circle cx="1.60" cy="6.70" r=".45"/><circle cx="4.05" cy="6.70" r=".45"/><circle cx="6.50" cy="6.70" r=".45"/><circle cx="8.95" cy="6.70" r=".45"/><circle cx="11.40" cy="6.70" r=".45"/><circle cx="1.60" cy="9.30" r=".45"/><circle cx="4.05" cy="9.30" r=".45"/><circle cx="6.50" cy="9.30" r=".45"/><circle cx="8.95" cy="9.30" r=".45"/><circle cx="11.40" cy="9.30" r=".45"/></g></svg><span>EN</span></button><button id="l-pt" aria-pressed="false" title="Português"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><path d="M15 2.2 27.2 10 15 17.8 2.8 10z" fill="#ffdf00"/><circle cx="15" cy="10" r="4.3" fill="#002776"/><path d="M10.9 9.1c2.7-.6 5.6-.2 8 1.1" stroke="#fff" stroke-width=".7" fill="none"/></svg><span>PT</span></button></div></div>
   </div>
 </header>
-<nav class="tabs" id="tabs" aria-label="Secciones"><button class="tab" data-tab="inicio" id="tab-inicio"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg><span data-i="tab-inicio">Inicio</span></button><button class="tab" data-tab="libreta" id="tab-libreta"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span data-i="tab-libreta">Libreta</span></button><button class="tab" data-tab="informe" id="tab-informe"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M10 20V5M15 20v-7M20 20V8"/></svg><span data-i="tab-informe">Informe</span></button><button class="tab" data-tab="rodeo" id="tab-rodeo"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9c1.5-3 4-4 8-4s6.5 1 8 4l-2 1c-.3 4-2.6 8-6 8s-5.7-4-6-8z"/><path d="M4 9 2.5 6.5M20 9l1.5-2.5"/><circle cx="9.5" cy="11" r=".6"/><circle cx="14.5" cy="11" r=".6"/></svg><span data-i="tab-rodeo">Rodeo</span></button><button class="tab" data-tab="campo" id="tab-campo"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 20c0-5 2-8 6-11M12 20V9M18 20c0-5-2-8-6-11"/><path d="M15.5 4.5c1.8.2 3 1.4 3 3.2-1.8-.2-3-1.4-3-3.2zM8.5 4.5c-1.8.2-3 1.4-3 3.2 1.8-.2 3-1.4 3-3.2z"/></svg><span data-i="tab-campo">Campo</span></button></nav>
+<nav class="tabs" id="tabs" aria-label="Secciones"><button class="tab" data-tab="inicio" id="tab-inicio"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg><span data-i="tab-inicio">Inicio</span></button><button class="tab" data-tab="libreta" id="tab-libreta"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span data-i="tab-libreta">Libreta</span></button><button class="tab" data-tab="informe" id="tab-informe"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M10 20V5M15 20v-7M20 20V8"/></svg><span data-i="tab-informe">Informe</span></button><button class="tab" data-tab="rodeo" id="tab-rodeo"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7.5C5 7.5 3.2 6.6 2.5 5c1.9-.3 3.8.1 5 1.2"/><path d="M17 7.5c2 0 3.8-.9 4.5-2.5-1.9-.3-3.8.1-5 1.2"/><path d="M7.2 7.5h9.6c.5 0 .8.4.8.9-.3 2.8-1 5-2.2 6.6"/><path d="M7.2 7.5c-.5 0-.8.4-.8.9.3 2.8 1 5 2.2 6.6"/><rect x="8" y="14.5" width="8" height="5.5" rx="2.6"/><path d="M10.6 17.3h.01M13.4 17.3h.01M9.6 11h.01M14.4 11h.01" stroke-width="2.4"/></svg><span data-i="tab-rodeo">Rodeo</span></button><button class="tab" data-tab="campo" id="tab-campo"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5h18M12 20.5v-7"/><path d="M12 13.5c0-3.3-2.4-5.5-6-5.5 0 3.3 2.4 5.5 6 5.5zM12 15.5c0-3.3 2.4-5.5 6-5.5 0 3.3-2.4 5.5-6 5.5z"/><circle cx="18.5" cy="4.5" r="1.8"/></svg><span data-i="tab-campo">Campo</span></button><button class="tab" data-tab="avisos" id="tab-avisos"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/></svg><span data-i="tab-avisos">Avisos</span><span class="tbadge" hidden></span></button></nav>
 <main id="work">
 
 <section class="view" id="v-inicio" data-view="inicio">
@@ -503,6 +527,10 @@ td .miss,.sheet .miss{border:1.5px dashed var(--warn)!important;background:#fff8
   <div class="card pad" id="senasa-sec"><h2 data-i="senasaT">SENASA y TRAZA</h2><p class="note" data-i="senasaS"></p><div id="senasa-body" class="stackg"></div></div>
 </section>
 
+<section class="view" id="v-avisos" data-view="avisos" hidden>
+  <div class="card pad"><div class="rephead"><h2 data-i="avT">Avisos</h2><button class="linkbtn" id="av-read" data-i="avRead">Marcar como leído</button></div><div id="av-todo"></div><div class="filt" id="av-filt" role="group" style="margin:12px 0"></div><ul class="avlist" id="av-list"></ul></div>
+  <div class="card pad" id="push-card"><div id="push-body"></div></div>
+</section>
 <section class="view" id="v-campo" data-view="campo" hidden>
   <div class="card pad" id="wx-card"><div class="rephead"><h2 data-i="wxT">Clima</h2><button class="linkbtn edit-only" id="wx-change" hidden data-i="wxChange">Cambiar lugar</button></div><div id="wx-body" class="stackg"></div></div>
   <div class="card pad"><h2 data-i="rainT">Lluvias</h2><p class="note" data-i="rainS"></p>
@@ -516,7 +544,7 @@ td .miss,.sheet .miss{border:1.5px dashed var(--warn)!important;background:#fff8
   </div>
 </section>
 </main>
-<nav class="tabs bottom" id="tabsb" aria-label="Secciones"><button class="tab" data-tab="inicio" id="tabb-inicio"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg><span data-i="tab-inicio">Inicio</span></button><button class="tab" data-tab="libreta" id="tabb-libreta"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span data-i="tab-libreta">Libreta</span></button><button class="tab" data-tab="informe" id="tabb-informe"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M10 20V5M15 20v-7M20 20V8"/></svg><span data-i="tab-informe">Informe</span></button><button class="tab" data-tab="rodeo" id="tabb-rodeo"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9c1.5-3 4-4 8-4s6.5 1 8 4l-2 1c-.3 4-2.6 8-6 8s-5.7-4-6-8z"/><path d="M4 9 2.5 6.5M20 9l1.5-2.5"/><circle cx="9.5" cy="11" r=".6"/><circle cx="14.5" cy="11" r=".6"/></svg><span data-i="tab-rodeo">Rodeo</span></button><button class="tab" data-tab="campo" id="tabb-campo"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 20c0-5 2-8 6-11M12 20V9M18 20c0-5-2-8-6-11"/><path d="M15.5 4.5c1.8.2 3 1.4 3 3.2-1.8-.2-3-1.4-3-3.2zM8.5 4.5c-1.8.2-3 1.4-3 3.2 1.8-.2 3-1.4 3-3.2z"/></svg><span data-i="tab-campo">Campo</span></button></nav>
+<nav class="tabs bottom" id="tabsb" aria-label="Secciones"><button class="tab" data-tab="inicio" id="tabb-inicio"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg><span data-i="tab-inicio">Inicio</span></button><button class="tab" data-tab="libreta" id="tabb-libreta"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span data-i="tab-libreta">Libreta</span></button><button class="tab" data-tab="informe" id="tabb-informe"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M10 20V5M15 20v-7M20 20V8"/></svg><span data-i="tab-informe">Informe</span></button><button class="tab" data-tab="rodeo" id="tabb-rodeo"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7.5C5 7.5 3.2 6.6 2.5 5c1.9-.3 3.8.1 5 1.2"/><path d="M17 7.5c2 0 3.8-.9 4.5-2.5-1.9-.3-3.8.1-5 1.2"/><path d="M7.2 7.5h9.6c.5 0 .8.4.8.9-.3 2.8-1 5-2.2 6.6"/><path d="M7.2 7.5c-.5 0-.8.4-.8.9.3 2.8 1 5 2.2 6.6"/><rect x="8" y="14.5" width="8" height="5.5" rx="2.6"/><path d="M10.6 17.3h.01M13.4 17.3h.01M9.6 11h.01M14.4 11h.01" stroke-width="2.4"/></svg><span data-i="tab-rodeo">Rodeo</span></button><button class="tab" data-tab="campo" id="tabb-campo"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5h18M12 20.5v-7"/><path d="M12 13.5c0-3.3-2.4-5.5-6-5.5 0 3.3 2.4 5.5 6 5.5zM12 15.5c0-3.3 2.4-5.5 6-5.5 0 3.3-2.4 5.5-6 5.5z"/><circle cx="18.5" cy="4.5" r="1.8"/></svg><span data-i="tab-campo">Campo</span></button><button class="tab" data-tab="avisos" id="tabb-avisos"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/></svg><span data-i="tab-avisos">Avisos</span><span class="tbadge" hidden></span></button></nav>
 <div class="modal" id="m-auth" hidden role="dialog" aria-modal="true" aria-labelledby="auth-t"></div>
 <div class="modal" id="m-onb" hidden role="dialog" aria-modal="true" aria-labelledby="onb-t"></div>
 <div class="modal" id="m-team" hidden role="dialog" aria-modal="true"></div>
@@ -550,6 +578,9 @@ Object.assign(T.pt,{"tab-inicio":"Início","tab-libreta":"Caderneta","tab-inform
 Object.assign(T.es,{"wx-claude":"El clima no se puede cargar dentro de Claude, porque Claude bloquea conexiones a otros sitios. Abrí GauchoAI desde tu sitio web y elegí la ubicación ahí.",missing:"Falta",wxT:"Clima",wxChange:"Cambiar lugar","wx-intro":"Elegí la localidad del campo para ver el pronóstico, alertas de helada y calor, y la lluvia estimada.","wx-ph":"Localidad, ej: Villa Mercedes","wx-search":"Buscar","wx-gps":"Usar mi ubicación actual","wx-none":"No encontré ese lugar. Probá con la localidad más cercana.","wx-fail":"No se pudo traer el clima. Revisá la conexión.","wx-retry":"Reintentar","wx-loading":"Cargando el clima…","wx-here":"Mi ubicación","wx-gpsno":"No se pudo obtener la ubicación.","wx-noloc":"Todavía no se eligió la ubicación del campo.","wx-feels":"Sensación","wx-hum":"Humedad","wx-wind":"Viento","wx-today":"Hoy","wx-p7":"mm últimos 7 días (estimado)","wx-et7":"mm evapotranspiración 7 días","wx-bal":"balance hídrico (mm)","wx-balnote":"Balance = lluvia menos lo que pierde un pasto de referencia (ET0). Negativo: el suelo se está secando.","wx-import":"Pasar la lluvia de los últimos 7 días al registro","wx-imported":n=>`Agregué ${n} ${n===1?"día":"días"} de lluvia.`,"wx-already":"Esos días ya estaban en el registro.","wx-src":a=>`Actualizado ${a}. Datos de`,"wx-now":"recién","wx-ago":n=>`hace ${n} min`,"wx-frost":(d,v)=>`Helada probable el ${d} (mínima ${v}°).`,"wx-heat":(d,v)=>`Calor fuerte el ${d} (${v}°): asegurá sombra y agua para la hacienda.`,"wx-storm":(d,v)=>`Lluvia fuerte el ${d}: ${v} mm pronosticados.`});
 Object.assign(T.en,{"wx-claude":"Weather can't load inside Claude, which blocks connections to other sites. Open GauchoAI from your website and set the location there.",missing:"Missing",wxT:"Weather",wxChange:"Change place","wx-intro":"Pick the ranch's town to see the forecast, frost and heat alerts, and estimated rainfall.","wx-ph":"Town, e.g. Villa Mercedes","wx-search":"Search","wx-gps":"Use my current location","wx-none":"Couldn't find that place. Try the nearest town.","wx-fail":"Couldn't load the weather. Check your connection.","wx-retry":"Try again","wx-loading":"Loading weather…","wx-here":"My location","wx-gpsno":"Couldn't get your location.","wx-noloc":"The ranch location hasn't been set yet.","wx-feels":"Feels like","wx-hum":"Humidity","wx-wind":"Wind","wx-today":"Today","wx-p7":"mm last 7 days (estimated)","wx-et7":"mm evapotranspiration 7 days","wx-bal":"water balance (mm)","wx-balnote":"Balance = rain minus what a reference pasture loses (ET0). Negative: the soil is drying out.","wx-import":"Add the last 7 days of rain to the log","wx-imported":n=>`Added ${n} ${n===1?"day":"days"} of rain.`,"wx-already":"Those days were already in the log.","wx-src":a=>`Updated ${a}. Data from`,"wx-now":"just now","wx-ago":n=>`${n} min ago`,"wx-frost":(d,v)=>`Frost likely on ${d} (low ${v}°).`,"wx-heat":(d,v)=>`Strong heat on ${d} (${v}°): make sure cattle have shade and water.`,"wx-storm":(d,v)=>`Heavy rain on ${d}: ${v} mm forecast.`});
 Object.assign(T.pt,{"wx-claude":"O clima não carrega dentro do Claude, que bloqueia conexões com outros sites. Abra o GauchoAI pelo seu site e escolha o local lá.",missing:"Falta",wxT:"Clima",wxChange:"Trocar local","wx-intro":"Escolha a cidade da fazenda para ver a previsão, alertas de geada e calor e a chuva estimada.","wx-ph":"Cidade, ex: Bagé","wx-search":"Buscar","wx-gps":"Usar minha localização atual","wx-none":"Não encontrei esse lugar. Tente a cidade mais próxima.","wx-fail":"Não foi possível carregar o clima. Verifique a conexão.","wx-retry":"Tentar de novo","wx-loading":"Carregando o clima…","wx-here":"Minha localização","wx-gpsno":"Não foi possível obter a localização.","wx-noloc":"A localização da fazenda ainda não foi definida.","wx-feels":"Sensação","wx-hum":"Umidade","wx-wind":"Vento","wx-today":"Hoje","wx-p7":"mm últimos 7 dias (estimado)","wx-et7":"mm evapotranspiração 7 dias","wx-bal":"balanço hídrico (mm)","wx-balnote":"Balanço = chuva menos o que uma pastagem de referência perde (ET0). Negativo: o solo está secando.","wx-import":"Passar a chuva dos últimos 7 dias para o registro","wx-imported":n=>`Adicionei ${n} ${n===1?"dia":"dias"} de chuva.`,"wx-already":"Esses dias já estavam no registro.","wx-src":a=>`Atualizado ${a}. Dados de`,"wx-now":"agora","wx-ago":n=>`há ${n} min`,"wx-frost":(d,v)=>`Geada provável em ${d} (mínima ${v}°).`,"wx-heat":(d,v)=>`Calor forte em ${d} (${v}°): garanta sombra e água para o gado.`,"wx-storm":(d,v)=>`Chuva forte em ${d}: ${v} mm previstos.`});
+Object.assign(T.es,{"nf-t":"Mandar una novedad a todos","nf-title":"Título","nf-body":"Texto (máx. 300 caracteres)","nf-send":"Enviar notificación","nf-note":"Llega como notificación a todos los que las activaron. Para que también quede en la pestaña Avisos, agregala a novedades.json.","nf-sent":n=>`Enviada a ${n} ${n===1?"dispositivo":"dispositivos"}.`,"tab-avisos":"Avisos",avT:"Avisos",avRead:"Marcar como leído","av-all":"Todo","av-team":"Equipo","av-news":"Novedades","av-todo":"Para hacer","av-you":"Vos","av-iatf":(w,n)=>`${w} cargó la IATF: ${n} ${n===1?"animal":"animales"}`,"av-tacto":(w,n)=>`${w} cargó el tacto: ${n} ${n===1?"vaca actualizada":"vacas actualizadas"}`,"av-res":(w,n)=>`${w} marcó a mano el tacto de ${n} ${n===1?"vaca":"vacas"}`,"av-rain":(w,n)=>`${w} registró ${n} mm de lluvia`,"av-iatf-me":n=>`Cargaste la IATF: ${n} ${n===1?"animal":"animales"}`,"av-tacto-me":n=>`Cargaste el tacto: ${n} ${n===1?"vaca actualizada":"vacas actualizadas"}`,"av-res-me":n=>`Marcaste a mano el tacto de ${n} ${n===1?"vaca":"vacas"}`,"av-rain-me":n=>`Registraste ${n} mm de lluvia`,"av-h":n=>`hace ${n} h`,"av-see":"Ver","av-more":"Leer más","av-empty":"Todavía no hay avisos. Cuando alguien del equipo cargue una IATF, un tacto o una lluvia, aparece acá.","push-t":"Notificaciones en el celular","push-why":"Te avisa cuando alguien del equipo carga una IATF, un tacto o una lluvia, y las novedades de GauchoAI, Livestock y SENASA, aunque tengas la app cerrada.","push-on":"Activar notificaciones","push-off":"Desactivar en este dispositivo","push-yes":"Notificaciones activadas en este dispositivo.","push-denied":"No se dio permiso para notificaciones.","push-blocked":"Las notificaciones están bloqueadas para este sitio. Activalas desde los ajustes del navegador o del celular.","push-fail":"No se pudieron activar","push-ios":"En iPhone: primero agregá GauchoAI a la pantalla de inicio (botón Compartir → Agregar a inicio), abrila desde ese ícono y volvé a esta pestaña para activar las notificaciones.","push-na":"Este navegador no admite notificaciones.","push-local":"Con la app abierta en segundo plano te avisa de lo nuevo. Para recibirlas con la app cerrada hace falta la versión online con cuentas.","push-locon":"Avisos activados en este navegador.","push-claude":"Las notificaciones al celular funcionan en tu sitio web con cuentas, no dentro de Claude. Acá igual ves los avisos del equipo."});
+Object.assign(T.en,{"nf-t":"Send news to everyone","nf-title":"Title","nf-body":"Text (max 300 characters)","nf-send":"Send notification","nf-note":"Arrives as a notification for everyone who turned them on. To also keep it in the Alerts tab, add it to novedades.json.","nf-sent":n=>`Sent to ${n} ${n===1?"device":"devices"}.`,"tab-avisos":"Alerts",avT:"Alerts",avRead:"Mark as read","av-all":"All","av-team":"Team","av-news":"News","av-todo":"To do","av-you":"You","av-iatf":(w,n)=>`${w} uploaded the FTAI: ${n} ${n===1?"animal":"animals"}`,"av-tacto":(w,n)=>`${w} uploaded the preg check: ${n} ${n===1?"cow":"cows"} updated`,"av-res":(w,n)=>`${w} marked the preg check of ${n} ${n===1?"cow":"cows"} by hand`,"av-rain":(w,n)=>`${w} logged ${n} mm of rain`,"av-h":n=>`${n} h ago`,"av-see":"View","av-more":"Read more","av-empty":"No alerts yet. When someone on the team uploads an FTAI, a preg check or rain, it shows up here.","push-t":"Phone notifications","push-why":"Get notified when someone on the team uploads an FTAI, a preg check or rain, plus news from GauchoAI, Livestock and SENASA, even with the app closed.","push-on":"Turn on notifications","push-off":"Turn off on this device","push-yes":"Notifications are on for this device.","push-denied":"Notification permission wasn't granted.","push-blocked":"Notifications are blocked for this site. Turn them on in your browser or phone settings.","push-fail":"Couldn't turn them on","push-ios":"On iPhone: first add GauchoAI to your Home Screen (Share → Add to Home Screen), open it from that icon and come back to this tab to turn on notifications.","push-na":"This browser doesn't support notifications.","push-local":"While the app is open in the background it alerts you of new activity. Getting them with the app closed needs the online version with accounts.","push-locon":"Alerts are on in this browser.","push-claude":"Phone notifications work on your website with accounts, not inside Claude. You still see team alerts here."});
+Object.assign(T.pt,{"nf-t":"Enviar uma novidade a todos","nf-title":"Título","nf-body":"Texto (máx. 300 caracteres)","nf-send":"Enviar notificação","nf-note":"Chega como notificação para todos que ativaram. Para ficar também na aba Avisos, adicione em novedades.json.","nf-sent":n=>`Enviada para ${n} ${n===1?"aparelho":"aparelhos"}.`,"tab-avisos":"Avisos",avT:"Avisos",avRead:"Marcar como lido","av-all":"Tudo","av-team":"Equipe","av-news":"Novidades","av-todo":"Para fazer","av-you":"Você","av-iatf":(w,n)=>`${w} carregou a IATF: ${n} ${n===1?"animal":"animais"}`,"av-tacto":(w,n)=>`${w} carregou o diagnóstico: ${n} ${n===1?"vaca atualizada":"vacas atualizadas"}`,"av-res":(w,n)=>`${w} marcou à mão o diagnóstico de ${n} ${n===1?"vaca":"vacas"}`,"av-rain":(w,n)=>`${w} registrou ${n} mm de chuva`,"av-h":n=>`há ${n} h`,"av-see":"Ver","av-more":"Ler mais","av-empty":"Ainda não há avisos. Quando alguém da equipe carregar uma IATF, um diagnóstico ou uma chuva, aparece aqui.","push-t":"Notificações no celular","push-why":"Avisa quando alguém da equipe carrega uma IATF, um diagnóstico ou uma chuva, e as novidades do GauchoAI, Livestock e SENASA, mesmo com o app fechado.","push-on":"Ativar notificações","push-off":"Desativar neste aparelho","push-yes":"Notificações ativadas neste aparelho.","push-denied":"A permissão de notificações não foi dada.","push-blocked":"As notificações estão bloqueadas para este site. Ative nos ajustes do navegador ou do celular.","push-fail":"Não foi possível ativar","push-ios":"No iPhone: primeiro adicione o GauchoAI à Tela de Início (Compartilhar → Adicionar à Tela de Início), abra por esse ícone e volte a esta aba para ativar as notificações.","push-na":"Este navegador não aceita notificações.","push-local":"Com o app aberto em segundo plano, avisa o que há de novo. Para receber com o app fechado é preciso a versão on-line com contas.","push-locon":"Avisos ativados neste navegador.","push-claude":"As notificações no celular funcionam no seu site com contas, não dentro do Claude. Aqui você vê os avisos da equipe mesmo assim."});
 T.es.tour[0]=["Bienvenido a GauchoAI","Tu mano derecha en el campo. Abajo tenés las pestañas: Inicio (agenda del día), Libreta (IATF y tacto), Informe, Rodeo (fichas por animal y SENASA) y Campo (clima, lluvias y lotes)."];
 T.en.tour[0]=["Welcome to GauchoAI","Your right hand on the ranch. The tabs: Home (today's to-dos), Log (FTAI and checks), Report, Herd (records per animal and SENASA) and Farm (weather, rain and fields)."];
 T.pt.tour[0]=["Bem-vindo ao GauchoAI","Seu braço direito no campo. As abas: Início (agenda do dia), Caderneta (IATF e diagnóstico), Relatório, Rebanho (fichas por animal e SENASA) e Campo (clima, chuvas e talhões)."];
@@ -598,7 +629,7 @@ function applyLang(){
   ["es","en","pt"].forEach(l=>$("l-"+l).setAttribute("aria-pressed",lang===l));
   document.querySelectorAll(".stack td").forEach(td=>td.removeAttribute("data-l"));
   modeText();renderRounds();renderRows();renderUnm();setDbNote();renderTeamCard();renderAuthors();renderSenasa();
-  syncFlag();if(est){renderHome();if(curTab==="rodeo")renderRodeo();if(curTab==="campo"){renderCampo();renderWx()}}
+  syncFlag();if(est){renderHome();if(curTab==="rodeo")renderRodeo();if(curTab==="campo"){renderCampo();renderWx()}if(curTab==="avisos")renderAvisos()}
   if(!$("m-onb").hidden)renderOnb();if(!$("m-auth").hidden&&sb)renderAuth();if(!$("m-team").hidden)renderTeam();if(!$("m-tour").hidden)renderTour();
 }
 function setLang(l){lang=l;try{localStorage.setItem("gaucho-lang",l)}catch(e){}applyLang()}
@@ -610,6 +641,7 @@ function renderRounds(){
   const list=vis().sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.updated||0)-(a.updated||0));
   $("rounds").innerHTML=list.map(r=>{const n=(r.rows||[]).length,rt=rateOf(r);return `<li><button data-id="${esc(r.id)}" aria-current="${!!(cur&&r.id===cur.id)}">${esc(r.name||t("untitled"))}<small>${esc(fmt(r.date))} · ${n} ${esc(t("animals"))}${rt?" · "+rt.pc+"%":""}${memName(r.createdBy)?" · "+esc(t("by2")+" "+memName(r.createdBy)):""}</small></button></li>`}).join("");
   renderHist();if(est&&curTab==="inicio")renderHome();if(est&&curTab==="rodeo")renderRodeo();
+  if(est){updateBadge();if(curTab==="avisos")renderAvisos()}
 }
 function renderHist(){
   const done=vis().map(r=>({r,rt:rateOf(r)})).filter(x=>x.rt).sort((a,b)=>(a.r.date||"").localeCompare(b.r.date||"")).slice(-8);
@@ -790,7 +822,7 @@ async function readPhotos(files){
     if(mode==="tacto"){
       const out=await sample.json(TPROMPT(year),{images:files});
       const items=Array.isArray(out?.rows)?out.rows:[],hd=isD(out?.header?.date)?out.header.date:today();
-      const n=applyTacto(items,hd);touch();renderRows();renderRounds();status(tf("readT",n,unmatched.length));return;
+      const n=applyTacto(items,hd);logEv("tacto",n);touch();renderRows();renderRounds();status(tf("readT",n,unmatched.length));return;
     }
     const out=await sample.json(PROMPT(year),{images:files});
     const rows=Array.isArray(out?.rows)?out.rows:[],h=out?.header||{};
@@ -803,7 +835,7 @@ async function readPhotos(files){
       x.bull=String(r.bull??"");x.technician=String(r.technician||h.technician||cur.tech||"");
       x.notes=String(r.notes??"");x.unsure=Array.isArray(r.unsure)?r.unsure.map(String):[];cur.rows.push(x)});
     if(!cur.name&&rows.length){cur.name=(cur.ranch?cur.ranch+" · ":"")+"IATF "+fmtS(cur.date);$("m-name").value=cur.name}
-    touch();renderRows();renderRounds();modeText();status(tf("readok",rows.length));
+    logEv("iatf",rows.length);touch();renderRows();renderRounds();modeText();status(tf("readok",rows.length));
   }catch(e){
     const c=e&&e.code;status((c==="not_granted"||c==="sampling_disabled"?t("denied"):c==="rate_limited"?t("rate"):c==="images_unavailable"?(inClaude?t("needLogin"):t("noimg")):c==="image_rejected"?t("heic"):c==="session_expired"?t("needLogin"):t("fail"))+(c?" ("+c+")":""),true);
   }finally{$("drop").style.pointerEvents=""}
@@ -838,12 +870,12 @@ async function importCSV(file){
   if(mode==="tacto"){
     if(!cur.rows.length){status(t("noIatf"),true);return}
     const n=applyTacto(data.map(r=>({tag:get(r,"tag"),result:get(r,"result"),date:toISO(get(r,"tactoDate")),notes:get(r,"notes")})),today());
-    touch();renderRows();renderRounds();status(tf("readT",n,unmatched.length));return;
+    logEv("tacto",n);touch();renderRows();renderRounds();status(tf("readT",n,unmatched.length));return;
   }
   data.forEach(r=>{const x=blank();x.tag=get(r,"tag");const c=get(r,"category").toLowerCase();x.category=/vaq|heif|novil/.test(c)?"vaquillona":"vaca";
     x.date=toISO(get(r,"date"))||cur.date||"";x.bull=get(r,"bull");x.technician=get(r,"technician")||cur.tech||"";
     x.result=normRes(get(r,"result"))||"pendiente";x.tactoDate=toISO(get(r,"tactoDate"));x.notes=get(r,"notes");if(x.tag)cur.rows.push(x)});
-  touch();renderRows();renderRounds();status(tf("imported",data.length));
+  logEv("iatf",data.length);touch();renderRows();renderRounds();status(tf("imported",data.length));
 }
 $("csvin").onchange=e=>{importCSV(e.target.files[0]);e.target.value=""};
 
@@ -1033,6 +1065,7 @@ async function enterEst(e,pid){
   if(online())subscribe();else{if(unsubR)unsubR();if(unsubE)unsubE();unsubR=unsubE=null;rounds=loadLocal()}
   setDbNote();
   const v=vis().sort((a,b)=>(b.updated||0)-(a.updated||0));open(v[0]?clone(v[0]):fresh());applyPerms();
+  lastNotified=Date.now();loadNews();
   const h=location.hash.slice(1);go(TABS.includes(h)?h:"inicio",true);
   let seen=true;try{seen=!!localStorage.getItem("gauchoai-tour")}catch(e){}
   if(!seen)openTour();
@@ -1248,19 +1281,19 @@ async function cloudBoot(){
   sb.auth.onAuthStateChange(ev=>{if(ev==="PASSWORD_RECOVERY"){authMode="newpass";renderAuth()}});
   const {data}=await sb.auth.getSession();
   if(!data.session){authMode="login";renderAuth();return false}
-  myUid=data.session.user.id;canWrite=true;return true;
+  myUid=data.session.user.id;myEmail=data.session.user.email||"";canWrite=true;return true;
 }
 async function cloudLatest(){
   const {data}=await sb.from("establecimientos").select("code,data").order("updated_at",{ascending:false}).limit(20);
   return (data||[]).map(r=>({...r.data,code:r.code,online:true}));
 }
 /* ---------- v2: tabs, cards, home, rodeo, campo ---------- */
-const TABS=["inicio","libreta","informe","rodeo","campo"];let curTab="inicio";
+const TABS=["inicio","libreta","informe","rodeo","campo","avisos"];let curTab="inicio";
 function go(tab,noHash){if(!TABS.includes(tab))tab="inicio";curTab=tab;
   document.querySelectorAll(".view").forEach(v=>{v.hidden=v.dataset.view!==tab});
   document.querySelectorAll(".tab").forEach(b=>{if(b.dataset.tab===tab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
   if(!noHash&&location.hash!=="#"+tab){try{history.replaceState(null,"","#"+tab)}catch(e){location.hash=tab}}
-  if(tab==="inicio")renderHome();if(tab==="rodeo"){renderRodeo();renderSenasa()}if(tab==="campo"){renderCampo();renderWx()}if(tab==="informe"){renderReport();renderHist()}
+  if(tab==="inicio")renderHome();if(tab==="rodeo"){renderRodeo();renderSenasa()}if(tab==="campo"){renderCampo();renderWx()}if(tab==="avisos")renderAvisos();if(tab==="informe"){renderReport();renderHist()}
   window.scrollTo({top:0})}
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>go(b.dataset.tab));
 addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(TABS.includes(h)&&h!==curTab)go(h,true)});
@@ -1283,7 +1316,7 @@ function renderCards(idx){
 ${ed?`<div class="rq" role="group" aria-label="${esc(t("c-res"))} ${esc(r.tag)}">${RES.map(v=>`<button type="button" class="${r.result===v?"on r-"+v:""}" data-q="${i}" data-v="${v}" aria-pressed="${r.result===v}">${esc(t(v))}</button>`).join("")}</div>`:""}</div>`}).join("");
 }
 $("cards").addEventListener("click",e=>{
-  const q=e.target.closest("[data-q]");if(q){const r=cur.rows[+q.dataset.q],v=q.dataset.v;if(r.result===v)return;r.result=v;if(v!=="pendiente"&&!r.tactoDate)r.tactoDate=today();touch();renderRows();return}
+  const q=e.target.closest("[data-q]");if(q){const r=cur.rows[+q.dataset.q],v=q.dataset.v;if(r.result===v)return;r.result=v;if(v!=="pendiente"&&!r.tactoDate)r.tactoDate=today();if(v!=="pendiente")logEv("res",1);touch();renderRows();return}
   const o=e.target.closest("[data-edit]");if(o)openEdit(+o.dataset.edit)});
 function renderMini(){const rows=cur?cur.rows:[],p=rows.filter(r=>r.result==="preñada").length,v=rows.filter(r=>r.result==="vacía").length,pe=rows.length-p-v;
   $("acount").textContent=String(rows.length);
@@ -1411,7 +1444,7 @@ ${ed?`<button class="del" data-ld="${i}" aria-label="${esc(t("del"))}">×</butto
   $("lot-list").querySelectorAll("[data-ld]").forEach(b=>b.onclick=()=>{const i=+b.dataset.ld,[x]=c.lotes.splice(i,1);saveCampo();renderCampo();toast(t("deleted"),t("undo"),()=>{c.lotes.splice(i,0,x);saveCampo();renderCampo()})});
 }
 $("rainform").addEventListener("submit",e=>{e.preventDefault();const c=campoDoc();if(!c)return;const mm=parseFloat($("r-mm").value);if(!(mm>=0))return;
-  c.lluvias.push({id:uid(),date:$("r-date").value||today(),mm,where:$("r-where").value.trim(),by:me?me.id:""});saveCampo();$("r-mm").value="";renderCampo();toast(t("rainSaved"))});
+  c.lluvias.push({id:uid(),date:$("r-date").value||today(),mm,where:$("r-where").value.trim(),by:me?me.id:""});logEv("rain",mm,c);saveCampo();$("r-mm").value="";renderCampo();toast(t("rainSaved"))});
 $("lot-add").onclick=()=>{const c=campoDoc();if(!c)return;c.lotes.push({name:t("newLot")+" "+(c.lotes.length+1),ha:"",uso:"pastura",cultivo:"",siembra:"",notas:""});saveCampo();renderCampo();
   const ins=$("lot-list").querySelectorAll('[data-lf="name"]');if(ins.length){ins[ins.length-1].focus();ins[ins.length-1].select()}};
 /* ---------- clima (Open-Meteo, gratis, sin clave) ---------- */
@@ -1486,13 +1519,95 @@ ${can("editar")&&pr>0?`<button class="btn" id="wx-import">${esc(t("wx-import"))}
     saveCampo();renderCampo();toast(n?tf("wx-imported",n):t("wx-already"))};
 }
 $("wx-change").onclick=()=>{wxEditing=true;renderWx()};
+/* ---------- avisos (notificaciones) ---------- */
+const NEWS=[{id:"gai-2026-12-a",date:"2026-12-02",src:"GauchoAI",
+  title:{es:"Novedades de GauchoAI",en:"What's new in GauchoAI",pt:"Novidades do GauchoAI"},
+  body:{es:"Nuevas pestañas, botones rápidos para el tacto, ficha por vaca en Rodeo, clima con alertas de helada y calor en Campo, y estos avisos para enterarte de lo que carga tu equipo.",en:"New tabs, quick preg-check buttons, a per-cow record in Herd, weather with frost and heat alerts in Farm, and these notifications so you know what your team uploads.",pt:"Novas abas, botões rápidos para o diagnóstico, ficha por vaca em Rebanho, clima com alertas de geada e calor em Campo, e estes avisos para saber o que sua equipe carrega."}}];
+let remoteNews=[],avFilt="all",lastNotified=Date.now();
+const tx=v=>typeof v==="string"?v:(v&&(v[lang]||v.es))||"";
+function logEv(type,n,doc){doc=doc||cur;if(!doc)return null;doc.log=doc.log||[];const by=me?me.id:"",now=Date.now(),last=doc.log[doc.log.length-1];
+  if(type==="res"&&last&&last.type==="res"&&last.by===by&&now-last.at<3*3600e3){last.n+=n;last.at=now;return null}
+  const e={id:uid(),at:now,by,name:me?me.name:"",type,n:n||0};doc.log.push(e);if(doc.log.length>40)doc.log.splice(0,doc.log.length-40);
+  pushNotify(e,doc);return e}
+const seenKey=()=>"gauchoai-seen-"+(est?est.code:"")+"-"+(me?me.id:"");
+function getSeen(){try{const v=localStorage.getItem(seenKey());if(v)return +v;const x=Date.now()-7*864e5;localStorage.setItem(seenKey(),x);return x}catch(e){return 0}}
+function setSeen(){try{localStorage.setItem(seenKey(),Date.now())}catch(e){}}
+function avisoItems(){
+  const items=[];if(!est)return items;
+  vis().concat(campoDoc()?[campoDoc()]:[]).forEach(r=>(r.log||[]).forEach(e=>items.push({k:"ev",id:e.id,at:e.at,mine:!!(me&&e.by===me.id),who:memName(e.by)||e.name||"?",type:e.type,n:e.n,round:r.kind==="campo"?"":(r.name||t("untitled")),rid:r.kind==="campo"?null:r.id})));
+  NEWS.concat(remoteNews).forEach(x=>items.push({k:"news",id:x.id,at:Date.parse(x.date+"T12:00:00")||0,src:x.src||"GauchoAI",title:tx(x.title),body:tx(x.body),link:x.link}));
+  return items.sort((a,b)=>b.at-a.at).slice(0,80);
+}
+function evText(i){if(i.mine&&T[lang]["av-"+i.type+"-me"])return tf("av-"+i.type+"-me",i.n);const w=i.mine?t("av-you"):i.who;return tf("av-"+i.type,w,i.n)}
+function agoTxt(at){const m=Math.round((Date.now()-at)/60000);if(m<1)return t("wx-now");if(m<60)return tf("wx-ago",m);const h=Math.round(m/60);if(h<24)return tf("av-h",h);return fmt(new Date(at).toISOString().slice(0,10))}
+function updateBadge(){
+  if(!est)return;const seen=getSeen(),items=avisoItems(),un=items.filter(i=>!i.mine&&i.at>seen);
+  document.querySelectorAll(".tbadge").forEach(b=>{b.hidden=!un.length||curTab==="avisos";b.textContent=un.length>9?"9+":un.length});
+  try{if(navigator.setAppBadge)un.length?navigator.setAppBadge(un.length):navigator.clearAppBadge()}catch(e){}
+  const fresh=un.filter(i=>i.k==="ev"&&i.at>lastNotified);
+  if(fresh.length){lastNotified=Math.max(...fresh.map(i=>i.at));
+    if(document.hidden&&!pushIsOn&&"Notification" in window&&Notification.permission==="granted"){
+      const body=fresh.map(evText).join("\n");
+      navigator.serviceWorker&&navigator.serviceWorker.getRegistration?navigator.serviceWorker.getRegistration().then(r=>r?r.showNotification(est.name||"GauchoAI",{body,icon:"icon-192.png",tag:"gauchoai-"+est.code,data:{url:"./#avisos"}}):new Notification(est.name||"GauchoAI",{body})).catch(()=>{}):new Notification(est.name||"GauchoAI",{body})}}
+  if(curTab==="avisos")setSeen();
+}
+function renderAvisos(){
+  if(!est)return;const seen=getSeen(),all=avisoItems();
+  const items=all.filter(i=>avFilt==="all"||(avFilt==="team"?i.k==="ev":i.k==="news"));
+  const todo=agendaItems().filter(a=>a.k==="late"||a.k==="now").slice(0,3);
+  $("av-todo").innerHTML=todo.length?`<h3 class="avh">${esc(t("av-todo"))}</h3><ul class="agenda">${todo.map((a,j)=>`<li><span class="dot" aria-hidden="true" style="background:${a.k==="late"?"var(--bad)":"var(--warn)"}"></span><span class="txt">${esc(a.txt)}${a.when?`<span class="when">${esc(a.when)}</span>`:""}</span><button class="btn sm" data-avt="${j}">${esc(t("ag-go"))}</button></li>`).join("")}</ul>`:"";
+  $("av-todo").querySelectorAll("[data-avt]").forEach(b=>b.onclick=()=>todo[+b.dataset.avt].act());
+  $("av-filt").innerHTML=[["all","av-all"],["team","av-team"],["news","av-news"]].map(([k,l])=>`<button type="button" class="${avFilt===k?"on":""}" data-af="${k}" aria-pressed="${avFilt===k}">${esc(t(l))}</button>`).join("");
+  $("av-filt").querySelectorAll("[data-af]").forEach(b=>b.onclick=()=>{avFilt=b.dataset.af;renderAvisos()});
+  $("av-list").innerHTML=items.length?items.map((i,j)=>{const nw=!i.mine&&i.at>seen;
+    if(i.k==="news")return `<li class="avi news${nw?" new":""}"><span class="avsrc s-${esc(i.src.toLowerCase())}">${esc(i.src)}</span><div><b>${esc(i.title)}</b><p>${esc(i.body)}</p><small>${esc(agoTxt(i.at))}${i.link&&/^https?:\/\//.test(i.link)?` · <a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(t("av-more"))}</a>`:""}</small></div></li>`;
+    return `<li class="avi${nw?" new":""}"><span class="avic t-${esc(i.type)}" aria-hidden="true"></span><div><b>${esc(evText(i))}</b><small>${esc([i.round,agoTxt(i.at)].filter(Boolean).join(" · "))}</small></div><button class="btn sm" data-avg="${j}">${esc(t("av-see"))}</button></li>`}).join(""):`<li class="note" style="list-style:none">${esc(t("av-empty"))}</li>`;
+  $("av-list").querySelectorAll("[data-avg]").forEach(b=>b.onclick=()=>{const i=items[+b.dataset.avg];if(!i.rid){go("campo");return}const r=rounds.find(x=>x.id===i.rid);if(r){flush();open(clone(r))}go(i.type==="tacto"||i.type==="res"?"informe":"libreta")});
+  setSeen();updateBadge();renderPush();
+}
+$("av-read").onclick=()=>{setSeen();renderAvisos()};
+async function loadNews(){if(inClaude||location.protocol!=="https:"&&location.hostname!=="localhost")return;
+  try{const r=await fetch("novedades.json",{cache:"no-store"});if(!r.ok)return;const d=await r.json();if(Array.isArray(d))remoteNews=d.filter(x=>x&&x.id&&x.date&&x.title).slice(0,50);updateBadge();if(curTab==="avisos")renderAvisos()}catch(e){}}
+/* push */
+let pushIsOn=false;
+const pushOk=()=>cloud&&"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
+const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+function b64u(s){const p="=".repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(b,c=>c.charCodeAt(0))}
+async function pushSub(){try{const r=await navigator.serviceWorker.getRegistration();return r?await r.pushManager.getSubscription():null}catch(e){return null}}
+let myEmail="";
+function newsForm(){const ad=(CFG.admins||[]).map(x=>String(x).toLowerCase());if(!cloud||!myEmail||!ad.includes(myEmail.toLowerCase()))return "";
+  return `<details class="newsf"><summary>${esc(t("nf-t"))}</summary><input id="nf-title" maxlength="80" placeholder="${esc(t("nf-title"))}"><textarea id="nf-body" maxlength="300" rows="3" placeholder="${esc(t("nf-body"))}"></textarea><button class="btn" id="nf-send">${esc(t("nf-send"))}</button><p class="note" style="margin:0">${esc(t("nf-note"))}</p></details>`}
+async function renderPush(){
+  const box=$("push-body");if(!box)return;
+  if(inClaude){box.innerHTML=`<p class="note" style="margin:0">${esc(t("push-claude"))}</p>`;return}
+  if(!cloud){const g="Notification" in window&&Notification.permission==="granted";
+    box.innerHTML=`<h3 class="avh">${esc(t("push-t"))}</h3><p class="note">${esc(t("push-local"))}</p>${"Notification" in window&&!g?`<button class="btn" id="push-loc">${esc(t("push-on"))}</button>`:g?`<p class="note okc">${esc(t("push-locon"))}</p>`:""}`;
+    const b=$("push-loc");if(b)b.onclick=async()=>{const p=await Notification.requestPermission();if(p!=="granted")toast(t("push-denied"));renderPush()};return}
+  if(isIOS&&!standalone){box.innerHTML=`<h3 class="avh">${esc(t("push-t"))}</h3><p class="note" style="margin:0">${esc(t("push-ios"))}</p>`;return}
+  if(!pushOk()){box.innerHTML=`<p class="note" style="margin:0">${esc(t("push-na"))}</p>`;return}
+  const s=await pushSub();pushIsOn=!!s&&Notification.permission==="granted";
+  box.innerHTML=`<h3 class="avh">${esc(t("push-t"))}</h3>${pushIsOn?`<p class="note okc" style="margin:0 0 8px">${esc(t("push-yes"))}</p><button class="linkbtn" id="push-off">${esc(t("push-off"))}</button>`:`<p class="note">${esc(Notification.permission==="denied"?t("push-blocked"):t("push-why"))}</p>${Notification.permission==="denied"?"":`<button class="btn main" id="push-on">${esc(t("push-on"))}</button>`}`}`;
+  const on=$("push-on");if(on)on.onclick=async()=>{on.disabled=true;try{
+      const p=await Notification.requestPermission();if(p!=="granted"){toast(t("push-denied"));renderPush();return}
+      const reg=await navigator.serviceWorker.ready;const {data,error}=await sb.functions.invoke("notificar",{body:{action:"key"}});
+      if(error||!data||!data.publicKey)throw new Error(error&&error.message||"sin clave VAPID");
+      const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(data.publicKey)});const j=sub.toJSON();
+      const r=await sb.from("push_subs").upsert({endpoint:j.endpoint,user_id:myUid,p256dh:j.keys.p256dh,auth:j.keys.auth,lang},{onConflict:"endpoint"});if(r.error)throw r.error;
+      toast(t("push-yes"))}catch(e){toast(t("push-fail")+" ("+(e&&e.message||e)+")")}renderPush()};
+  if(newsForm()){box.insertAdjacentHTML("beforeend",newsForm());$("nf-send").onclick=async()=>{const title=$("nf-title").value.trim(),body=$("nf-body").value.trim();if(!title)return;
+    const {data,error}=await sb.functions.invoke("notificar",{body:{action:"news",title,body}});toast(error?t("push-fail")+" ("+error.message+")":tf("nf-sent",data&&data.sent||0));if(!error){$("nf-title").value="";$("nf-body").value=""}}}
+  const off=$("push-off");if(off)off.onclick=async()=>{const s=await pushSub();if(s){try{await sb.from("push_subs").delete().eq("endpoint",s.endpoint)}catch(e){}await s.unsubscribe().catch(()=>{})}renderPush()};
+}
+function pushNotify(e,doc){if(!cloud||!sb||!est||!e||!["iatf","tacto","rain"].includes(e.type))return;
+  setTimeout(()=>{sb.functions.invoke("notificar",{body:{action:"event",est_code:est.code,type:e.type,n:e.n,round:doc.kind==="campo"?"":String(doc.name||"").slice(0,80)}}).catch(()=>{})},2500)}
+if(pushOk())pushSub().then(s=>{pushIsOn=!!s});
 /* ---------- start ---------- */
 rounds=loadLocal();
 applyLang();
 if(!inClaude&&!cloud)$("noai").hidden=false;
 async function init(){
   if(cloud&&!sb){if(!await cloudBoot())return}
-  else if(cloud){const {data}=await sb.auth.getSession();if(!data.session){renderAuth();return}myUid=data.session.user.id}
+  else if(cloud){const {data}=await sb.auth.getSession();if(!data.session){renderAuth();return}myUid=data.session.user.id;myEmail=data.session.user.email||""}
   setDbNote();
   let sess=getSess();
   if(cloud&&!(sess&&sess.code)){const list=await cloudLatest();const e=list.find(x=>(x.members||[]).some(m=>m.uid===myUid))||list[0];if(e)sess={code:e.code}}

@@ -36,6 +36,10 @@ En la versión en la nube los permisos los hace cumplir la base de datos: los co
 - **Lluvias**: registro por pluviómetro, acumulado del mes, del año y de 12 meses. Se puede pasar la lluvia estimada de los últimos 7 días al registro con un botón.
 - **Lotes**: hectáreas, uso, cultivo y fecha de siembra.
 
+## Avisos
+
+Pestaña con lo que carga el equipo (IATF, tacto, lluvias), recordatorios del día y novedades de GauchoAI, Livestock y SENASA (`novedades.json`). En la versión online con cuentas también manda notificaciones push al celular (ver SETUP.md, paso 4).
+
 ## Dos versiones
 
 | Versión | Lectura de fotos con IA | Dónde se guardan los datos |

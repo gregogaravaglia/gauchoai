@@ -41,6 +41,36 @@ Desde ese momento la página pide email y contraseña, guarda todo en la nube y 
 
 Listo: el botón **Subir foto** ahora lee planillas para cualquier usuario con sesión iniciada, y lo paga tu crédito de API.
 
+## Paso 4 · Notificaciones push en el celular — gratis
+
+Con esto, cuando alguien del equipo carga una IATF, un tacto o una lluvia, al resto le llega una notificación aunque tenga la app cerrada. También podés mandar novedades a todos.
+
+1. **Tabla:** en Supabase → SQL Editor, volvé a correr todo `supabase/schema.sql` (agrega la tabla `push_subs`).
+2. **Claves VAPID** (son de las notificaciones, no tienen costo). En la Terminal:
+   ```bash
+   npx web-push generate-vapid-keys
+   ```
+   Te muestra una *Public Key* y una *Private Key*.
+3. **Secrets:** en Supabase → Edge Functions → Secrets, agregá:
+   - `VAPID_PUBLIC_KEY` = la Public Key
+   - `VAPID_PRIVATE_KEY` = la Private Key (**nunca** la pongas en config.js ni en GitHub)
+   - `VAPID_SUBJECT` = `mailto:tu-mail@gmail.com`
+   - `ADMIN_EMAILS` = tu mail (los que pueden mandar novedades a todos; separados por coma)
+4. **Función:** desde la carpeta del repo:
+   ```bash
+   supabase functions deploy notificar
+   ```
+5. **Botón de novedades (opcional):** en tu `config.js`, agregá tu mail en `admins`:
+   ```js
+   window.GAUCHO_CONFIG = { supabaseUrl: "...", supabaseAnonKey: "...", admins: ["tu-mail@gmail.com"] };
+   ```
+   Te aparece "Mandar una novedad a todos" en la pestaña Avisos.
+6. **Activarlas en cada celular:** pestaña Avisos → *Activar notificaciones*.
+   - **iPhone:** primero agregá el sitio a la pantalla de inicio (Compartir → Agregar a inicio) y abrilo desde ese ícono. Safari no permite notificaciones desde una pestaña común. Hace falta iOS 16.4 o más nuevo.
+   - **Android:** funciona desde Chrome directamente.
+
+**Novedades en la pestaña Avisos:** editá `novedades.json` (título, texto, fecha, fuente GauchoAI / Livestock / SENASA, link opcional) y hacé push. Todos la ven la próxima vez que abren la app.
+
 ## Probar
 
 1. Abrí el link → **Crear cuenta** → confirmá el mail → entrá.
