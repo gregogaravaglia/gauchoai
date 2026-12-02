@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GauchoAI · Libreta de IATF</title>
+<meta name="description" content="GauchoAI, un producto de Livestock: pasá en limpio la planilla de IATF con una foto, cargá el tacto y mirá la preñez por toro.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b7d2a'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='white' font-family='Georgia'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#05461a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GauchoAI">
+<link rel="apple-touch-icon" href="icon-180.png">
+<script src="config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Livestock's own — elegant, confident, rural; plain words for the manga.
+   IDEA: the IATF notebook as a Livestock service report; every animal keeps its yellow caravana.
+   PICTURE: the working sheet, then an automatic results report of charts under it.
+   COLOUR and TYPE: black-to-green brand gradient, white, Livestock green; Bodoni Moda titles, Archivo body.
+   LAYOUT: gradient band; rounds left, open round right (load, table, results, costs, actions); stacks on phones. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6f0,#0e1611);--ink:light-dark(#14231a,#e6eee5);--soft:light-dark(#566457,#9fb0a2);
+--field:light-dark(#0a6b24,#0b7d2a);--grad:linear-gradient(100deg,#000 0%,#02260f 35%,#05461a 65%,#0b7d2a 100%);--fieldink:#eef5ec;--paper:light-dark(#fff,#16221a);
+--line:light-dark(#d8dfd2,#2a3a2f);--tag:#f2c41f;--tagink:#1c1a0c;--warn:light-dark(#c95f1c,#f08a45);
+--ok:light-dark(#0b7d2a,#4cc26a);--bad:light-dark(#b3412c,#e2735e);--pend:light-dark(#c9d1c4,#3a4a3f);--hover:light-dark(#eef2ea,#1d2b21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--field)}
+.band{padding:clamp(22px,3.5vw,44px) max(5vw,16px)}
+header.band{background:var(--grad);color:var(--fieldink);padding-bottom:clamp(56px,7vw,84px)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;max-width:1240px;margin:0 auto}
+.brand{font:400 clamp(46px,7vw,76px)/1 'Bodoni Moda',Didot,'Bodoni 72',Georgia,serif;letter-spacing:-.01em;color:#fff}
+.brand b{font-weight:700}.brand span{font-weight:400}
+h1{font:500 clamp(22px,2.8vw,30px)/1.1 'Bodoni Moda',Didot,'Bodoni 72',Georgia,serif;margin:6px 0 0;color:#e6f2e8;text-wrap:balance}
+header p{margin:8px 0 0;max-width:62ch;color:#d3e6d6}
+.by{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:13px;color:#b9d4bf;flex-wrap:wrap}
+.logo{display:block;width:clamp(120px,16vw,160px);height:auto}
+.lang{display:flex;gap:4px;border:1px solid #ffffff33;border-radius:14px;padding:4px;flex:none;background:#00000033}
+.lang button{background:none;border:0;border-radius:10px;padding:6px 10px;min-width:52px;min-height:52px;cursor:pointer;color:var(--fieldink);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;letter-spacing:.02em}
+.lang button svg{width:28px;height:19px;border-radius:3px;box-shadow:0 0 0 1px #ffffff55;display:block}
+.lang button:hover{background:#ffffff1a}
+.lang button[aria-pressed=true]{background:#fff;color:#04371a;font-weight:600}
+.lang button[aria-pressed=true] svg{box-shadow:0 0 0 1px #0000002a}
+.hdr-r{display:flex;gap:8px;align-items:stretch;flex:none}
+.helpbtn{background:#fff;color:#04371a;border:0;border-radius:14px;min-width:64px;padding:6px 12px;font-weight:600;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
+.helpbtn b{font:700 22px/1 'Bodoni Moda',Georgia,serif}
+.helpbtn:hover{background:#e9f4ec}
+.teamcard{background:var(--grad);color:#fff;border-radius:12px;padding:14px;display:grid;gap:6px}
+.teamcard .note{color:#cfe3d4}
+.estn{font:500 22px/1.15 'Bodoni Moda',Didot,Georgia,serif}
+.teamcard .btn{background:#ffffff1f;border-color:#ffffff40;color:#fff;justify-self:start}
+.teamcard .btn:hover{background:#ffffff33}
+.cnt{background:#fff;color:#04371a;border-radius:999px;padding:0 8px;font-size:13px;font-weight:600}
+.modal{position:fixed;inset:0;background:#000000a6;display:grid;place-items:center;padding:16px;z-index:20;overflow:auto}
+.sheet{position:relative;background:var(--paper);color:var(--ink);border-radius:18px;max-width:580px;width:100%;padding:clamp(18px,3vw,28px);display:grid;gap:14px;box-shadow:0 30px 80px -20px #000c;overflow:hidden}
+.sheet h2{font-size:clamp(24px,3vw,30px);line-height:1.1}.sheet h3{margin:4px 0 0}
+.sheet .head{background:var(--grad);color:#fff;margin:calc(-1*clamp(18px,3vw,28px)) calc(-1*clamp(18px,3vw,28px)) 0;padding:clamp(18px,3vw,28px)}
+.sheet .head p{margin:6px 0 0;color:#d3e6d6}.brand.sm{font-size:30px;margin-bottom:6px}
+.sheet label{display:grid;gap:4px;font-size:13px;color:var(--soft)}
+.sheet input,.sheet select{border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;background:var(--bg);font-size:16px;color:var(--ink);width:100%}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}
+.codein{font-size:24px!important;letter-spacing:.25em;text-transform:uppercase;text-align:center;font-weight:600}
+.estbig{font:500 24px/1.2 'Bodoni Moda',Georgia,serif;margin:0}
+.memlist{display:grid;gap:2px}
+.mem{display:flex;align-items:center;gap:12px;padding:8px 6px;border-bottom:1px solid var(--line);background:none;border-left:0;border-right:0;border-top:0;text-align:left;width:100%;font-size:16px}
+button.mem{cursor:pointer;border-radius:10px}button.mem:hover{background:var(--hover)}
+.mem .grow{flex:1;min-width:0}.mem small{display:block;color:var(--soft);font-size:13px}.mem em{color:var(--soft);font-style:normal;font-size:14px}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;flex:none;font-size:14px}
+.btn.sm{min-height:38px;padding:0 10px;font-size:14px}
+.invite{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;justify-content:space-between;background:var(--bg);border-radius:12px;padding:12px}
+.codebox{font:700 30px/1.1 Archivo,sans-serif;letter-spacing:.18em;color:var(--field)}
+.foot{border-top:1px solid var(--line);padding-top:14px}
+.xbtn{position:absolute;top:10px;right:10px;border:0;background:var(--hover);border-radius:50%;width:40px;height:40px;font-size:22px;cursor:pointer;color:var(--ink);z-index:2}
+.linkbtn{border:0;background:none;color:var(--field);text-decoration:underline;cursor:pointer;padding:8px 0;min-height:44px;font-weight:500}
+.err{color:var(--bad);font-size:14px;margin:0;min-height:1em}
+.err:empty{display:none}
+.tourpic{height:150px;border-radius:14px;background:var(--grad);display:grid;place-items:center}
+.dots{display:flex;gap:4px;justify-content:center}
+.dots button{width:28px;height:28px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.dots button::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--pend)}
+.dots button.on::after{background:var(--field);width:22px;border-radius:5px}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}.hdr-r{align-self:stretch;justify-content:space-between}.modal{place-items:end center;padding:0}.sheet{border-radius:18px 18px 0 0;max-height:94vh;overflow:auto}}
+.no-editar .edit-only,.no-exportar .export-only{display:none!important}
+.no-ver_rondas .c-det,.no-ver_rondas #report,.no-ver_rondas #bulls-sec,.no-ver_rondas #senasa-sec,.no-ver_rondas #cost-sec,.no-ver_rondas #hist,.no-ver_rondas #authors{display:none!important}
+.no-ver_informe #report,.no-ver_informe #bulls-sec,.no-ver_informe #hist{display:none!important}
+.no-ver_costos #cost-sec{display:none!important}
+.no-editar .meta input{pointer-events:none;background:transparent}
+td input:disabled,td select:disabled{opacity:1;color:var(--ink);-webkit-text-fill-color:var(--ink)}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bt td{padding:8px 6px}.bt small{display:block;font-size:12px;color:var(--soft)}
+.warnsm{color:var(--warn)!important;font-size:12px;display:block}
+.okc{color:var(--ok)!important}.badc{color:var(--bad)!important}
+.ci{position:relative;display:block;height:14px;min-width:120px;background:var(--pend);border-radius:7px;margin:3px 0}
+.ci-bar{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--ok) 45%,transparent);border-radius:7px}
+.ci-pt{position:absolute;top:-2px;width:4px;height:18px;margin-left:-2px;background:var(--ok);border-radius:2px}
+.ci-avg{position:absolute;top:-4px;width:2px;height:22px;margin-left:-1px;background:var(--ink)}
+.refin{width:74px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-height:38px;background:var(--bg);color:var(--ink)}
+.kwarn{background:color-mix(in srgb,var(--warn) 16%,var(--bg))}.kwarn b{color:var(--warn)}
+.renspa{max-width:280px}.renspa input{border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;background:var(--bg);font-size:16px;color:var(--ink)}
+#senasa-body td input,#senasa-body td select{min-width:90px}
+.pm{font-size:14px}.pm th{white-space:normal;text-align:center;font-size:12px}.pm td{text-align:center}.pm td:first-child{text-align:left}
+.pm input{width:20px;height:20px;accent-color:var(--field)}
+.rolesel{display:block;margin-top:4px;border:1px solid var(--line);border-radius:8px;padding:4px 8px;min-height:34px;font-size:14px;background:var(--bg);color:var(--ink);width:auto!important}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0b1f12;color:#fff;border-radius:12px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px -10px #000a;z-index:9;font-size:15px;max-width:calc(100vw - 24px)}
+.toast button{background:#ffffff1f;border:0;color:#fff;border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer;font-weight:600}
+td input.tag.dup{box-shadow:inset 0 0 0 2px var(--bad)}
+.dupnote{color:var(--bad);font-size:14px;margin:0}
+main{max-width:1240px;margin:-52px auto 0;padding:0 max(5vw,16px) 48px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 0 #0000000a,0 8px 24px -16px #0b2a1640}
+aside{padding:16px;align-self:start;display:grid;gap:12px}
+h2,h3{font-family:'Bodoni Moda',Didot,Georgia,serif;font-weight:500;margin:0}
+h2{font-size:24px}h3{font-size:18px;margin-bottom:10px}
+.rounds{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:340px;overflow:auto}
+.rounds button{width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:10px 12px;cursor:pointer;min-height:44px}
+.rounds button:hover{background:var(--hover)}
+.rounds button[aria-current=true]{border-color:var(--field);background:var(--hover);box-shadow:inset 3px 0 0 var(--field)}
+.rounds small{display:block;color:var(--soft);font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-weight:500;white-space:nowrap}
+.btn:hover{background:var(--hover)}
+.btn.main{background:var(--field);border-color:var(--field);color:var(--fieldink)}
+.btn.main:hover{filter:brightness(1.15)}
+:focus-visible{outline:3px solid #4cc26a;outline-offset:2px}
+.work{padding:clamp(16px,2.4vw,28px);display:grid;gap:22px}
+.sec{display:grid;gap:14px;padding-top:22px;border-top:1px solid var(--line)}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+label{display:grid;gap:4px;font-size:13px;color:var(--soft)}
+.meta input,.cost input,.q{border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;background:var(--bg);font-size:16px;color:var(--ink)}
+.steps{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap;background:var(--bg);justify-self:start}
+.steps button{border:0;background:none;border-radius:9px;padding:8px 14px;min-height:42px;cursor:pointer;font-weight:500;color:var(--soft);text-align:left}
+.steps button[aria-pressed=true]{background:var(--field);color:#fff}
+.steps small{display:block;font-size:12px;font-weight:400;opacity:.85}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;cursor:pointer;transition:border-color .2s,background .2s}
+.drop:hover,.drop.over{border-color:var(--field);background:var(--hover)}
+.drop svg{flex:none}
+.drop strong{display:block;font-size:18px}
+.drop span{color:var(--soft);font-size:14px}
+.status{font-size:14px;color:var(--soft);min-height:1.4em;margin:-6px 0 0}
+.status.err{color:var(--bad)}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}.thumbs:empty{display:none}
+.thumbs img{height:64px;border-radius:8px;border:1px solid var(--line)}
+.unm{border:1px solid var(--warn);border-radius:12px;padding:12px 14px;font-size:14px;display:grid;gap:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips span{background:var(--tag);color:var(--tagink);border-radius:6px 6px 10px 10px;padding:2px 10px;font-weight:600;font-size:14px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.q{flex:1 1 180px;max-width:260px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--soft);padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:4px;border-bottom:1px solid var(--line);vertical-align:middle}
+td input,td select{width:100%;border:1px solid transparent;border-radius:8px;padding:8px;min-height:40px;background:transparent;font-size:15px}
+td input:hover,td select:hover{border-color:var(--line)}
+td input.tag{background:var(--tag);color:var(--tagink);font-weight:600;min-width:92px;border-radius:8px 8px 14px 14px;text-align:center}
+td .uns{border-color:var(--warn)!important;box-shadow:inset 0 0 0 1px var(--warn)}
+td select.r-preñada{color:var(--ok);font-weight:600}td select.r-vacía{color:var(--bad);font-weight:600}
+.del{border:0;background:none;cursor:pointer;color:var(--soft);min-width:40px;min-height:40px;border-radius:8px;font-size:20px}
+.del:hover{color:var(--bad);background:var(--hover)}
+.empty{padding:28px;text-align:center;color:var(--soft)}
+.legend{font-size:13px;color:var(--soft)}
+.legend i{display:inline-block;width:12px;height:12px;border:2px solid var(--warn);border-radius:3px;vertical-align:-1px;margin-right:4px}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.big{font:700 clamp(52px,8vw,84px)/1 'Bodoni Moda',Didot,Georgia,serif;color:var(--field);font-variant-numeric:lining-nums}
+.big small{display:block;font:500 14px/1.3 Archivo,sans-serif;color:var(--soft);margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.kpi{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--soft)}
+.kpi b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stack100{display:flex;height:22px;border-radius:11px;overflow:hidden;background:var(--pend)}
+.stack100 i{display:block;height:100%;transition:width .5s}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-top:8px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.panel{background:var(--bg);border-radius:14px;padding:16px}
+.panel .note{margin:0}
+.hb{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 5.4em;gap:10px;align-items:center;font-size:14px;margin-bottom:9px}
+.hb>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb .bar{height:16px;background:var(--pend);border-radius:8px;overflow:hidden;position:relative}
+.hb .bar i{display:block;height:100%;background:var(--ok);border-radius:8px;transition:width .5s}
+.hb .bar.ref::after{content:"";position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);left:var(--ref)}
+.hb>span:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cols{display:flex;align-items:flex-end;gap:6px;height:170px;padding-top:18px;border-bottom:1px solid var(--line)}
+.col{flex:1 1 0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
+.col i{display:block;width:100%;max-width:46px;background:var(--field);border-radius:6px 6px 0 0;transition:height .5s}
+.col b{font-size:12px;font-weight:600;margin-bottom:3px;font-variant-numeric:tabular-nums}
+.colx{display:flex;gap:6px}.colx span{flex:1 1 0;text-align:center;font-size:11px;color:var(--soft);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding-top:4px}
+.cost{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.2fr);gap:12px;align-items:end}
+.costout{background:var(--field);color:#fff;border-radius:12px;padding:10px 14px}
+.costout b{display:block;font:700 26px/1.1 'Bodoni Moda',Georgia,serif;white-space:nowrap}
+.costout span{font-size:13px;opacity:.85}
+.note{font-size:13px;color:var(--soft)}
+.danger{color:var(--bad)}
+.alert{background:var(--hover);border-radius:10px;padding:10px 12px;font-size:14px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}.cost{grid-template-columns:repeat(3,minmax(0,1fr))}.costout{grid-column:1/-1}.rounds{max-height:200px}}
+@media(max-width:600px){.top{flex-direction:column}.hero{grid-template-columns:minmax(0,1fr)}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;padding-top:10px;font-size:13px;color:var(--soft)}.meta,.cost{grid-template-columns:minmax(0,1fr)}.colx span:nth-child(even){visibility:hidden}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+  <div class="top">
+    <div>
+      <div class="brand" aria-label="GauchoAI"><b>Gaucho</b><span>AI</span></div>
+      <h1 data-i="title">Libreta de IATF</h1>
+      <p data-i="sub">Sacá una foto de la planilla de inseminación y la pasamos en limpio. Cuando llega el tacto, subís esa planilla y se arma solo el informe de preñez.</p>
+      <div class="by"><span data-i="by">Un producto de</span><img class="logo" src="logo.png" alt="Livestock · Servicios agroganaderos" width="900" height="189"></div>
+    </div>
+    <div class="hdr-r"><button class="helpbtn" id="help"><b>?</b><span data-i="help">Ayuda</span></button>
+    <div class="lang" role="group" aria-label="Idioma / Language / Idioma">
+      <button id="l-es" aria-pressed="true" title="Español"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#74acdf"/><rect y="6.67" width="30" height="6.66" fill="#fff"/><circle cx="15" cy="10" r="2.3" fill="#f6b40e" stroke="#85340a" stroke-width=".4"/></svg><span>ES</span></button><button id="l-en" aria-pressed="false" title="English"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><g fill="#b22234"><rect y="0.00" width="30" height="1.54"/><rect y="3.08" width="30" height="1.54"/><rect y="6.15" width="30" height="1.54"/><rect y="9.23" width="30" height="1.54"/><rect y="12.31" width="30" height="1.54"/><rect y="15.38" width="30" height="1.54"/><rect y="18.46" width="30" height="1.54"/></g><rect width="13" height="10.77" fill="#3c3b6e"/><g fill="#fff"><circle cx="1.60" cy="1.50" r=".45"/><circle cx="4.05" cy="1.50" r=".45"/><circle cx="6.50" cy="1.50" r=".45"/><circle cx="8.95" cy="1.50" r=".45"/><circle cx="11.40" cy="1.50" r=".45"/><circle cx="1.60" cy="4.10" r=".45"/><circle cx="4.05" cy="4.10" r=".45"/><circle cx="6.50" cy="4.10" r=".45"/><circle cx="8.95" cy="4.10" r=".45"/><circle cx="11.40" cy="4.10" r=".45"/><circle cx="1.60" cy="6.70" r=".45"/><circle cx="4.05" cy="6.70" r=".45"/><circle cx="6.50" cy="6.70" r=".45"/><circle cx="8.95" cy="6.70" r=".45"/><circle cx="11.40" cy="6.70" r=".45"/><circle cx="1.60" cy="9.30" r=".45"/><circle cx="4.05" cy="9.30" r=".45"/><circle cx="6.50" cy="9.30" r=".45"/><circle cx="8.95" cy="9.30" r=".45"/><circle cx="11.40" cy="9.30" r=".45"/></g></svg><span>EN</span></button><button id="l-pt" aria-pressed="false" title="Português"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><path d="M15 2.2 27.2 10 15 17.8 2.8 10z" fill="#ffdf00"/><circle cx="15" cy="10" r="4.3" fill="#002776"/><path d="M10.9 9.1c2.7-.6 5.6-.2 8 1.1" stroke="#fff" stroke-width=".7" fill="none"/></svg><span>PT</span></button>
+    </div></div>
+  </div>
+</header>
+<main>
+  <aside class="card">
+    <div class="teamcard"><div class="estn" id="estn"></div><div class="note" id="whoami"></div><button class="btn" id="teambtn"><svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><circle cx="7" cy="5" r="3.2" fill="currentColor"/><path d="M1 15c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5z" fill="currentColor"/><circle cx="14.5" cy="5.5" r="2.6" fill="currentColor" opacity=".6"/><path d="M12.5 10c3 0 5.6 1.6 6.1 5h-4.4c-.3-2-1-3.5-1.7-5z" fill="currentColor" opacity=".6"/></svg><span data-i="team">Equipo</span><span class="cnt" id="teamn"></span></button></div>
+    <h2 data-i="rounds">Rondas</h2>
+    <ul class="rounds" id="rounds"></ul>
+    <button class="btn main edit-only" id="new" data-i="new">+ Nueva ronda</button>
+    <button class="btn" id="install" hidden><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v9M5 7l4 4 4-4M3 14h12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-i="install">Instalar como app</span></button>
+    <p class="note" id="dbnote"></p>
+    <div class="tools export-only"><button class="btn" id="bk" data-i="backup">Copia de seguridad</button><label class="btn" for="bkin" style="display:inline-flex"><span data-i="restore">Restaurar copia</span></label><input type="file" id="bkin" accept=".json,application/json" hidden></div>
+    <div id="hist"></div>
+  </aside>
+  <section class="card work" id="work">
+    <div class="meta c-meta">
+      <label><span data-i="f-name">Nombre de la ronda</span><input id="m-name"></label>
+      <label><span data-i="f-ranch">Establecimiento</span><input id="m-ranch"></label>
+      <label><span data-i="f-date">Fecha de IATF</span><input id="m-date" type="date"></label>
+      <label><span data-i="f-tech">Inseminador</span><input id="m-tech"></label>
+    </div>
+    <p class="note" id="authors" style="margin:-12px 0 0"></p>
+    <div class="steps edit-only" role="group" aria-label="Paso">
+      <button id="st-iatf" aria-pressed="true"><span data-i="st1">1 · Inseminación (IATF)</span><small data-i="st1s">el día del servicio</small></button>
+      <button id="st-tacto" aria-pressed="false"><span data-i="st2">2 · Tacto</span><small id="st2s">30–60 días después</small></button>
+    </div>
+    <label class="drop edit-only" id="drop" for="file">
+      <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#021a0b"/><stop offset="1" stop-color="#0b7d2a"/></linearGradient></defs><rect x="6" y="12" width="44" height="34" rx="7" fill="url(#g)"/><rect x="20" y="7" width="16" height="9" rx="3" fill="url(#g)"/><circle cx="28" cy="29" r="10" fill="#fff"/><circle cx="28" cy="29" r="5.5" fill="#0b7d2a"/></svg>
+      <div><strong id="dropT">Subir foto de la planilla de IATF</strong><span id="dropS">Tocá para elegir o arrastrá una o varias fotos. Funciona con letra a mano.</span></div>
+      <input type="file" id="file" accept="image/*" multiple class="vh" tabindex="-1">
+    </label>
+    <div class="tools edit-only" id="camrow"><label class="btn main" for="cam" style="display:inline-flex"><svg width="20" height="18" viewBox="0 0 20 18" aria-hidden="true"><rect x="1" y="4" width="18" height="13" rx="3" fill="currentColor"/><rect x="6" y="1" width="8" height="4" rx="1.5" fill="currentColor"/><circle cx="10" cy="10.5" r="3.6" fill="var(--field)"/></svg><span data-i="takePhoto">Sacar foto con la cámara</span></label><input type="file" id="cam" accept="image/*" capture="environment" class="vh" tabindex="-1"></div>
+    <p class="alert" id="noai" hidden><span data-i="noai">La lectura de fotos con IA funciona en la versión de Claude:</span> <a href="https://claude.ai/artifact/DALD35s8foPJmo1d5tDs4K">claude.ai/artifact/DALD35s8foPJmo1d5tDs4K</a>. <span data-i="noai2">Acá podés cargar a mano o importar un CSV.</span></p>
+    <p class="status" id="status" aria-live="polite"></p>
+    <div class="thumbs" id="thumbs"></div>
+    <div class="unm" id="unm" hidden></div>
+    <div class="tools">
+      <button class="btn edit-only" id="add" data-i="add">+ Agregar fila</button>
+      <button class="btn edit-only" id="example">Cargar ejemplo</button>
+      <label class="btn edit-only" for="csvin" style="display:inline-flex"><span data-i="import">Importar CSV / Excel</span></label>
+      <input type="file" id="csvin" accept=".csv,.txt,.tsv,text/csv" hidden>
+      <input class="q" id="q" type="search" placeholder="Buscar caravana o toro" aria-label="Buscar">
+      <span class="legend"><i></i><span data-i="legend">= revisar: la IA no estaba segura</span></span>
+    </div>
+    <p class="dupnote" id="dupnote" hidden></p>
+    <div class="scroll">
+      <table class="stack" id="tbl">
+        <thead><tr><th data-i="c-tag">Caravana</th><th data-i="c-cat">Categoría</th><th class="c-det" data-i="c-date">Fecha IATF</th><th class="c-det" data-i="c-bull">Toro / pajuela</th><th class="c-det" data-i="c-tech">Inseminador</th><th data-i="c-res">Tacto</th><th class="c-det" data-i="c-tdate">Fecha tacto</th><th class="c-det" data-i="c-calv">Parto probable</th><th class="c-det" data-i="c-notes">Notas</th><th class="edit-only"><span style="position:absolute;left:-9999px">·</span></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="empty" data-i="empty">Todavía no hay animales. Subí una foto, importá un CSV o agregá una fila.</div>
+    </div>
+
+    <div class="sec" id="report">
+      <h2 data-i="report">Informe de la ronda</h2>
+      <div class="hero">
+        <div class="big" id="rate">—<small data-i="rateL">preñez</small></div>
+        <div>
+          <div class="kpis" id="kpis"></div>
+          <div class="stack100" id="sbar" style="margin-top:14px"></div>
+          <div class="key"><span><i style="background:var(--ok)"></i><span data-i="k-p">Preñadas</span></span><span><i style="background:var(--bad)"></i><span data-i="k-v">Vacías</span></span><span><i style="background:var(--pend)"></i><span data-i="k-pe">Sin tacto</span></span></div>
+        </div>
+      </div>
+      <p class="alert" id="tactoTip" hidden></p>
+      <div class="grid2">
+        <div class="panel"><h3 data-i="ch-bull">Preñez por toro</h3><div id="ch-bull"></div></div>
+        <div class="panel"><h3 data-i="ch-tech">Preñez por inseminador</h3><div id="ch-tech"></div></div>
+        <div class="panel"><h3 data-i="ch-cat">Vacas vs. vaquillonas</h3><div id="ch-cat"></div></div>
+        <div class="panel"><h3 data-i="ch-calv">Partos esperados por semana</h3><div id="ch-calv"></div></div>
+      </div>
+      <p class="note" data-i="refnote">La línea vertical en las barras marca la preñez promedio de la ronda.</p>
+    </div>
+
+    <div class="sec" id="bulls-sec">
+      <h2 data-i="bullsT">Toros: preñez histórica</h2>
+      <p class="note" style="margin:0" data-i="bullsS"></p>
+      <div id="bulls-tbl"></div>
+    </div>
+
+    <div class="sec" id="cost-sec">
+      <h2 data-i="costs">Costos</h2>
+      <div class="cost">
+        <label><span data-i="c1">Semen por dosis (US$)</span><input id="c-dose" type="number" min="0" step="0.5" inputmode="decimal"></label>
+        <label><span data-i="c2">Protocolo hormonal por vaca (US$)</span><input id="c-proto" type="number" min="0" step="0.5" inputmode="decimal"></label>
+        <label><span data-i="c3">Servicio por vaca (US$)</span><input id="c-serv" type="number" min="0" step="0.5" inputmode="decimal"></label>
+        <div class="costout"><span data-i="cpp">Costo por preñez</span><b id="cpp">—</b><span id="ctot"></span></div>
+      </div>
+    </div>
+
+    <div class="sec" id="senasa-sec">
+      <h2 data-i="senasaT">SENASA y TRAZA</h2>
+      <p class="note" style="margin:0" data-i="senasaS"></p>
+      <div id="senasa-body" style="display:grid;gap:14px"></div>
+    </div>
+
+    <div class="sec">
+      <h2 data-i="actions">Vacías y resumen</h2>
+      <div id="empties"></div>
+      <div class="tools">
+        <button class="btn main export-only" id="wa" data-i="wa">Copiar resumen para WhatsApp</button>
+        <button class="btn export-only" id="csv" data-i="csv">Descargar CSV</button>
+        <button class="btn export-only" id="copy" data-i="copy">Copiar para Google Sheets</button>
+        <button class="btn danger edit-only" id="delround" data-i="delround">Eliminar ronda</button>
+        <span class="note" id="savenote"></span>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="modal" id="m-auth" hidden role="dialog" aria-modal="true" aria-labelledby="auth-t"></div>
+<div class="modal" id="m-onb" hidden role="dialog" aria-modal="true" aria-labelledby="onb-t"></div>
+<div class="modal" id="m-team" hidden role="dialog" aria-modal="true"></div>
+<div class="modal" id="m-tour" hidden role="dialog" aria-modal="true" aria-labelledby="tour-t"></div>
+<div class="toast" id="toast" hidden><span id="toastmsg"></span><button id="toastbtn"></button></div>
+<script>
+{
+const CLAUDE_URL="https://claude.ai/artifact/DALD35s8foPJmo1d5tDs4K",GEST=283,LS="gauchoai-rondas-v1";
+const T={es:{title:"Libreta de IATF",by:"Un producto de",sub:"Sacá una foto de la planilla de inseminación y la pasamos en limpio. Cuando llega el tacto, subís esa planilla y se arma solo el informe de preñez.",rounds:"Rondas",new:"+ Nueva ronda","f-name":"Nombre de la ronda","f-ranch":"Establecimiento","f-date":"Fecha de IATF","f-tech":"Inseminador",st1:"1 · Inseminación (IATF)",st1s:"el día del servicio",st2:"2 · Tacto",st2s:"30–60 días después",drop:"Subir foto de la planilla de IATF",drop2:"Tocá para elegir o arrastrá una o varias fotos. Funciona con letra a mano.",dropT:"Subir foto de la planilla de tacto",drop2T:"Cruzamos cada resultado con su caravana de la IATF.",noai:"La lectura de fotos con IA funciona en la versión de Claude:",noai2:"Acá podés cargar a mano o importar un CSV.",add:"+ Agregar fila",example:"Cargar ejemplo",exampleT:"Cargar tacto de ejemplo",import:"Importar CSV / Excel",search:"Buscar caravana o toro",legend:"= revisar: la IA no estaba segura","c-tag":"Caravana","c-cat":"Categoría","c-date":"Fecha IATF","c-bull":"Toro / pajuela","c-tech":"Inseminador","c-res":"Tacto","c-tdate":"Fecha tacto","c-calv":"Parto probable","c-notes":"Notas",empty:"Todavía no hay animales. Subí una foto, importá un CSV o agregá una fila.",report:"Informe de la ronda",rateL:"preñez",animals:"vientres",pregd:"preñadas",emp:"vacías",pend:"sin tacto",firstc:"primer parto","k-p":"Preñadas","k-v":"Vacías","k-pe":"Sin tacto","ch-bull":"Preñez por toro","ch-tech":"Preñez por inseminador","ch-cat":"Vacas vs. vaquillonas","ch-calv":"Partos esperados por semana",refnote:"La línea vertical en las barras marca la preñez promedio de la ronda.",nodata:"Aparece cuando cargues el tacto.",nocalv:"Aparece cuando haya preñadas con fecha de IATF.",tip:(a,b)=>`Tacto sugerido entre el ${a} y el ${b} (30–60 días post IATF).`,costs:"Costos",c1:"Semen por dosis (US$)",c2:"Protocolo hormonal por vaca (US$)",c3:"Servicio por vaca (US$)",cpp:"Costo por preñez",ctot:(t,n)=>`Total US$ ${t} en ${n} vientres`,actions:"Vacías y resumen",nov:"No hay vacías cargadas todavía.",vlist:n=>`${n} vacías: candidatas a repaso con toro o a revisar.`,copyv:"Copiar caravanas vacías",wa:"Copiar resumen para WhatsApp",csv:"Descargar CSV",copy:"Copiar para Google Sheets",delround:"Eliminar ronda",sure:"¿Seguro? Tocá de nuevo",vaca:"Vaca",vaquillona:"Vaquillona",pendiente:"Pendiente","preñada":"Preñada","vacía":"Vacía",reading:"Leyendo la planilla… (puede tardar hasta un minuto)",readok:n=>`Listo: ${n} animales leídos. Revisá los marcados en naranja.`,readT:(n,m)=>`Tacto cargado: ${n} ${n===1?"vaca actualizada":"vacas actualizadas"}`+(m?`, ${m} ${m===1?"caravana no encontrada":"caravanas no encontradas"}.`:"."),unmT:"Estas caravanas del tacto no están en la IATF. Revisá si se leyeron mal o agregalas:",addUnm:"Agregar como filas nuevas",dismiss:"Ignorar",noIatf:"Primero cargá la IATF de esta ronda.",noimg:"Este visor no puede mandar fotos a Claude. Podés cargar a mano o importar un CSV.",denied:"No se dio permiso para usar Claude en esta página.",rate:"Demasiados pedidos. Probá de nuevo en un rato.",fail:"No pude leer la foto. Probá con más luz o más de cerca.",imported:n=>`Importadas ${n} filas.`,badcsv:"No reconocí columnas. Usá encabezados como caravana, toro, tacto.",copied:"Copiado.",nocopy:"No se pudo copiar.",saved:"Guardado",saving:"Guardando…",local:"Se guarda en este navegador.",shared:"En línea: lo ve tu equipo con el código.",untitled:"Ronda sin nombre",exnote:"Datos de ejemplo inventados.",nobull:"Sin toro",notech:"Sin dato",hist:"Historial de preñez",histn:"Aparece con 2 o más rondas con tacto.",waHead:"GauchoAI · Libreta de IATF",waV:"Vacías",waB:"Por toro",waC:"Partos desde",waCost:"Costo por preñez",noconn:"No se pudo conectar todavía…",full:"La base está llena.",deleted:"Fila eliminada",undo:"Deshacer",dups:n=>n===1?"Ojo: hay una caravana repetida en esta ronda (marcada en rojo).":`Ojo: ${n} caravanas repetidas en esta ronda (marcadas en rojo).`,backup:"Copia de seguridad",restore:"Restaurar copia",restored:n=>`Restauradas ${n} rondas.`,badbackup:"Ese archivo no es una copia de GauchoAI.",datesync:n=>`También cambié la fecha de ${n} animales que tenían la fecha anterior.`},
+en:{title:"FTAI Breeding Log",by:"A product of",sub:"Snap a photo of the handwritten insemination sheet and we turn it into clean records. When the pregnancy check comes in, upload that sheet and the report builds itself.",rounds:"Rounds",new:"+ New round","f-name":"Round name","f-ranch":"Ranch","f-date":"FTAI date","f-tech":"Technician",st1:"1 · Insemination (FTAI)",st1s:"on breeding day",st2:"2 · Preg. check",st2s:"30–60 days later",drop:"Upload a photo of the FTAI sheet",drop2:"Tap to choose or drag one or more photos. Works with handwriting.",dropT:"Upload a photo of the pregnancy-check sheet",drop2T:"We match each result to its ear tag from the FTAI sheet.",noai:"AI photo reading works in the Claude version:",noai2:"Here you can enter rows by hand or import a CSV.",add:"+ Add row",example:"Load example",exampleT:"Load example check",import:"Import CSV / Excel",search:"Search tag or bull",legend:"= check: the AI wasn't sure","c-tag":"Ear tag","c-cat":"Category","c-date":"FTAI date","c-bull":"Bull / straw","c-tech":"Technician","c-res":"Preg. check","c-tdate":"Check date","c-calv":"Expected calving","c-notes":"Notes",empty:"No animals yet. Upload a photo, import a CSV or add a row.",report:"Round report",rateL:"pregnancy rate",animals:"females",pregd:"pregnant",emp:"open",pend:"not checked",firstc:"first calving","k-p":"Pregnant","k-v":"Open","k-pe":"Not checked","ch-bull":"Pregnancy by bull","ch-tech":"Pregnancy by technician","ch-cat":"Cows vs. heifers","ch-calv":"Expected calvings per week",refnote:"The vertical line on each bar marks the round's average pregnancy rate.",nodata:"Shows up once you load the check.",nocalv:"Shows up once there are pregnant cows with an FTAI date.",tip:(a,b)=>`Suggested check between ${a} and ${b} (30–60 days after FTAI).`,costs:"Costs",c1:"Semen per dose (US$)",c2:"Hormone protocol per cow (US$)",c3:"Service per cow (US$)",cpp:"Cost per pregnancy",ctot:(t,n)=>`Total US$ ${t} across ${n} females`,actions:"Open cows and summary",nov:"No open cows recorded yet.",vlist:n=>`${n} open: candidates for clean-up bull or review.`,copyv:"Copy open tags",wa:"Copy WhatsApp summary",csv:"Download CSV",copy:"Copy for Google Sheets",delround:"Delete round",sure:"Sure? Tap again",vaca:"Cow",vaquillona:"Heifer",pendiente:"Pending","preñada":"Pregnant","vacía":"Open",reading:"Reading the sheet… (can take up to a minute)",readok:n=>`Done: ${n} animals read. Check the ones marked orange.`,readT:(n,m)=>`Check loaded: ${n} ${n===1?"cow":"cows"} updated`+(m?`, ${m} ${m===1?"tag":"tags"} not found.`:"."),unmT:"These tags from the check aren't in the FTAI round. Check for misreads or add them:",addUnm:"Add as new rows",dismiss:"Dismiss",noIatf:"Load this round's FTAI sheet first.",noimg:"This viewer can't send photos to Claude. Enter rows by hand or import a CSV.",denied:"Permission to use Claude on this page was not given.",rate:"Too many requests. Try again in a while.",fail:"Couldn't read the photo. Try more light or closer.",imported:n=>`Imported ${n} rows.`,badcsv:"No columns recognised. Use headers like caravana/tag, toro/bull, tacto/result.",copied:"Copied.",nocopy:"Couldn't copy.",saved:"Saved",saving:"Saving…",local:"Saved in this browser.",shared:"Online: your team sees it with the code.",untitled:"Untitled round",exnote:"Made-up example data.",nobull:"No bull",notech:"Unknown",hist:"Pregnancy history",histn:"Shows up with 2 or more checked rounds.",waHead:"GauchoAI · FTAI Breeding Log",waV:"Open",waB:"By bull",waC:"Calving from",waCost:"Cost per pregnancy",noconn:"Can't reach saved data yet…",full:"The database is full.",deleted:"Row deleted",undo:"Undo",dups:n=>n===1?"Heads up: one ear tag is repeated in this round (marked red).":`Heads up: ${n} ear tags are repeated in this round (marked red).`,backup:"Backup",restore:"Restore backup",restored:n=>`Restored ${n} rounds.`,badbackup:"That file isn't a GauchoAI backup.",datesync:n=>`Also updated the date on ${n} animals that had the old date.`},
+pt:{title:"Caderneta de IATF",by:"Um produto da",sub:"Tire uma foto da planilha de inseminação e nós passamos a limpo. Quando chegar o diagnóstico de prenhez, envie essa planilha e o relatório se monta sozinho.",rounds:"Rodadas",new:"+ Nova rodada","f-name":"Nome da rodada","f-ranch":"Fazenda","f-date":"Data da IATF","f-tech":"Inseminador",st1:"1 · Inseminação (IATF)",st1s:"no dia do serviço",st2:"2 · Diagnóstico",st2s:"30–60 dias depois",drop:"Enviar foto da planilha de IATF",drop2:"Toque para escolher ou arraste uma ou mais fotos. Funciona com letra à mão.",dropT:"Enviar foto da planilha de diagnóstico",drop2T:"Cruzamos cada resultado com o brinco da IATF.",noai:"A leitura de fotos com IA funciona na versão do Claude:",noai2:"Aqui você pode digitar ou importar um CSV.",add:"+ Adicionar linha",example:"Carregar exemplo",exampleT:"Carregar diagnóstico de exemplo",import:"Importar CSV / Excel",search:"Buscar brinco ou touro",legend:"= revisar: a IA não tinha certeza","c-tag":"Brinco","c-cat":"Categoria","c-date":"Data IATF","c-bull":"Touro / palheta","c-tech":"Inseminador","c-res":"Diagnóstico","c-tdate":"Data diagnóstico","c-calv":"Parto previsto","c-notes":"Notas",empty:"Ainda não há animais. Envie uma foto, importe um CSV ou adicione uma linha.",report:"Relatório da rodada",rateL:"prenhez",animals:"matrizes",pregd:"prenhes",emp:"vazias",pend:"sem diagnóstico",firstc:"primeiro parto","k-p":"Prenhes","k-v":"Vazias","k-pe":"Sem diagnóstico","ch-bull":"Prenhez por touro","ch-tech":"Prenhez por inseminador","ch-cat":"Vacas vs. novilhas","ch-calv":"Partos previstos por semana",refnote:"A linha vertical nas barras marca a prenhez média da rodada.",nodata:"Aparece quando você carregar o diagnóstico.",nocalv:"Aparece quando houver prenhes com data de IATF.",tip:(a,b)=>`Diagnóstico sugerido entre ${a} e ${b} (30–60 dias após a IATF).`,costs:"Custos",c1:"Sêmen por dose (US$)",c2:"Protocolo hormonal por vaca (US$)",c3:"Serviço por vaca (US$)",cpp:"Custo por prenhez",ctot:(t,n)=>`Total US$ ${t} em ${n} matrizes`,actions:"Vazias e resumo",nov:"Ainda não há vazias registradas.",vlist:n=>`${n} vazias: candidatas a repasse com touro ou a revisar.`,copyv:"Copiar brincos vazios",wa:"Copiar resumo para WhatsApp",csv:"Baixar CSV",copy:"Copiar para Google Sheets",delround:"Excluir rodada",sure:"Tem certeza? Toque de novo",vaca:"Vaca",vaquillona:"Novilha",pendiente:"Pendente","preñada":"Prenhe","vacía":"Vazia",reading:"Lendo a planilha… (pode levar até um minuto)",readok:n=>`Pronto: ${n} animais lidos. Revise os marcados em laranja.`,readT:(n,m)=>`Diagnóstico carregado: ${n} ${n===1?"vaca atualizada":"vacas atualizadas"}`+(m?`, ${m} ${m===1?"brinco não encontrado":"brincos não encontrados"}.`:"."),unmT:"Estes brincos do diagnóstico não estão na IATF. Veja se foram lidos errado ou adicione:",addUnm:"Adicionar como novas linhas",dismiss:"Ignorar",noIatf:"Primeiro carregue a IATF desta rodada.",noimg:"Este visualizador não pode enviar fotos ao Claude. Digite ou importe um CSV.",denied:"Não foi dada permissão para usar o Claude nesta página.",rate:"Pedidos demais. Tente de novo daqui a pouco.",fail:"Não consegui ler a foto. Tente com mais luz ou mais de perto.",imported:n=>`Importadas ${n} linhas.`,badcsv:"Não reconheci as colunas. Use cabeçalhos como brinco/caravana, touro/toro, tacto.",copied:"Copiado.",nocopy:"Não foi possível copiar.",saved:"Salvo",saving:"Salvando…",local:"Salvo neste navegador.",shared:"On-line: sua equipe vê com o código.",untitled:"Rodada sem nome",exnote:"Dados de exemplo inventados.",nobull:"Sem touro",notech:"Sem dado",hist:"Histórico de prenhez",histn:"Aparece com 2 ou mais rodadas com diagnóstico.",waHead:"GauchoAI · Caderneta de IATF",waV:"Vazias",waB:"Por touro",waC:"Partos a partir de",waCost:"Custo por prenhez",noconn:"Ainda não foi possível conectar…",full:"O banco de dados está cheio.",deleted:"Linha excluída",undo:"Desfazer",dups:n=>n===1?"Atenção: há um brinco repetido nesta rodada (em vermelho).":`Atenção: ${n} brincos repetidos nesta rodada (em vermelho).`,backup:"Cópia de segurança",restore:"Restaurar cópia",restored:n=>`Restauradas ${n} rodadas.`,badbackup:"Esse arquivo não é uma cópia do GauchoAI.",datesync:n=>`Também mudei a data de ${n} animais que tinham a data anterior.`}};
+Object.assign(T.es,{takePhoto:"Sacar foto con la cámara",notImage:"Ese archivo no es una foto. Elegí una imagen (JPG o PNG).",needLogin:"Para leer fotos con IA tenés que entrar a Claude con tu cuenta (claude.ai) y abrir este link desde ahí. Cada lectura usa tu propia cuenta de Claude.",preparing:"Preparando la foto…",heic:"No pude abrir esa foto. En iPhone: Ajustes → Cámara → Formatos → «Más compatible», o mandá una captura de pantalla de la foto.",welcomeC:"Tus datos quedan guardados en la nube. Creá tu establecimiento o unite al de tu equipo con su código.",install:"Instalar como app",iosInstall:"En iPhone: tocá Compartir y después «Agregar a inicio».",authT:"Entrá a GauchoAI",authS:"Tus datos quedan guardados en la nube y podés entrar desde cualquier celular.",email:"Email",password:"Contraseña (mínimo 8)",login:"Entrar",signup:"Crear cuenta",noAcc:"¿No tenés cuenta? Creala",haveAcc:"¿Ya tenés cuenta? Entrá",checkMail:"Te mandamos un mail para confirmar la cuenta. Abrilo y después entrá.",authErr:"Email o contraseña incorrectos.",forgot:"Olvidé mi contraseña",resetSent:"Si el email existe, te mandamos un link para cambiar la contraseña.",newPass:"Nueva contraseña",savePass:"Guardar contraseña",signout:"Cerrar sesión",deviceOnly:"Guardado solo en este dispositivo.",shareOnline:"Compartir en línea con mi equipo",shareDesc:"Nadie más lo ve. Si lo compartís, se sube en línea y tu equipo entra con un código.",sharedOk:"Listo: ahora está en línea. Mandá la invitación.",cantShare:"Para compartir en línea, el dueño de GauchoAI tiene que invitarte como editor.",cantSave:"No se pudo guardar en línea.",joinNote:"Necesitás el código de un establecimiento que alguien ya compartió en línea.",help:"Ayuda",team:"Equipo",youAre:"Usando como",teamTitle:"Equipo del establecimiento",estName:"Nombre del establecimiento",code:"Código del equipo",invite:"Copiar invitación",inviteMsg:(n,l,c)=>`Sumate a ${n} en GauchoAI. Abrí ${l} y entrá con el código ${c}.`,members:"Personas",addMember:"Agregar persona",pname:"Nombre",prole:"Rol",add2:"Agregar",useAs:"Usar este perfil",me2:"vos",remove:"Quitar",switchEst:"Unirme a otro establecimiento",createEst:"Crear otro establecimiento",logout:"Salir de este equipo",close:"Cerrar",welcome:"Bienvenido a GauchoAI",welcomeS:"Tu GauchoAI queda guardado en este dispositivo y nadie más lo ve. Si querés, después lo compartís con tu equipo con un código.",tabCreate:"Crear establecimiento",tabJoin:"Unirme con código",yourName:"Tu nombre",yourRole:"Tu rol",create:"Crear",joinCode:"Código de 6 letras",find:"Buscar",whoAreYou:"¿Quién sos?",newHere:"Soy nuevo en este equipo",join:"Entrar",notFound:"No encontramos ese código. Revisalo.",needName:"Completá los nombres.",loading:"Cargando…",seeTour:"¿Cómo funciona? Ver el tutorial",by2:"por",edited:"editó",localTeam:"En esta versión todo queda en este dispositivo. Para compartir con tu equipo en línea, usá la versión de Claude.",privacy:"Cualquiera que tenga el link y el código puede ver y editar las rondas de este establecimiento.","role-dueno":"Dueño/a","role-encargado":"Encargado/a","role-inseminador":"Inseminador/a","role-veterinario":"Veterinario/a","role-personal":"Personal de campo",prev:"Anterior",next:"Siguiente",tryEx:"Probar con un ejemplo",done:"Listo",stepN:(i,n)=>`${i} de ${n}`,removed:n=>`${n} salió del equipo.`,codeCopied:"Invitación copiada. Pegala en WhatsApp.",
+tour:[["Bienvenido a GauchoAI","Tu libreta de IATF digital: pasás en limpio las planillas con una foto, cargás el tacto y ves la preñez por toro, inseminador y categoría."],["Tu libreta, tu equipo","Todo queda guardado en tu dispositivo y nadie más lo ve. Si querés trabajar con otros, en «Equipo» tocá «Compartir en línea» y mandá la invitación con el código."],["Paso 1 · IATF","Creá una ronda, poné la fecha y tocá «Subir foto». Sacale una foto clara a la planilla. Revisá los casilleros en naranja: ahí la IA no estaba segura."],["Paso 2 · Tacto","Entre 30 y 60 días después elegí «2 · Tacto» y subí la planilla del tacto. Cada resultado se cruza solo con su caravana; si alguna no coincide, te avisamos."],["El informe se arma solo","Preñez general, por toro y por inseminador, vacas vs. vaquillonas y partos esperados por semana. Cargá los costos y ves el costo por preñez."],["Compartí y exportá","Copiá el resumen para WhatsApp, la lista de vacías para el repaso, o bajá todo en CSV para Excel. Hacé una copia de seguridad cada tanto."]]});
+Object.assign(T.en,{takePhoto:"Take a photo with the camera",notImage:"That file isn't a photo. Choose an image (JPG or PNG).",needLogin:"To read photos with AI you need to sign in to Claude (claude.ai) and open this link from there. Each read uses your own Claude account.",preparing:"Preparing the photo…",heic:"Couldn't open that photo. On iPhone: Settings → Camera → Formats → “Most Compatible”, or send a screenshot of the photo.",welcomeC:"Your data is saved in the cloud. Create your ranch or join your team's with its code.",install:"Install as app",iosInstall:"On iPhone: tap Share, then “Add to Home Screen”.",authT:"Sign in to GauchoAI",authS:"Your data is saved in the cloud and you can sign in from any phone.",email:"Email",password:"Password (8+ characters)",login:"Sign in",signup:"Create account",noAcc:"No account? Create one",haveAcc:"Have an account? Sign in",checkMail:"We sent you an email to confirm your account. Open it, then sign in.",authErr:"Wrong email or password.",forgot:"Forgot my password",resetSent:"If that email exists, we sent a link to change the password.",newPass:"New password",savePass:"Save password",signout:"Sign out",deviceOnly:"Saved only on this device.",shareOnline:"Share online with my team",shareDesc:"Nobody else can see it. If you share it, it goes online and your team joins with a code.",sharedOk:"Done: it's online now. Send the invitation.",cantShare:"To share online, the GauchoAI owner has to invite you as an editor.",cantSave:"Couldn't save online.",joinNote:"You need the code of a ranch someone already shared online.",help:"Help",team:"Team",youAre:"Using as",teamTitle:"Ranch team",estName:"Ranch name",code:"Team code",invite:"Copy invitation",inviteMsg:(n,l,c)=>`Join ${n} on GauchoAI. Open ${l} and enter code ${c}.`,members:"People",addMember:"Add person",pname:"Name",prole:"Role",add2:"Add",useAs:"Use this profile",me2:"you",remove:"Remove",switchEst:"Join another ranch",createEst:"Create another ranch",logout:"Leave this team",close:"Close",welcome:"Welcome to GauchoAI",welcomeS:"Your GauchoAI is saved on this device and nobody else sees it. Later you can share it with your team using a code.",tabCreate:"Create a ranch",tabJoin:"Join with a code",yourName:"Your name",yourRole:"Your role",create:"Create",joinCode:"6-letter code",find:"Find",whoAreYou:"Who are you?",newHere:"I'm new on this team",join:"Enter",notFound:"We couldn't find that code. Check it.",needName:"Fill in the names.",loading:"Loading…",seeTour:"How does it work? See the tutorial",by2:"by",edited:"edited",localTeam:"In this version everything stays on this device. To share online with your team, use the Claude version.",privacy:"Anyone with the link and the code can see and edit this ranch's rounds.","role-dueno":"Owner","role-encargado":"Manager","role-inseminador":"AI technician","role-veterinario":"Vet","role-personal":"Ranch hand",prev:"Back",next:"Next",tryEx:"Try an example",done:"Done",stepN:(i,n)=>`${i} of ${n}`,removed:n=>`${n} left the team.`,codeCopied:"Invitation copied. Paste it in WhatsApp.",
+tour:[["Welcome to GauchoAI","Your digital FTAI log: turn sheets into clean records with a photo, add the pregnancy check and see results by bull, technician and category."],["Your log, your team","Everything is saved on your device and nobody else sees it. To work with others, open “Team”, tap “Share online” and send the invitation with the code."],["Step 1 · FTAI","Create a round, set the date and tap “Upload a photo”. Take a clear photo of the sheet. Check the orange boxes: the AI wasn't sure there."],["Step 2 · Pregnancy check","30 to 60 days later choose “2 · Preg. check” and upload that sheet. Each result is matched to its ear tag; if one doesn't match, we tell you."],["The report builds itself","Overall pregnancy rate, by bull and technician, cows vs. heifers, and expected calvings per week. Add costs to see cost per pregnancy."],["Share and export","Copy the WhatsApp summary, the open-cow list for clean-up, or download everything as CSV for Excel. Make a backup now and then."]]});
+Object.assign(T.pt,{takePhoto:"Tirar foto com a câmera",notImage:"Esse arquivo não é uma foto. Escolha uma imagem (JPG ou PNG).",needLogin:"Para ler fotos com IA você precisa entrar no Claude (claude.ai) com sua conta e abrir este link por lá. Cada leitura usa sua própria conta do Claude.",preparing:"Preparando a foto…",heic:"Não consegui abrir essa foto. No iPhone: Ajustes → Câmera → Formatos → «Mais Compatível», ou envie uma captura de tela da foto.",welcomeC:"Seus dados ficam salvos na nuvem. Crie sua fazenda ou entre na da sua equipe com o código.",install:"Instalar como app",iosInstall:"No iPhone: toque em Compartilhar e depois «Adicionar à Tela de Início».",authT:"Entre no GauchoAI",authS:"Seus dados ficam salvos na nuvem e você entra de qualquer celular.",email:"E-mail",password:"Senha (mínimo 8)",login:"Entrar",signup:"Criar conta",noAcc:"Não tem conta? Crie uma",haveAcc:"Já tem conta? Entre",checkMail:"Enviamos um e-mail para confirmar a conta. Abra e depois entre.",authErr:"E-mail ou senha incorretos.",forgot:"Esqueci minha senha",resetSent:"Se o e-mail existir, enviamos um link para trocar a senha.",newPass:"Nova senha",savePass:"Salvar senha",signout:"Sair da conta",deviceOnly:"Salvo só neste dispositivo.",shareOnline:"Compartilhar on-line com minha equipe",shareDesc:"Ninguém mais vê. Se você compartilhar, vai para on-line e sua equipe entra com um código.",sharedOk:"Pronto: agora está on-line. Envie o convite.",cantShare:"Para compartilhar on-line, o dono do GauchoAI precisa convidar você como editor.",cantSave:"Não foi possível salvar on-line.",joinNote:"Você precisa do código de uma fazenda que alguém já compartilhou on-line.",help:"Ajuda",team:"Equipe",youAre:"Usando como",teamTitle:"Equipe da fazenda",estName:"Nome da fazenda",code:"Código da equipe",invite:"Copiar convite",inviteMsg:(n,l,c)=>`Entre na equipe ${n} no GauchoAI. Abra ${l} e use o código ${c}.`,members:"Pessoas",addMember:"Adicionar pessoa",pname:"Nome",prole:"Função",add2:"Adicionar",useAs:"Usar este perfil",me2:"você",remove:"Remover",switchEst:"Entrar em outra fazenda",createEst:"Criar outra fazenda",logout:"Sair desta equipe",close:"Fechar",welcome:"Bem-vindo ao GauchoAI",welcomeS:"Seu GauchoAI fica salvo neste dispositivo e ninguém mais vê. Depois, se quiser, compartilhe com sua equipe usando um código.",tabCreate:"Criar fazenda",tabJoin:"Entrar com código",yourName:"Seu nome",yourRole:"Sua função",create:"Criar",joinCode:"Código de 6 letras",find:"Buscar",whoAreYou:"Quem é você?",newHere:"Sou novo nesta equipe",join:"Entrar",notFound:"Não encontramos esse código. Confira.",needName:"Preencha os nomes.",loading:"Carregando…",seeTour:"Como funciona? Ver o tutorial",by2:"por",edited:"editou",localTeam:"Nesta versão tudo fica neste dispositivo. Para compartilhar on-line com sua equipe, use a versão do Claude.",privacy:"Qualquer pessoa com o link e o código pode ver e editar as rodadas desta fazenda.","role-dueno":"Proprietário/a","role-encargado":"Gerente","role-inseminador":"Inseminador/a","role-veterinario":"Veterinário/a","role-personal":"Peão / equipe de campo",prev:"Voltar",next:"Próximo",tryEx:"Testar com um exemplo",done:"Pronto",stepN:(i,n)=>`${i} de ${n}`,removed:n=>`${n} saiu da equipe.`,codeCopied:"Convite copiado. Cole no WhatsApp.",
+tour:[["Bem-vindo ao GauchoAI","Sua caderneta de IATF digital: passa as planilhas a limpo com uma foto, lança o diagnóstico e vê a prenhez por touro, inseminador e categoria."],["Sua caderneta, sua equipe","Tudo fica salvo no seu dispositivo e ninguém mais vê. Para trabalhar com outros, em «Equipe» toque em «Compartilhar on-line» e envie o convite com o código."],["Passo 1 · IATF","Crie uma rodada, coloque a data e toque em «Enviar foto». Tire uma foto nítida da planilha. Revise as caixas em laranja: ali a IA não tinha certeza."],["Passo 2 · Diagnóstico","De 30 a 60 dias depois escolha «2 · Diagnóstico» e envie a planilha. Cada resultado é cruzado com seu brinco; se algum não bater, avisamos."],["O relatório se monta sozinho","Prenhez geral, por touro e inseminador, vacas vs. novilhas e partos previstos por semana. Lance os custos e veja o custo por prenhez."],["Compartilhe e exporte","Copie o resumo para WhatsApp, a lista de vazias para o repasse, ou baixe tudo em CSV para Excel. Faça uma cópia de segurança de vez em quando."]]});
+Object.assign(T.es,{"p-ver_rondas":"Ver rondas completas (toros, inseminador, notas)","p-editar":"Cargar y editar","p-ver_informe":"Ver informe y gráficos","p-ver_costos":"Ver costos","p-exportar":"Exportar y compartir","p-admin_equipo":"Administrar el equipo",permsT:"Permisos por rol",permsS:"El dueño ve todo. Elegí qué puede hacer cada rol. Quien no ve las rondas completas igual ve caravanas, categoría y resultado del tacto, y la lista de vacías.",permsLocal:"En esta versión los permisos ordenan la pantalla, pero cualquiera que use este dispositivo puede cambiar de perfil. Para permisos que de verdad protejan los datos, usá la versión en la nube con cuentas.",cloudAdd:"Para sumar a alguien, mandale la invitación: entra con su propia cuenta y después le asignás el rol.",joinRole:"Entrás como Personal de campo. El dueño te asigna el rol que corresponda.",
+bullsT:"Toros: preñez histórica",bullsS:"Calculada con todas las rondas de este establecimiento. Si el catálogo o el centro de inseminación publica un dato de fertilidad, cargalo como referencia.",nobulls:"Aparece cuando haya tactos cargados con el toro de cada vaca.","b-n":"Preñadas / servicios","b-pc":"Preñez","b-ci":"Rango probable (95%)","b-r":"Rondas","b-ref":"Referencia (%)","b-few":"pocos datos","b-avg":(a,n)=>`Promedio del establecimiento: ${a}% en ${n} servicios (línea fina). La barra muestra dónde estaría la preñez real de cada toro.`,
+senasaT:"SENASA y TRAZA",senasaS:"Terneros de esta ronda y su caravana electrónica.","s-exp":"preñadas (terneros esperados)","s-born":"terneros cargados","s-withid":"con caravana electrónica","s-missing":"sin identificar","s-todo":n=>`Faltan identificar ${n} ${n===1?"ternero":"terneros"}: SENASA pide la caravana electrónica al destete o antes del primer movimiento.`,"s-mom":"Madre","s-rfid":"Nº electrónico (15 dígitos)","s-vis":"Caravana visual","s-sex":"Sexo","s-birth":"Nacimiento (mes)","s-breed":"Raza","s-15":"Tiene que tener 15 dígitos","s-dup":"Repetido","s-add":"+ Agregar ternero","s-csv":"Descargar planilla (CSV)","s-copy":"Copiar planilla","s-note":"Incluye los datos que pide SENASA al registrar los dispositivos: número, sexo, mes y año de nacimiento y raza. Antes de subir un archivo a SIGSA, revisá el formato exacto en el manual de SENASA.","s-link":"Página de SENASA","sex-M":"Macho","sex-H":"Hembra","tz-note":"TRAZA es optativo y se entra con clave fiscal. GauchoAI no se conecta solo: te arma un resumen de stock con el último estado de cada vientre, para consultar o mostrarle al banco.","tz-copy":"Copiar resumen de stock","tz-head":"Resumen de stock","tz-date":"Fecha","tz-calves":"Terneros registrados","tz-foot":"Generado con GauchoAI. Datos cargados por el establecimiento, no oficiales."});
+Object.assign(T.en,{"p-ver_rondas":"See full rounds (bulls, technician, notes)","p-editar":"Enter and edit","p-ver_informe":"See report and charts","p-ver_costos":"See costs","p-exportar":"Export and share","p-admin_equipo":"Manage the team",permsT:"Permissions by role",permsS:"The owner sees everything. Choose what each role can do. People who can't see full rounds still see ear tags, category, check result and the open-cow list.",permsLocal:"In this version permissions organise the screen, but anyone using this device can switch profiles. For permissions that truly protect the data, use the cloud version with accounts.",cloudAdd:"To add someone, send them the invitation: they join with their own account and then you assign the role.",joinRole:"You join as Ranch hand. The owner will assign your role.",
+bullsT:"Bulls: historical pregnancy rate",bullsS:"Calculated from every round at this ranch. If the catalogue or AI centre publishes a fertility figure, enter it as a reference.",nobulls:"Shows up once checks are loaded with each cow's bull.","b-n":"Pregnant / services","b-pc":"Rate","b-ci":"Likely range (95%)","b-r":"Rounds","b-ref":"Reference (%)","b-few":"little data","b-avg":(a,n)=>`Ranch average: ${a}% across ${n} services (thin line). The bar shows where each bull's true rate likely sits.`,
+senasaT:"SENASA and TRAZA",senasaS:"Calves from this round and their electronic tags.","s-exp":"pregnant (expected calves)","s-born":"calves entered","s-withid":"with electronic tag","s-missing":"not identified","s-todo":n=>`${n} ${n===1?"calf still needs":"calves still need"} an electronic tag: SENASA requires it at weaning or before the first movement.`,"s-mom":"Dam","s-rfid":"Electronic no. (15 digits)","s-vis":"Visual tag","s-sex":"Sex","s-birth":"Birth (month)","s-breed":"Breed","s-15":"Must have 15 digits","s-dup":"Repeated","s-add":"+ Add calf","s-csv":"Download sheet (CSV)","s-copy":"Copy sheet","s-note":"Includes the data SENASA asks for when registering devices: number, sex, month and year of birth, and breed. Before uploading a file to SIGSA, check the exact format in SENASA's manual.","s-link":"SENASA page","sex-M":"Male","sex-H":"Female","tz-note":"TRAZA is optional and accessed with a tax ID login. GauchoAI doesn't connect to it automatically: it builds a stock summary with each female's latest status, to check or show the bank.","tz-copy":"Copy stock summary","tz-head":"Stock summary","tz-date":"Date","tz-calves":"Calves recorded","tz-foot":"Generated with GauchoAI. Data entered by the ranch, not official."});
+Object.assign(T.pt,{"p-ver_rondas":"Ver rodadas completas (touros, inseminador, notas)","p-editar":"Lançar e editar","p-ver_informe":"Ver relatório e gráficos","p-ver_costos":"Ver custos","p-exportar":"Exportar e compartilhar","p-admin_equipo":"Administrar a equipe",permsT:"Permissões por função",permsS:"O proprietário vê tudo. Escolha o que cada função pode fazer. Quem não vê as rodadas completas ainda vê brincos, categoria, resultado do diagnóstico e a lista de vazias.",permsLocal:"Nesta versão as permissões organizam a tela, mas qualquer pessoa que use este dispositivo pode trocar de perfil. Para permissões que protejam de verdade os dados, use a versão na nuvem com contas.",cloudAdd:"Para adicionar alguém, envie o convite: a pessoa entra com a própria conta e depois você atribui a função.",joinRole:"Você entra como Peão / equipe de campo. O proprietário atribui sua função.",
+bullsT:"Touros: prenhez histórica",bullsS:"Calculada com todas as rodadas desta fazenda. Se o catálogo ou a central de inseminação publicar um dado de fertilidade, lance como referência.",nobulls:"Aparece quando houver diagnósticos com o touro de cada vaca.","b-n":"Prenhes / serviços","b-pc":"Prenhez","b-ci":"Faixa provável (95%)","b-r":"Rodadas","b-ref":"Referência (%)","b-few":"poucos dados","b-avg":(a,n)=>`Média da fazenda: ${a}% em ${n} serviços (linha fina). A barra mostra onde provavelmente está a prenhez real de cada touro.`,
+senasaT:"SENASA e TRAZA",senasaS:"Bezerros desta rodada e seu brinco eletrônico.","s-exp":"prenhes (bezerros esperados)","s-born":"bezerros lançados","s-withid":"com brinco eletrônico","s-missing":"sem identificar","s-todo":n=>`Faltam identificar ${n} ${n===1?"bezerro":"bezerros"}: o SENASA (Argentina) exige o brinco eletrônico na desmama ou antes do primeiro movimento.`,"s-mom":"Mãe","s-rfid":"Nº eletrônico (15 dígitos)","s-vis":"Brinco visual","s-sex":"Sexo","s-birth":"Nascimento (mês)","s-breed":"Raça","s-15":"Precisa ter 15 dígitos","s-dup":"Repetido","s-add":"+ Adicionar bezerro","s-csv":"Baixar planilha (CSV)","s-copy":"Copiar planilha","s-note":"Inclui os dados que o SENASA pede ao registrar os dispositivos: número, sexo, mês e ano de nascimento e raça. Antes de enviar um arquivo ao SIGSA, confira o formato exato no manual do SENASA.","s-link":"Página do SENASA","sex-M":"Macho","sex-H":"Fêmea","tz-note":"O TRAZA (Argentina) é opcional e acessado com chave fiscal. O GauchoAI não se conecta sozinho: monta um resumo de estoque com o último estado de cada matriz, para consultar ou mostrar ao banco.","tz-copy":"Copiar resumo de estoque","tz-head":"Resumo de estoque","tz-date":"Data","tz-calves":"Bezerros registrados","tz-foot":"Gerado com o GauchoAI. Dados lançados pela fazenda, não oficiais."});
+const ROLES=["dueno","encargado","inseminador","veterinario","personal"];
+let lang=/^pt/i.test(navigator.language||"")?"pt":"es";try{lang=localStorage.getItem("gaucho-lang")||lang}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const t=k=>T[lang][k]??T.es[k]??k;const tf=(k,...a)=>(T[lang][k]||T.es[k])(...a);
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const isD=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||"");
+const addDays=(d,n)=>new Date(Date.parse(d+"T12:00:00Z")+n*864e5).toISOString().slice(0,10);
+const fmt=d=>isD(d)?d.slice(8,10)+"/"+d.slice(5,7)+"/"+d.slice(0,4):"";
+const fmtS=d=>isD(d)?d.slice(8,10)+"/"+d.slice(5,7):"";
+const blank=()=>({tag:"",category:"vaca",date:"",bull:"",technician:"",result:"pendiente",tactoDate:"",notes:"",unsure:[]});
+const clone=x=>JSON.parse(JSON.stringify(x));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const CATS=["vaca","vaquillona"],RES=["pendiente","preñada","vacía"];
+let db=null,sample=null,downloads=null,rounds=[],cur=null,dirty=false,saveTimer=null,saving=false,again=false,delArm=false,mode="iatf",unmatched=[];
+const inClaude=!!window.claude;
+
+/* ---------- storage ---------- */
+function loadLocal(){try{const a=JSON.parse(localStorage.getItem(LS)||"[]");return Array.isArray(a)?a:[]}catch(e){return []}}
+function saveLocal(){if(online())return;try{localStorage.setItem(LS,JSON.stringify(rounds))}catch(e){}}
+function newRound(){return{id:uid(),estId:est?est.code:"",name:"",ranch:est?est.name:"",date:today(),tech:"",rows:[],cost:{dose:"",proto:"",serv:""},createdBy:me?me.id:"",updatedBy:me?me.id:"",updated:Date.now()}}
+function upsertLocal(){const i=rounds.findIndex(r=>r.id===cur.id),c=clone(cur);if(i<0)rounds.push(c);else rounds[i]=c}
+function touch(){if(!cur)return;if(est)cur.estId=est.code;if(me){cur.updatedBy=me.id;if(!cur.createdBy)cur.createdBy=me.id}cur.updated=Date.now();dirty=true;upsertLocal();clearTimeout(saveTimer);saveTimer=setTimeout(save,800);$("savenote").textContent=t("saving");renderAuthors()}
+function flush(){if(dirty){clearTimeout(saveTimer);save()}}
+async function save(){
+  if(!cur)return;
+  if(!online()){saveLocal();dirty=false;$("savenote").textContent=t("saved");return}
+  if(saving){again=true;return}
+  saving=true;const snap=clone(cur);
+  try{const {id,...body}=snap;await db.collection("rondas").doc(id).set(body);if(cur.id===snap.id&&cur.updated===snap.updated)dirty=false;$("savenote").textContent=t("saved")}
+  catch(e){$("savenote").textContent=e&&e.code==="quota_exceeded"?t("full"):t("cantSave")}
+  saving=false;if(again){again=false;save()}
+}
+function setDbNote(){$("dbnote").textContent=online()?t("shared"):t("deviceOnly")}
+function fresh(){const r=newRound();rounds.push(r);return clone(r)}
+
+/* ---------- language ---------- */
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-i]").forEach(el=>{const v=T[lang][el.dataset.i];if(typeof v==="string")el.textContent=v});
+  $("q").placeholder=t("search");
+  ["es","en","pt"].forEach(l=>$("l-"+l).setAttribute("aria-pressed",lang===l));
+  document.querySelectorAll(".stack td").forEach(td=>td.removeAttribute("data-l"));
+  modeText();renderRounds();renderRows();renderUnm();setDbNote();renderTeamCard();renderAuthors();renderSenasa();
+  if(!$("m-onb").hidden)renderOnb();if(!$("m-auth").hidden&&sb)renderAuth();if(!$("m-team").hidden)renderTeam();if(!$("m-tour").hidden)renderTour();
+}
+function setLang(l){lang=l;try{localStorage.setItem("gaucho-lang",l)}catch(e){}applyLang()}
+["es","en","pt"].forEach(l=>$("l-"+l).onclick=()=>setLang(l));
+
+/* ---------- rounds ---------- */
+function rateOf(r){const rows=r.rows||[];const p=rows.filter(x=>x.result==="preñada").length,v=rows.filter(x=>x.result==="vacía").length;return p+v?{pc:Math.round(100*p/(p+v)),p,v}:null}
+function renderRounds(){
+  const list=vis().sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.updated||0)-(a.updated||0));
+  $("rounds").innerHTML=list.map(r=>{const n=(r.rows||[]).length,rt=rateOf(r);return `<li><button data-id="${esc(r.id)}" aria-current="${!!(cur&&r.id===cur.id)}">${esc(r.name||t("untitled"))}<small>${esc(fmt(r.date))} · ${n} ${esc(t("animals"))}${rt?" · "+rt.pc+"%":""}${memName(r.createdBy)?" · "+esc(t("by2")+" "+memName(r.createdBy)):""}</small></button></li>`}).join("");
+  renderHist();
+}
+function renderHist(){
+  const done=vis().map(r=>({r,rt:rateOf(r)})).filter(x=>x.rt).sort((a,b)=>(a.r.date||"").localeCompare(b.r.date||"")).slice(-8);
+  if(done.length<2){$("hist").innerHTML=`<h3>${esc(t("hist"))}</h3><p class="note">${esc(t("histn"))}</p>`;return}
+  $("hist").innerHTML=`<h3>${esc(t("hist"))}</h3><div class="cols" style="height:130px">${done.map(x=>`<div class="col"><b>${x.rt.pc}%</b><i style="height:${Math.max(4,x.rt.pc)}%;${cur&&x.r.id===cur.id?"background:var(--tag)":""}"></i></div>`).join("")}</div><div class="colx">${done.map(x=>`<span title="${esc(x.r.name)}">${esc(fmtS(x.r.date)||"·")}</span>`).join("")}</div>`;
+}
+$("rounds").onclick=e=>{const b=e.target.closest("button[data-id]");if(!b)return;const r=rounds.find(x=>x.id===b.dataset.id);if(r){flush();open(clone(r))}};
+function open(r){cur=r;cur.cost=cur.cost||{dose:"",proto:"",serv:""};dirty=false;delArm=false;$("delround").textContent=t("delround");
+  $("m-name").value=r.name||"";$("m-ranch").value=r.ranch||"";$("m-date").value=r.date||"";$("m-tech").value=r.tech||"";
+  $("c-dose").value=cur.cost.dose??"";$("c-proto").value=cur.cost.proto??"";$("c-serv").value=cur.cost.serv??"";
+  $("thumbs").innerHTML="";status("");unmatched=[];renderUnm();renderRounds();renderRows();renderAuthors();modeText();renderSenasa()}
+["name","ranch","date","tech"].forEach(k=>$("m-"+k).addEventListener("input",e=>{cur[k]=e.target.value;touch();renderRoundsSoon();if(k==="date")renderReport()}));
+let oldDate="";$("m-date").addEventListener("focus",()=>{oldDate=cur.date||""});
+$("m-date").addEventListener("change",e=>{const nd=e.target.value;if(!oldDate||!isD(nd)||nd===oldDate)return;let n=0;cur.rows.forEach(r=>{if(r.date===oldDate){r.date=nd;n++}});oldDate=nd;if(n){touch();renderRows();modeText();toast(tf("datesync",n))}});
+let rrT;function renderRoundsSoon(){clearTimeout(rrT);rrT=setTimeout(()=>{upsertLocal();renderRounds()},300)}
+$("new").onclick=()=>{flush();open(fresh());$("m-name").focus()};
+$("delround").onclick=async()=>{
+  if(!delArm){delArm=true;$("delround").textContent=t("sure");setTimeout(()=>{delArm=false;$("delround").textContent=t("delround")},4000);return}
+  const id=cur.id;clearTimeout(saveTimer);dirty=false;rounds=rounds.filter(r=>r.id!==id);
+  if(online()){try{await db.collection("rondas").doc(id).delete()}catch(e){}}else saveLocal();
+  const v=vis();open(v[0]?clone(v[0]):fresh());
+};
+
+/* ---------- table ---------- */
+const calvOf=r=>r.result==="preñada"&&isD(r.date)?addDays(r.date,GEST):"";
+function rowHTML(r,i){
+  const u=f=>(r.unsure||[]).includes(f)?" uns":"",D=can("editar")?"":" disabled";
+  const opt=(arr,v)=>arr.map(o=>`<option value="${o}"${o===v?" selected":""}>${esc(t(o))}</option>`).join("");
+  return `<tr data-i="${i}"><td><input class="tag${u("tag")}" data-f="tag" value="${esc(r.tag)}" aria-label="${esc(t("c-tag"))}"${D}></td>
+<td><select data-f="category" class="${u("category")}"${D}>${opt(CATS,r.category)}</select></td>
+<td class="c-det"><input type="date" data-f="date" class="${u("date")}" value="${esc(r.date||"")}"${D}></td>
+<td class="c-det"><input data-f="bull" class="${u("bull")}" value="${esc(r.bull||"")}"${D}></td>
+<td class="c-det"><input data-f="technician" class="${u("technician")}" value="${esc(r.technician||"")}"${D}></td>
+<td><select data-f="result" class="r-${esc(r.result)}${u("result")}"${D}>${opt(RES,r.result)}</select></td>
+<td class="c-det"><input type="date" data-f="tactoDate" class="${u("tactoDate")}" value="${esc(r.tactoDate||"")}"${D}></td>
+<td class="calv c-det" style="white-space:nowrap;padding-inline:8px">${esc(fmt(calvOf(r)))}</td>
+<td class="c-det"><input data-f="notes" class="${u("notes")}" value="${esc(r.notes||"")}"${D}></td>
+<td class="edit-only"><button class="del" data-del="${i}" aria-label="Eliminar fila">×</button></td></tr>`}
+function renderRows(){
+  const q=$("q").value.trim().toLowerCase(),rows=cur?cur.rows:[];
+  const idx=rows.map((r,i)=>i).filter(i=>!q||(rows[i].tag+" "+rows[i].bull).toLowerCase().includes(q));
+  $("rows").innerHTML=idx.map(i=>rowHTML(rows[i],i)).join("");
+  $("empty").hidden=rows.length>0;markDups();
+  renderReport();
+}
+$("q").addEventListener("input",renderRows);
+function markDups(){
+  const rows=cur?cur.rows:[],c={};rows.forEach(r=>{const k=norm(r.tag);if(k)c[k]=(c[k]||0)+1});
+  const dupKeys=Object.keys(c).filter(k=>c[k]>1);
+  $("rows").querySelectorAll("tr").forEach(tr=>{const r=rows[+tr.dataset.i];tr.querySelector("input.tag").classList.toggle("dup",!!r&&c[norm(r.tag)]>1)});
+  const dn=$("dupnote");dn.hidden=!dupKeys.length;if(dupKeys.length)dn.textContent=tf("dups",dupKeys.length);
+}
+let toastT;function toast(msg,btn,fn){$("toastmsg").textContent=msg;const b=$("toastbtn");b.hidden=!btn;b.textContent=btn||"";b.onclick=()=>{$("toast").hidden=true;fn&&fn()};$("toast").hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{$("toast").hidden=true},7000)}
+$("rows").addEventListener("input",e=>{
+  const el=e.target,tr=el.closest("tr");if(!tr||!el.dataset.f)return;
+  const r=cur.rows[+tr.dataset.i],f=el.dataset.f;r[f]=el.value;
+  if(r.unsure&&r.unsure.includes(f)){r.unsure=r.unsure.filter(x=>x!==f);el.classList.remove("uns")}
+  if(f==="result"){el.className="r-"+el.value;if(el.value!=="pendiente"&&!r.tactoDate){r.tactoDate=today();tr.querySelector('[data-f="tactoDate"]').value=r.tactoDate}}
+  if(f==="result"||f==="date")tr.querySelector(".calv").textContent=fmt(calvOf(r));
+  if(f==="tag")markDups();
+  touch();renderReport();
+});
+$("rows").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;const i=+b.dataset.del,id=cur.id,[row]=cur.rows.splice(i,1);touch();renderRows();
+  toast(t("deleted")+(row.tag?": "+row.tag:""),t("undo"),()=>{if(cur.id!==id)return;cur.rows.splice(i,0,row);touch();renderRows()})});
+$("add").onclick=()=>{const r=blank();r.date=cur.date||"";r.technician=cur.tech||"";cur.rows.push(r);$("q").value="";touch();renderRows();
+  const ins=$("rows").querySelectorAll("tr:last-child input.tag");if(ins[0])ins[0].focus()};
+
+/* ---------- report ---------- */
+function group(rows,key,fallback){const g={};rows.forEach(r=>{if(r.result==="pendiente")return;const k=(key(r)||"").trim()||fallback;g[k]=g[k]||{p:0,n:0};g[k].n++;if(r.result==="preñada")g[k].p++});return Object.entries(g).sort((a,b)=>b[1].p/b[1].n-a[1].p/a[1].n||b[1].n-a[1].n)}
+function hbars(entries,avg){
+  if(!entries.length)return `<p class="note">${esc(t("nodata"))}</p>`;
+  return entries.map(([k,o])=>{const pc=Math.round(100*o.p/o.n);return `<div class="hb"><span title="${esc(k)}">${esc(k)}</span><span class="bar${avg!=null?" ref":""}" style="--ref:${avg}%"><i style="width:${pc}%"></i></span><span>${pc}% · ${o.p}/${o.n}</span></div>`}).join("");
+}
+function renderReport(){
+  const rows=cur?cur.rows:[];const p=rows.filter(r=>r.result==="preñada").length,v=rows.filter(r=>r.result==="vacía").length,pe=rows.length-p-v,n=rows.length;
+  const avg=p+v?Math.round(100*p/(p+v)):null;
+  $("rate").firstChild.textContent=avg!=null?avg+"%":"—";
+  const calvs=rows.map(calvOf).filter(Boolean).sort();
+  $("kpis").innerHTML=[[n,t("animals")],[p,t("pregd")],[v,t("emp")],[pe,t("pend")],[calvs[0]?fmtS(calvs[0]):"—",t("firstc")]].map(([a,b])=>`<div class="kpi"><b>${esc(a)}</b>${esc(b)}</div>`).join("");
+  $("sbar").innerHTML=n?`<i style="width:${100*p/n}%;background:var(--ok)"></i><i style="width:${100*v/n}%;background:var(--bad)"></i>`:"";
+  const tip=$("tactoTip");
+  if(isD(cur&&cur.date)&&pe>0&&n){tip.hidden=false;tip.textContent=tf("tip",fmt(addDays(cur.date,30)),fmt(addDays(cur.date,60)))}else tip.hidden=true;
+  $("ch-bull").innerHTML=hbars(group(rows,r=>r.bull,t("nobull")),avg);
+  $("ch-tech").innerHTML=hbars(group(rows,r=>r.technician,t("notech")),avg);
+  $("ch-cat").innerHTML=hbars(group(rows,r=>t(r.category),"—"),avg);
+  if(!calvs.length){$("ch-calv").innerHTML=`<p class="note">${esc(t("nocalv"))}</p>`}
+  else{
+    const wk=d=>{const x=new Date(d+"T12:00:00Z"),dw=(x.getUTCDay()+6)%7;return addDays(d,-dw)};
+    const start=wk(calvs[0]),end=wk(calvs[calvs.length-1]),weeks=[];
+    for(let w=start;w<=end&&weeks.length<16;w=addDays(w,7))weeks.push(w);
+    const cnt=weeks.map(w=>calvs.filter(c=>wk(c)===w).length),mx=Math.max(...cnt,1);
+    $("ch-calv").innerHTML=`<div class="cols">${cnt.map(c=>`<div class="col"><b>${c||""}</b><i style="height:${c?Math.max(6,100*c/mx):0}%"></i></div>`).join("")}</div><div class="colx">${weeks.map(w=>`<span>${esc(fmtS(w))}</span>`).join("")}</div>`;
+  }
+  renderCost(p,n);renderEmpties();renderBulls();renderSenasa();
+}
+function renderCost(p,n){
+  const c=cur?cur.cost:{},num=x=>+x||0,per=num(c.dose)+num(c.proto)+num(c.serv),tot=per*n;
+  $("cpp").textContent=per&&p?"US$ "+(tot/p).toFixed(0):"—";
+  $("ctot").textContent=per&&n?tf("ctot",tot.toFixed(0),n):"";
+}
+[["c-dose","dose"],["c-proto","proto"],["c-serv","serv"]].forEach(([id,k])=>$(id).addEventListener("input",e=>{cur.cost[k]=e.target.value;touch();renderReport()}));
+function renderEmpties(){
+  const vs=(cur?cur.rows:[]).filter(r=>r.result==="vacía");
+  $("empties").innerHTML=vs.length?`<p class="note" style="margin:0 0 8px">${esc(tf("vlist",vs.length))}</p><div class="chips">${vs.map(r=>`<span>${esc(r.tag||"?")}</span>`).join("")}</div><div class="tools" style="margin-top:10px"><button class="btn" id="copyv">${esc(t("copyv"))}</button></div>`:`<p class="note" style="margin:0">${esc(t("nov"))}</p>`;
+  const b=$("copyv");if(b)b.onclick=()=>copyText(vs.map(r=>r.tag).join("\n"));
+}
+
+/* ---------- AI reading ---------- */
+function status(msg,err){$("status").textContent=msg;$("status").classList.toggle("err",!!err)}
+function setMode(m){mode=m;$("st-iatf").setAttribute("aria-pressed",m==="iatf");$("st-tacto").setAttribute("aria-pressed",m==="tacto");modeText()}
+function modeText(){const k=mode==="tacto";$("dropT").textContent=t(k?"dropT":"drop");$("dropS").textContent=t(k?"drop2T":"drop2");$("example").textContent=t(k?"exampleT":"example");$("add").hidden=k;$("st2s").textContent=cur&&isD(cur.date)?fmtS(addDays(cur.date,30))+" – "+fmtS(addDays(cur.date,60)):t("st2s")}
+$("st-iatf").onclick=()=>setMode("iatf");$("st-tacto").onclick=()=>setMode("tacto");
+const PROMPT=year=>`You are reading photo(s) of a handwritten cattle fixed-time artificial insemination (IATF) record sheet from a ranch in Argentina or Uruguay. Text is usually Spanish, often abbreviated. Sheets may also be in Portuguese (brinco = ear tag, touro = bull, novilha = vaquillona, prenhe = preñada, vazia = vacía, diagnóstico = tacto).
+Extract every animal row you can see. Do not invent rows. Keep ear-tag numbers exactly as written (letters, dashes, spaces).
+Abbreviations: "vaq", "vq", "nov" = vaquillona; "v", "vaca", "mult" = vaca. A bull may be written as a name, code or straw (pajuela) reference.
+Dates are day/month. If a year is missing assume ${year}. Use YYYY-MM-DD or "" if unknown. A date or technician written once at the top applies to all rows.
+If a cell is hard to read, give your best guess and add that field's name to "unsure".
+Reply with ONLY this JSON:
+{"header":{"ranch":"","date":"","technician":""},"rows":[{"tag":"","category":"vaca|vaquillona","date":"","bull":"","technician":"","notes":"","unsure":["tag"]}]}`;
+const TPROMPT=year=>`You are reading photo(s) of a handwritten cattle pregnancy-check sheet (tacto rectal or ecografía) from a ranch in Argentina or Uruguay, done weeks after a fixed-time insemination round. Text is usually Spanish, often abbreviated. Sheets may also be in Portuguese (brinco = ear tag, touro = bull, novilha = vaquillona, prenhe = preñada, vazia = vacía, diagnóstico = tacto).
+Extract every animal row. Do not invent rows. Keep ear-tag numbers exactly as written.
+Result: "P", "+", "preñ", "pr", "sí", a number of days or a size (e.g. "60d", "cabeza", "cuerpo", "cola", "chica", "grande") = preñada; "V", "-", "vac", "0", "no" = vacía. Put any extra detail (days of gestation, cabeza/cuerpo/cola, observations) in "notes".
+Dates are day/month. If a year is missing assume ${year}. Use YYYY-MM-DD or "". A date written once at the top applies to all rows.
+If a cell is hard to read, give your best guess and add that field's name to "unsure".
+Reply with ONLY this JSON:
+{"header":{"date":""},"rows":[{"tag":"","result":"preñada|vacía","notes":"","unsure":["tag"]}]}`;
+const norm=x=>String(x||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+const digits=x=>String(x||"").replace(/\D/g,"").replace(/^0+/,"");
+const normRes=x=>{x=String(x||"").toLowerCase().trim();if(/^(pre|p$|\+|s[ií]|pr)/.test(x)||/^\d+\s*d/.test(x))return "preñada";if(/^(vac|vaz|v$|-|0$|no)/.test(x))return "vacía";return null};
+function applyTacto(items,hdate){
+  let n=0;unmatched=[];
+  items.forEach(it=>{
+    const k=norm(it.tag),d=digits(it.tag);
+    let r=k?cur.rows.find(x=>norm(x.tag)===k):null;
+    if(!r&&d){const c=cur.rows.filter(x=>digits(x.tag)===d);if(c.length===1)r=c[0]}
+    const res=it.result==="vacía"||it.result==="preñada"?it.result:normRes(it.result);
+    if(!r||!res){if(it.tag)unmatched.push({tag:String(it.tag),result:res||"preñada",notes:String(it.notes||""),hdate});return}
+    r.result=res;
+    r.tactoDate=isD(it.date)?it.date:(hdate||r.tactoDate||"");
+    if(it.notes){const tn="Tacto: "+String(it.notes);r.notes=r.notes?(r.notes.includes(tn)?r.notes:r.notes+" · "+tn):tn}
+    const uns=Array.isArray(it.unsure)?it.unsure.map(String):[];
+    r.unsure=(r.unsure||[]).filter(f=>f!=="result");if(uns.includes("result")||uns.includes("tag"))r.unsure.push("result");
+    n++;
+  });
+  renderUnm();return n;
+}
+function renderUnm(){
+  const box=$("unm");if(!unmatched.length){box.hidden=true;box.innerHTML="";return}
+  box.hidden=false;
+  box.innerHTML=`<div>${esc(t("unmT"))}</div><div class="chips">${unmatched.map(u=>`<span>${esc(u.tag)} · ${esc(t(u.result))}</span>`).join("")}</div><div class="tools"><button class="btn" id="unm-add">${esc(t("addUnm"))}</button><button class="btn" id="unm-x">${esc(t("dismiss"))}</button></div>`;
+  $("unm-add").onclick=()=>{unmatched.forEach(u=>{const r=blank();r.tag=u.tag;r.result=u.result;r.tactoDate=u.hdate||"";r.notes=u.notes?"Tacto: "+u.notes:"";r.unsure=["tag","bull","date"];cur.rows.push(r)});unmatched=[];touch();renderRows();renderUnm()};
+  $("unm-x").onclick=()=>{unmatched=[];renderUnm()};
+}
+function toJpeg(f){const fb=/^image\/(jpeg|png|webp|gif)$/.test(f.type)?f:null;return Promise.race([toJpeg2(f),new Promise(r=>setTimeout(()=>r(fb),8000))])}
+async function toJpeg2(f){
+  try{let src;if(window.createImageBitmap){src=await createImageBitmap(f)}else{src=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(f)})}
+    const w=src.width,h=src.height,k=Math.min(1,2000/Math.max(w,h)),c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);
+    c.getContext("2d").drawImage(src,0,0,c.width,c.height);
+    const b=await new Promise(r=>c.toBlob(r,"image/jpeg",.85));if(b)return new File([b],"planilla.jpg",{type:"image/jpeg"})}catch(e){}
+  return /^image\/(jpeg|png|webp|gif)$/.test(f.type)?f:null;
+}
+async function readPhotos(files){
+  files=[...files].filter(f=>f.type.startsWith("image/")||/\.(jpe?g|png|webp|heic|heif|gif)$/i.test(f.name||""));
+  if(!files.length){status(t("notImage"),true);return}
+  if(!sample){status(inClaude?t("needLogin"):t("noimg"),true);if(!inClaude)$("noai").hidden=false;return}
+  const lim=await sample.limits().catch(()=>null);
+  if(!lim||!lim.images){status(inClaude?t("needLogin"):t("noimg"),true);return}
+  if(mode==="tacto"&&!cur.rows.length){status(t("noIatf"),true);return}
+  status(t("preparing"));
+  const conv=(await Promise.all(files.slice(0,lim.images.maxCount).map(toJpeg))).filter(Boolean);
+  if(!conv.length){status(t("heic"),true);return}
+  files=conv;
+  $("thumbs").innerHTML="";files.forEach(f=>{const im=new Image();im.alt="";im.src=URL.createObjectURL(f);$("thumbs").append(im)});
+  status(t("reading"));$("drop").style.pointerEvents="none";
+  try{
+    const year=(cur.date||today()).slice(0,4);
+    if(mode==="tacto"){
+      const out=await sample.json(TPROMPT(year),{images:files});
+      const items=Array.isArray(out?.rows)?out.rows:[],hd=isD(out?.header?.date)?out.header.date:today();
+      const n=applyTacto(items,hd);touch();renderRows();renderRounds();status(tf("readT",n,unmatched.length));return;
+    }
+    const out=await sample.json(PROMPT(year),{images:files});
+    const rows=Array.isArray(out?.rows)?out.rows:[],h=out?.header||{};
+    if(!cur.ranch&&h.ranch){cur.ranch=String(h.ranch);$("m-ranch").value=cur.ranch}
+    if(!cur.tech&&h.technician){cur.tech=String(h.technician);$("m-tech").value=cur.tech}
+    if(isD(h.date)&&!cur.rows.length){cur.date=h.date;$("m-date").value=cur.date}
+    rows.forEach(r=>{const x=blank();
+      x.tag=String(r.tag??"");x.category=CATS.includes(r.category)?r.category:"vaca";
+      x.date=isD(r.date)?r.date:(isD(h.date)?h.date:(cur.date||""));
+      x.bull=String(r.bull??"");x.technician=String(r.technician||h.technician||cur.tech||"");
+      x.notes=String(r.notes??"");x.unsure=Array.isArray(r.unsure)?r.unsure.map(String):[];cur.rows.push(x)});
+    if(!cur.name&&rows.length){cur.name=(cur.ranch?cur.ranch+" · ":"")+"IATF "+fmtS(cur.date);$("m-name").value=cur.name}
+    touch();renderRows();renderRounds();modeText();status(tf("readok",rows.length));
+  }catch(e){
+    const c=e&&e.code;status((c==="not_granted"||c==="sampling_disabled"?t("denied"):c==="rate_limited"?t("rate"):c==="images_unavailable"?(inClaude?t("needLogin"):t("noimg")):c==="image_rejected"?t("heic"):c==="session_expired"?t("needLogin"):t("fail"))+(c?" ("+c+")":""),true);
+  }finally{$("drop").style.pointerEvents=""}
+}
+$("file").onchange=e=>{readPhotos(e.target.files);e.target.value=""};
+$("cam").onchange=e=>{readPhotos(e.target.files);e.target.value=""};
+const drop=$("drop");
+["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over")}));
+["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over")}));
+drop.addEventListener("drop",e=>{const f=[...e.dataTransfer.files];if(f.some(x=>/\.(csv|tsv|txt)$/i.test(x.name)))importCSV(f[0]);else readPhotos(f)});
+
+/* ---------- CSV import ---------- */
+function parseCSV(txt){
+  txt=txt.replace(/^﻿/,"");const first=txt.split(/\r?\n/)[0]||"";
+  const sep=[",",";","\t"].sort((a,b)=>first.split(b).length-first.split(a).length)[0];
+  const out=[];let row=[],f="",q=false;
+  for(let i=0;i<txt.length;i++){const c=txt[i];
+    if(q){if(c==='"'){if(txt[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;else if(c===sep){row.push(f);f=""}else if(c==="\n"||c==="\r"){if(c==="\r"&&txt[i+1]==="\n")i++;row.push(f);out.push(row);row=[];f=""}else f+=c}
+  if(f||row.length){row.push(f);out.push(row)}
+  return out.filter(r=>r.some(x=>x.trim()));
+}
+const HMAP={tag:["caravana","brinco","tag","eartag","rp","id","animal","nro","numero"],category:["categoria","category","cat"],date:["fechaia","fechaiatf","fecha","dataiatf","data","date","aidate","ftaidate"],bull:["toro","touro","bull","pajuela","palheta","semen","sire"],technician:["inseminador","technician","tecnico"],result:["tacto","result","resultado","prenez","prenhez","diagnostico","dg","check"],tactoDate:["fechatacto","checkdate","fechadiagnostico","datadiagnostico","datadg"],notes:["notas","notes","obs","observaciones"]};
+function toISO(s){s=String(s||"").trim();if(isD(s))return s;const m=s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})$/);if(!m)return "";const y=m[3].length===2?"20"+m[3]:m[3];return `${y}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`}
+async function importCSV(file){
+  if(!file)return;const rows=parseCSV(await file.text());if(rows.length<2){status(t("badcsv"),true);return}
+  const hk=rows[0].map(h=>h.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z]/g,""));
+  const col={};Object.entries(HMAP).forEach(([k,al])=>{const i=hk.findIndex(h=>al.includes(h));if(i>=0)col[k]=i});
+  if(col.tag==null){status(t("badcsv"),true);return}
+  const get=(r,k)=>col[k]!=null?String(r[col[k]]??"").trim():"";
+  const data=rows.slice(1);
+  if(mode==="tacto"){
+    if(!cur.rows.length){status(t("noIatf"),true);return}
+    const n=applyTacto(data.map(r=>({tag:get(r,"tag"),result:get(r,"result"),date:toISO(get(r,"tactoDate")),notes:get(r,"notes")})),today());
+    touch();renderRows();renderRounds();status(tf("readT",n,unmatched.length));return;
+  }
+  data.forEach(r=>{const x=blank();x.tag=get(r,"tag");const c=get(r,"category").toLowerCase();x.category=/vaq|heif|novil/.test(c)?"vaquillona":"vaca";
+    x.date=toISO(get(r,"date"))||cur.date||"";x.bull=get(r,"bull");x.technician=get(r,"technician")||cur.tech||"";
+    x.result=normRes(get(r,"result"))||"pendiente";x.tactoDate=toISO(get(r,"tactoDate"));x.notes=get(r,"notes");if(x.tag)cur.rows.push(x)});
+  touch();renderRows();renderRounds();status(tf("imported",data.length));
+}
+$("csvin").onchange=e=>{importCSV(e.target.files[0]);e.target.value=""};
+
+/* ---------- example ---------- */
+$("example").onclick=()=>{
+  if(mode==="tacto"){
+    if(!cur.rows.length){status(t("noIatf"),true);return}
+    const d=addDays(isD(cur.date)?cur.date:today(),45);
+    const P=[0,1,3,4,6,8,9,11];
+    const items=cur.rows.slice(0,12).map((r,i)=>({tag:r.tag.replace(/^AR\s*/,""),result:P.includes(i)?"preñada":"vacía",notes:P.includes(i)?["cabeza","cuerpo","cola"][i%3]:"",unsure:i===4?["result"]:[]}));
+    items.push({tag:"0499",result:"preñada",notes:"",unsure:[]});
+    const n=applyTacto(items,d);touch();renderRows();renderRounds();status(tf("readT",n,unmatched.length)+" "+t("exnote"));return;
+  }
+  const d=isD(cur.date)?cur.date:today(),B=["Don Ramiro 2210","Ébano 0815","Cacique 3301"],I=["J. Pérez","M. Gómez"];
+  ["0412","0417","0421","0433","0438","0440","0452","0459","0463","0470","0476","0481"].forEach((n,i)=>{const r=blank();r.tag="AR "+n;r.category=i%3===2?"vaquillona":"vaca";r.date=d;r.bull=B[(i*7)%3];r.technician=I[i%2];r.notes=i===5?"celo dudoso":"";r.unsure=i===3?["tag"]:[];cur.rows.push(r)});
+  if(!cur.name){cur.name="Ejemplo · IATF "+fmtS(d);$("m-name").value=cur.name}
+  if(!cur.ranch){cur.ranch="La Esperanza (ejemplo)";$("m-ranch").value=cur.ranch}
+  if(!cur.cost.dose){cur.cost={dose:"12",proto:"9",serv:"5"};$("c-dose").value=12;$("c-proto").value=9;$("c-serv").value=5}
+  touch();renderRows();renderRounds();modeText();status(t("exnote"));
+};
+
+/* ---------- export ---------- */
+function toCSV(sep=","){
+  const H=["caravana","categoria","fecha_iatf","toro","inseminador","tacto","fecha_tacto","parto_probable","notas","ronda","establecimiento"];
+  const q=v=>{v=String(v??"");return sep===","&&/[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v.replace(/[\t\n]/g," ")};
+  return [H.join(sep),...cur.rows.map(r=>[r.tag,r.category,r.date,r.bull,r.technician,r.result,r.tactoDate||"",calvOf(r),r.notes,cur.name,cur.ranch].map(q).join(sep))].join("\n");
+}
+async function copyText(s){try{await navigator.clipboard.writeText(s);$("savenote").textContent=t("copied")}catch(e){$("savenote").textContent=t("nocopy")}}
+$("csv").onclick=async()=>{
+  const name="iatf-"+(cur.date||today())+".csv",data="﻿"+toCSV();
+  if(downloads){try{await downloads.save({filename:name,data:new Blob([data],{type:"text/csv"})});return}catch(e){try{await downloads.save({filename:name,data});return}catch(e2){}}}
+  if(!inClaude){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"text/csv"}));a.download=name;document.body.append(a);a.click();a.remove();return}
+  copyText(toCSV("\t"));
+};
+$("copy").onclick=()=>copyText(toCSV("\t"));
+$("wa").onclick=()=>{
+  const rows=cur.rows,p=rows.filter(r=>r.result==="preñada").length,v=rows.filter(r=>r.result==="vacía").length,pe=rows.length-p-v;
+  const L=[`*${t("waHead")}*`,`${cur.name||t("untitled")}${cur.ranch?" – "+cur.ranch:""}`,`IATF: ${fmt(cur.date)} · ${rows.length} ${t("animals")}`];
+  if(p+v)L.push(`${t("rateL")}: *${Math.round(100*p/(p+v))}%* (${p}/${p+v})${pe?` · ${pe} ${t("pend")}`:""}`);
+  const gb=group(rows,r=>r.bull,t("nobull"));if(gb.length)L.push(`${t("waB")}: `+gb.map(([k,o])=>`${k} ${Math.round(100*o.p/o.n)}% (${o.p}/${o.n})`).join(" · "));
+  const cs=rows.map(calvOf).filter(Boolean).sort();if(cs.length)L.push(`${t("waC")}: ${fmt(cs[0])}`);
+  if($("cpp").textContent!=="—")L.push(`${t("waCost")}: ${$("cpp").textContent}`);
+  const vs=rows.filter(r=>r.result==="vacía").map(r=>r.tag);if(vs.length)L.push(`${t("waV")}: ${vs.join(", ")}`);
+  L.push("— GauchoAI · Livestock");copyText(L.join("\n"));
+};
+
+/* ---------- backup ---------- */
+$("bk").onclick=async()=>{flush();const name="gauchoai-copia-"+today()+".json",data=JSON.stringify({app:"gauchoai",v:2,est,rounds:vis()},null,1);
+  if(downloads){try{await downloads.save({filename:name,data:new Blob([data],{type:"application/json"})});return}catch(e){}}
+  if(!inClaude){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));a.download=name;document.body.append(a);a.click();a.remove();return}
+  copyText(data)};
+$("bkin").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+  let j;try{j=JSON.parse(await f.text())}catch(x){}
+  if(!j||j.app!=="gauchoai"||!Array.isArray(j.rounds)){toast(t("badbackup"));return}
+  const ok=j.rounds.filter(r=>r&&typeof r.id==="string"&&Array.isArray(r.rows));if(est)ok.forEach(r=>{r.estId=est.code});
+  for(const r of ok){const i=rounds.findIndex(x=>x.id===r.id);if(i<0)rounds.push(r);else rounds[i]=r;
+    if(online()){try{const {id,...body}=r;await db.collection("rondas").doc(id).set(body)}catch(x){}}}
+  if(!online())saveLocal();renderRounds();if(ok[0])open(clone(ok[0]));toast(tf("restored",ok.length))};
+
+/* ---------- permissions ---------- */
+const PERMS=["ver_rondas","editar","ver_informe","ver_costos","exportar","admin_equipo"];
+const PDEF={encargado:{ver_rondas:1,editar:1,ver_informe:1,ver_costos:1,exportar:1,admin_equipo:0},veterinario:{ver_rondas:1,editar:1,ver_informe:1,ver_costos:0,exportar:1,admin_equipo:0},inseminador:{ver_rondas:1,editar:1,ver_informe:1,ver_costos:0,exportar:0,admin_equipo:0},personal:{ver_rondas:0,editar:0,ver_informe:0,ver_costos:0,exportar:0,admin_equipo:0}};
+let myPerms=null,permMatrix=null;
+function permOf(role,p,matrix){if(role==="dueno")return true;const m=matrix&&matrix[role];if(m&&p in m)return !!m[p];return !!(PDEF[role]&&PDEF[role][p])}
+function can(p){if(!est||!me)return true;if(cloud&&myPerms)return !!myPerms.perms[p];return permOf(me.role,p,est.perms)}
+async function loadPerms(){if(!cloud||!est){myPerms=null;return}try{const {data}=await sb.rpc("mis_permisos",{c:est.code});myPerms=data;permMatrix=data&&data.matriz||{};if(me&&data&&data.rol)me.role=data.rol}catch(e){}}
+function applyPerms(){PERMS.forEach(p=>document.body.classList.toggle("no-"+p,!can(p)));renderRows();renderBulls();renderSenasa()}
+
+/* ---------- bulls (historical reference) ---------- */
+function wilson(p,n){if(!n)return[0,0];const z=1.96,ph=p/n,d=1+z*z/n,c=ph+z*z/(2*n),m=z*Math.sqrt(ph*(1-ph)/n+z*z/(4*n*n));return[Math.max(0,(c-m)/d),Math.min(1,(c+m)/d)]}
+function renderBulls(){
+  const box=$("bulls-tbl");if(!box)return;
+  if(!est||!can("ver_rondas")||!can("ver_informe")){box.innerHTML="";return}
+  const g={};vis().forEach(r=>(r.rows||[]).forEach(x=>{if(x.result==="pendiente")return;const k=(x.bull||"").trim();if(!k)return;
+    const o=g[k]=g[k]||{n:0,p:0,rounds:new Set()};o.n++;if(x.result==="preñada")o.p++;o.rounds.add(r.id)}));
+  const refs=(est.bullRefs)||{},tot=Object.values(g).reduce((a,o)=>({n:a.n+o.n,p:a.p+o.p}),{n:0,p:0});
+  const rows=Object.entries(g).sort((a,b)=>b[1].n-a[1].n);
+  if(!rows.length){box.innerHTML=`<p class="note">${esc(t("nobulls"))}</p>`;return}
+  const avg=tot.n?100*tot.p/tot.n:0;
+  box.innerHTML=`<div class="scroll"><table class="stack bt"><thead><tr><th>${esc(t("c-bull"))}</th><th class="num">${esc(t("b-n"))}</th><th class="num">${esc(t("b-pc"))}</th><th>${esc(t("b-ci"))}</th><th class="num">${esc(t("b-r"))}</th><th>${esc(t("b-ref"))}</th></tr></thead><tbody>${rows.map(([k,o])=>{
+    const pc=100*o.p/o.n,[lo,hi]=wilson(o.p,o.n),ref=refs[k]??"",few=o.n<30;
+    return `<tr><td><b>${esc(k)}</b>${few?`<small class="warnsm">${esc(t("b-few"))}</small>`:""}</td><td class="num">${o.p}/${o.n}</td><td class="num"><b>${pc.toFixed(0)}%</b></td>
+<td><span class="ci" title="${(lo*100).toFixed(0)}–${(hi*100).toFixed(0)}%"><span class="ci-bar" style="left:${lo*100}%;width:${(hi-lo)*100}%"></span><span class="ci-pt" style="left:${pc}%"></span><span class="ci-avg" style="left:${avg}%"></span></span><small>${(lo*100).toFixed(0)}–${(hi*100).toFixed(0)}%</small></td>
+<td class="num">${o.rounds.size}</td><td><input class="refin" data-bull="${esc(k)}" type="number" min="0" max="100" step="1" inputmode="numeric" value="${esc(ref)}" placeholder="—" aria-label="${esc(t("b-ref"))} ${esc(k)}"${can("admin_equipo")||can("editar")?"":" disabled"}>${ref!==""?`<small class="${pc>=+ref?"okc":"badc"}">${pc>=+ref?"▲":"▼"} ${Math.abs(pc-ref).toFixed(0)} pts</small>`:""}</td></tr>`}).join("")}</tbody></table></div>
+<p class="note">${esc(tf("b-avg",avg.toFixed(0),tot.n))}</p>`;
+  box.querySelectorAll(".refin").forEach(i=>i.onchange=()=>{est.bullRefs=est.bullRefs||{};const v=i.value.trim();if(v==="")delete est.bullRefs[i.dataset.bull];else est.bullRefs[i.dataset.bull]=Math.max(0,Math.min(100,+v));saveEst();renderBulls()});
+}
+
+/* ---------- SENASA / TRAZA ---------- */
+const SEXES=["M","H"];
+function renderSenasa(){
+  const box=$("senasa-body");if(!box)return;
+  if(!est||!cur||!can("ver_rondas")){box.innerHTML="";return}
+  const calves=cur.calves=cur.calves||[],ed=can("editar")?"":" disabled";
+  const moms=cur.rows.filter(r=>r.result==="preñada").map(r=>r.tag).filter(Boolean);
+  const rfidOk=x=>/^\d{15}$/.test(String(x||"").replace(/\s/g,""));
+  const dupC={};calves.forEach(c=>{const k=String(c.rfid||"").replace(/\s/g,"");if(k)dupC[k]=(dupC[k]||0)+1});
+  const withId=calves.filter(c=>rfidOk(c.rfid)).length,missing=calves.length-withId;
+  const expected=moms.length;
+  box.innerHTML=`<div class="kpis"><div class="kpi"><b>${expected}</b>${esc(t("s-exp"))}</div><div class="kpi"><b>${calves.length}</b>${esc(t("s-born"))}</div><div class="kpi"><b>${withId}</b>${esc(t("s-withid"))}</div><div class="kpi${missing?" kwarn":""}"><b>${missing}</b>${esc(t("s-missing"))}</div></div>
+${missing?`<p class="alert">${esc(tf("s-todo",missing))}</p>`:""}
+<label class="renspa"><span>RENSPA</span><input id="renspa" value="${esc(est.renspa||"")}" placeholder="00.000.0.00000/00"${can("admin_equipo")?"":" disabled"}></label>
+<div class="scroll"><table class="stack"><thead><tr><th>${esc(t("s-mom"))}</th><th>${esc(t("s-rfid"))}</th><th>${esc(t("s-vis"))}</th><th>${esc(t("s-sex"))}</th><th>${esc(t("s-birth"))}</th><th>${esc(t("s-breed"))}</th><th></th></tr></thead><tbody>
+${calves.map((c,i)=>{const bad=c.rfid&&!rfidOk(c.rfid),dup=dupC[String(c.rfid||"").replace(/\s/g,"")]>1;return `<tr data-c="${i}">
+<td><input data-cf="mother" list="moms" value="${esc(c.mother||"")}"${ed}></td>
+<td><input data-cf="rfid" inputmode="numeric" maxlength="18" class="${bad||dup?"uns":""}" value="${esc(c.rfid||"")}" placeholder="032…"${ed}>${bad?`<small class="warnsm">${esc(t("s-15"))}</small>`:dup?`<small class="warnsm">${esc(t("s-dup"))}</small>`:""}</td>
+<td><input data-cf="visual" value="${esc(c.visual||"")}"${ed}></td>
+<td><select data-cf="sex"${ed}>${SEXES.map(s=>`<option value="${s}"${c.sex===s?" selected":""}>${esc(t("sex-"+s))}</option>`).join("")}</select></td>
+<td><input type="month" data-cf="birth" value="${esc(c.birth||"")}"${ed}></td>
+<td><input data-cf="breed" value="${esc(c.breed||"")}" list="breeds"${ed}></td>
+<td>${ed?"":`<button class="del" data-cdel="${i}" aria-label="×">×</button>`}</td></tr>`}).join("")}
+</tbody></table></div>
+<datalist id="moms">${moms.map(m=>`<option value="${esc(m)}">`).join("")}</datalist>
+<datalist id="breeds">${["Aberdeen Angus","Hereford","Brangus","Braford","Shorthorn","Cruza"].map(b=>`<option value="${b}">`).join("")}</datalist>
+<div class="tools">${ed?"":`<button class="btn" id="c-add">${esc(t("s-add"))}</button>`}<button class="btn export-only" id="c-csv">${esc(t("s-csv"))}</button><button class="btn export-only" id="c-copy">${esc(t("s-copy"))}</button></div>
+<p class="note">${esc(t("s-note"))} <a href="https://www.argentina.gob.ar/senasa/sistema-de-identificacion-electronica-de-animales">${esc(t("s-link"))}</a></p>
+<div class="panel"><h3>TRAZA</h3><p class="note" style="margin:0 0 10px">${esc(t("tz-note"))}</p><div class="tools"><button class="btn export-only" id="tz-copy">${esc(t("tz-copy"))}</button></div></div>`;
+  if($("renspa"))$("renspa").onchange=e=>{est.renspa=e.target.value.trim();saveEst()};
+  box.querySelectorAll("[data-cf]").forEach(el=>el.addEventListener("change",e=>{const i=+el.closest("tr").dataset.c;cur.calves[i][el.dataset.cf]=el.value.trim();touch();renderSenasa()}));
+  box.querySelectorAll("[data-cdel]").forEach(b=>b.onclick=()=>{cur.calves.splice(+b.dataset.cdel,1);touch();renderSenasa()});
+  if($("c-add"))$("c-add").onclick=()=>{const used=new Set(cur.calves.map(c=>c.mother));const m=moms.find(x=>!used.has(x))||"";
+    cur.calves.push({mother:m,rfid:"",visual:"",sex:"M",birth:today().slice(0,7),breed:""});touch();renderSenasa();
+    const ins=box.querySelectorAll('[data-cf="rfid"]');if(ins.length)ins[ins.length-1].focus()};
+  $("c-csv").onclick=()=>saveFile("senasa-terneros-"+(cur.date||today())+".csv","﻿"+calvesCSV(","),"text/csv");
+  $("c-copy").onclick=()=>copyText(calvesCSV("\t"));
+  $("tz-copy").onclick=()=>copyText(trazaSummary());
+}
+function calvesCSV(sep){
+  const H=["dispositivo_electronico","caravana_visual","sexo","mes_nacimiento","anio_nacimiento","raza","caravana_madre","renspa","establecimiento"];
+  const q=v=>{v=String(v??"");return sep===","&&/[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v.replace(/[\t\n]/g," ")};
+  return [H.join(sep),...(cur.calves||[]).map(c=>[String(c.rfid||"").replace(/\s/g,""),c.visual,c.sex==="H"?"Hembra":"Macho",(c.birth||"").slice(5,7),(c.birth||"").slice(0,4),c.breed,c.mother,est.renspa||"",est.name].map(q).join(sep))].join("\n");
+}
+function trazaSummary(){
+  const all=vis(),last=new Map();
+  all.sort((a,b)=>(a.date||"").localeCompare(b.date||"")).forEach(r=>(r.rows||[]).forEach(x=>{if(x.tag)last.set(norm(x.tag),{...x})}));
+  const L=[...last.values()],c=(cat,res)=>L.filter(x=>x.category===cat&&(!res||x.result===res)).length;
+  const calves=all.reduce((a,r)=>a+(r.calves||[]).length,0);
+  return [`${t("tz-head")} · ${est.name}${est.renspa?" · RENSPA "+est.renspa:""}`,`${t("tz-date")}: ${fmt(today())}`,
+    `${t("vaca")}: ${c("vaca")} (${t("preñada")} ${c("vaca","preñada")} · ${t("vacía")} ${c("vaca","vacía")} · ${t("pendiente")} ${c("vaca","pendiente")})`,
+    `${t("vaquillona")}: ${c("vaquillona")} (${t("preñada")} ${c("vaquillona","preñada")} · ${t("vacía")} ${c("vaquillona","vacía")} · ${t("pendiente")} ${c("vaquillona","pendiente")})`,
+    `${t("tz-calves")}: ${calves}`,t("tz-foot")].join("\n");
+}
+async function saveFile(name,data,type){
+  if(downloads){try{await downloads.save({filename:name,data:new Blob([data],{type})});return}catch(e){}}
+  if(!inClaude){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.append(a);a.click();a.remove();return}
+  copyText(data);
+}
+/* ---------- team ---------- */
+const SESS="gauchoai-session",LSE="gauchoai-est-v1",ALPH="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+let canWrite=null,est=null,me=null,myUid=null,unsubR=null,unsubE=null,onbTab="create",joinEst=null,tourI=0;
+const newCode=()=>Array.from({length:6},()=>ALPH[Math.floor(Math.random()*ALPH.length)]).join("");
+function getSess(){try{return JSON.parse(localStorage.getItem(SESS)||"null")}catch(e){return null}}
+function setSess(o){try{o?localStorage.setItem(SESS,JSON.stringify(o)):localStorage.removeItem(SESS)}catch(e){}}
+function online(){return !!(db&&est&&est.online)}
+function saveLocalEst(e){const m=localEsts();m[e.code]=clone(e);try{localStorage.setItem(LSE,JSON.stringify(m))}catch(x){}}
+function localEsts(){try{return JSON.parse(localStorage.getItem(LSE)||"{}")||{}}catch(e){return {}}}
+async function getEst(code){code=String(code||"").toUpperCase().replace(/[^A-Z0-9]/g,"");if(code.length!==6)return null;
+  const m=localEsts()[code];if(m)return {...clone(m),code,online:false};
+  if(db){try{const s=await db.doc("establecimientos/"+code).get();if(s.exists)return {...clone(s.data()),code,online:true};
+    return null}catch(e){return null}}
+  return null}
+async function saveEst(){est.updated=Date.now();
+  if(online()){const {code,online:_o,...body}=est;try{await db.doc("establecimientos/"+code).set(body)}catch(e){toast(t("cantSave"))}}
+  else saveLocalEst(est);
+  renderTeamCard()}
+const vis=()=>est?rounds.filter(r=>r.estId===est.code):rounds;
+const memName=id=>{const m=est&&id&&est.members.find(x=>x.id===id);return m?m.name:""};
+const initials=n=>String(n||"?").trim().split(/\s+/).map(w=>w[0]||"").slice(0,2).join("").toUpperCase()||"?";
+const COLORS=["#0b7d2a","#1f6f8b","#8a5a12","#7b3f8c","#b3412c","#2d5a3a"];
+const colorOf=id=>{let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;return COLORS[h%COLORS.length]};
+const av=m=>`<span class="av" style="background:${colorOf(m.id)}">${esc(initials(m.name))}</span>`;
+const roleOpts=sel=>ROLES.map(r=>`<option value="${r}"${r===sel?" selected":""}>${esc(t("role-"+r))}</option>`).join("");
+function renderTeamCard(){
+  if(!est){$("estn").textContent=t("loading");$("whoami").textContent="";$("teamn").textContent="";return}
+  $("estn").textContent=est.name;$("whoami").textContent=me?`${t("youAre")}: ${me.name} · ${t("role-"+me.role)}`:"";
+  $("teamn").textContent=String(est.members.length);
+}
+function renderAuthors(){const el=$("authors");if(!cur||!est){el.textContent="";return}
+  const a=memName(cur.createdBy),b=memName(cur.updatedBy);
+  el.textContent=a?`${t("by2")} ${a}`+(b&&b!==a?` · ${t("edited")}: ${b}`:""):""}
+async function enterEst(e,pid){
+  est=e;me=est.members.find(m=>m.id===pid)||null;
+  if(me&&myUid&&!me.uid&&!cloud){me.uid=myUid;await saveEst()}
+  await loadPerms();
+  setSess({code:est.code,pid:me&&me.id});
+  $("m-onb").hidden=true;renderTeamCard();
+  if(online())subscribe();else{if(unsubR)unsubR();if(unsubE)unsubE();unsubR=unsubE=null;rounds=loadLocal()}
+  setDbNote();
+  const v=vis().sort((a,b)=>(b.updated||0)-(a.updated||0));open(v[0]?clone(v[0]):fresh());applyPerms();
+  let seen=true;try{seen=!!localStorage.getItem("gauchoai-tour")}catch(e){}
+  if(!seen)openTour();
+}
+function subscribe(){
+  if(unsubR)unsubR();if(unsubE)unsubE();
+  const code=est.code;
+  unsubE=db.doc("establecimientos/"+code).onSnapshot(s=>{if(!s.exists||!est||est.code!==code)return;
+    est={...clone(s.data()),code,online:true};if(me)me=est.members.find(m=>m.id===me.id)||me;loadPerms().then(applyPerms);renderTeamCard();renderAuthors();if(!$("m-team").hidden)renderTeam();renderRounds()},()=>{});
+  const timer=setTimeout(()=>{$("dbnote").textContent=t("noconn")},10000);
+  unsubR=db.collection("rondas").where("estId","==",code).onSnapshot(s=>{
+    if(!s.metadata.fromCache)clearTimeout(timer);
+    if(!est||est.code!==code)return;
+    const remote=s.docs.map(x=>({id:x.id,...clone(x.data())})).sort((a,b)=>(b.updated||0)-(a.updated||0));
+    const keepCur=cur&&cur.estId===code&&(dirty||!remote.some(r=>r.id===cur.id))&&(cur.rows.length||cur.name);
+    rounds=remote;if(keepCur)upsertLocal();
+    const mine=cur&&remote.find(r=>r.id===cur.id);
+    if(!dirty&&mine&&mine.updated!==cur.updated&&!(document.activeElement&&document.activeElement.closest("#work")))open(clone(mine));
+    else if(!keepCur&&!mine)open(remote[0]?clone(remote[0]):fresh());
+    renderRounds();setDbNote();
+  },()=>{clearTimeout(timer);setDbNote()});
+}
+async function adoptOrphans(){
+  rounds=loadLocal();rounds.forEach(r=>{if(!r.estId)r.estId=est.code});saveLocal();
+}
+/* onboarding */
+function openOnb(tab){onbTab=tab||"create";joinEst=null;renderOnb();$("m-onb").hidden=false;setTimeout(()=>{const f=$("m-onb").querySelector("input");if(f)f.focus()},30)}
+function renderOnb(){
+  let body;
+  if(onbTab==="create")body=`<label><span>${esc(t("estName"))}</span><input id="o-est" autocomplete="organization" placeholder="La Esperanza"></label>
+<div class="two"><label><span>${esc(t("yourName"))}</span><input id="o-name" autocomplete="name"></label><label><span>${esc(t("yourRole"))}</span><select id="o-role">${roleOpts("dueno")}</select></label></div>
+<button class="btn main" id="o-create">${esc(t("create"))}</button>`;
+  else if(!joinEst)body=`<p class="note" style="margin:0">${esc(t("joinNote"))}</p><label><span>${esc(t("joinCode"))}</span><input id="o-code" class="codein" maxlength="7" autocapitalize="characters" autocomplete="off" spellcheck="false"></label><button class="btn main" id="o-find">${esc(t("find"))}</button>`;
+  else if(cloud)body=`<p class="estbig">${esc(joinEst.name)}</p><label><span>${esc(t("yourName"))}</span><input id="o-name" autocomplete="name"></label><p class="note" style="margin:0">${esc(t("joinRole"))}</p><button class="btn main" id="o-join">${esc(t("join"))}</button>`;
+  else body=`<p class="estbig">${esc(joinEst.name)}</p><h3>${esc(t("whoAreYou"))}</h3><div class="memlist">${joinEst.members.map(m=>`<button class="mem pick" data-pid="${esc(m.id)}">${av(m)}<span class="grow">${esc(m.name)}<small>${esc(t("role-"+m.role))}</small></span><span aria-hidden="true">›</span></button>`).join("")}</div>
+<h3>${esc(t("newHere"))}</h3><div class="two"><label><span>${esc(t("yourName"))}</span><input id="o-name" autocomplete="name"></label><label><span>${esc(t("yourRole"))}</span><select id="o-role">${roleOpts("inseminador")}</select></label></div><button class="btn main" id="o-join">${esc(t("join"))}</button>`;
+  $("m-onb").innerHTML=`<div class="sheet"><div class="head"><div class="brand sm"><b>Gaucho</b><span>AI</span></div><h2 id="onb-t">${esc(t("welcome"))}</h2><p>${esc(t(cloud?"welcomeC":"welcomeS"))}</p></div>
+<div class="steps"><button data-tab="create" aria-pressed="${onbTab==="create"}">${esc(t("tabCreate"))}</button><button data-tab="join" aria-pressed="${onbTab==="join"}">${esc(t("tabJoin"))}</button></div>
+${body}<p class="err" id="o-err"></p>${inClaude||cloud?"":`<p class="note">${esc(t("localTeam"))}</p>`}
+<div class="tools" style="justify-content:space-between"><button class="linkbtn" id="o-tour">${esc(t("seeTour"))}</button>${est?`<button class="btn" id="o-cancel">${esc(t("close"))}</button>`:""}</div></div>`;
+  const M=$("m-onb"),err=m=>{$("o-err").textContent=m};
+  M.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{onbTab=b.dataset.tab;joinEst=null;renderOnb()});
+  $("o-tour").onclick=openTour;if($("o-cancel"))$("o-cancel").onclick=()=>{M.hidden=true};
+  if($("o-create"))$("o-create").onclick=async()=>{
+    const en=$("o-est").value.trim(),nm=$("o-name").value.trim();if(!en||!nm){err(t("needName"));return}
+    $("o-create").disabled=true;let code=newCode();for(let i=0;i<4&&localEsts()[code];i++)code=newCode();
+    if(unsubR)unsubR();if(unsubE)unsubE();unsubR=unsubE=null;
+    const pid=uid();est={code,online:cloud,name:en,members:[{id:pid,name:nm,role:$("o-role").value,uid:myUid||null,added:Date.now()}],created:Date.now()};
+    await saveEst();await adoptOrphans();await enterEst(est,pid);
+  };
+  if($("o-find")){const go=async()=>{
+      if(cloud){const code=$("o-code").value.toUpperCase().replace(/[^A-Z0-9]/g,"");const {data}=await sb.rpc("unirse",{p_code:code});if(!data){err(t("notFound"));return}
+        const e={...data,code,online:true},mine=(e.members||[]).find(m=>m.uid===myUid);if(mine){await enterEst(e,mine.id);return}joinEst=e;renderOnb();return}
+      const e=await getEst($("o-code").value);if(!e){err(t("notFound"));return}
+      const mine=myUid&&e.members.find(m=>m.uid===myUid);if(mine){await enterEst(e,mine.id);return}joinEst=e;renderOnb()};
+    $("o-find").onclick=go;$("o-code").onkeydown=e=>{if(e.key==="Enter")go()}}
+  M.querySelectorAll(".pick").forEach(b=>b.onclick=()=>enterEst(joinEst,b.dataset.pid));
+  if($("o-join"))$("o-join").onclick=async()=>{const nm=$("o-name").value.trim();if(!nm){err(t("needName"));return}
+    if(cloud){const {data,error}=await sb.rpc("unirse",{p_code:joinEst.code,p_nombre:nm});if(error||!data){err(t("notFound"));return}
+      const e={...data,code:joinEst.code,online:true},mine=(e.members||[]).find(m=>m.uid===myUid);await enterEst(e,mine&&mine.id);return}
+    const fresh2=await getEst(joinEst.code)||joinEst;const pid=uid();fresh2.members.push({id:pid,name:nm,role:$("o-role").value,uid:myUid||null,added:Date.now()});
+    est=fresh2;await saveEst();await enterEst(est,pid)};
+}
+/* team panel */
+async function SHARE_HANDLER(){
+    const b=$("tm-share");b.disabled=true;flush();
+    const code0=est.code,mine=loadLocal(),mineR=mine.filter(r=>r.estId===code0);
+    let code=code0;for(let i=0;i<4;i++){let ex=null;try{ex=(await db.doc("establecimientos/"+code).get()).exists}catch(e){}if(!ex)break;code=newCode()}
+    try{
+      const {code:_c,online:_o,...body}=est;body.updated=Date.now();await db.doc("establecimientos/"+code).set(body);
+      for(const r of mineR){const {id,...rb}=r;rb.estId=code;await db.collection("rondas").doc(id).set(rb)}
+    }catch(e){b.disabled=false;toast(t("cantShare"));return}
+    try{localStorage.setItem(LS,JSON.stringify(mine.filter(r=>r.estId!==code0)));const m=localEsts();delete m[code0];localStorage.setItem(LSE,JSON.stringify(m))}catch(e){}
+    est.code=code;est.online=true;setSess({code,pid:me&&me.id});if(cur)cur.estId=code;
+    subscribe();setDbNote();renderTeamCard();renderTeam();toast(t("sharedOk"));
+  }
+function renderTeam(){
+  const link=inClaude?CLAUDE_URL:location.href.split("#")[0],adm=can("admin_equipo"),owner=!!(me&&me.role==="dueno");
+  const matrix=cloud?(permMatrix||{}):(est.perms||{}),RR=ROLES.filter(r=>r!=="dueno");
+  $("m-team").innerHTML=`<div class="sheet"><button class="xbtn" id="tm-x" aria-label="${esc(t("close"))}">×</button><h2>${esc(t("teamTitle"))}</h2>
+<label><span>${esc(t("estName"))}</span><input id="tm-est" value="${esc(est.name)}"${adm?"":" disabled"}></label>
+${est.online?`<div class="invite"><div><span class="note">${esc(t("code"))}</span><div class="codebox">${esc(est.code)}</div></div>${adm?`<button class="btn main" id="tm-inv">${esc(t("invite"))}</button>`:""}</div>
+<p class="note">${esc(cloud?t("cloudAdd"):t("privacy"))}</p>`:`<div class="alert"><b>${esc(t("deviceOnly"))}</b><br>${esc(t("shareDesc"))}</div>${db&&canWrite!==false&&owner?`<button class="btn main" id="tm-share">${esc(t("shareOnline"))}</button>`:`<p class="note">${esc(inClaude?t("cantShare"):t("localTeam"))}</p>`}`}
+<h3>${esc(t("members"))}</h3><div class="memlist">${est.members.map(m=>{const self=!!(me&&m.id===me.id),lock=self&&m.role==="dueno";
+  return `<div class="mem">${av(m)}<span class="grow">${esc(m.name)}${self?` <em>(${esc(t("me2"))})</em>`:""}${adm&&!lock?`<select class="rolesel" data-role="${esc(m.id)}" aria-label="${esc(t("prole"))}">${ROLES.filter(r=>r!=="dueno"||owner).map(r=>`<option value="${r}"${r===m.role?" selected":""}>${esc(t("role-"+r))}</option>`).join("")}</select>`:`<small>${esc(t("role-"+m.role))}</small>`}</span>${self?"":`${cloud?"":`<button class="btn sm" data-use="${esc(m.id)}">${esc(t("useAs"))}</button>`}${adm?`<button class="del" data-rm="${esc(m.id)}" aria-label="${esc(t("remove"))}">×</button>`:""}`}</div>`}).join("")}</div>
+${adm&&!cloud?`<h3>${esc(t("addMember"))}</h3><div class="two"><label><span>${esc(t("pname"))}</span><input id="tm-name"></label><label><span>${esc(t("prole"))}</span><select id="tm-role">${roleOpts("inseminador")}</select></label></div>
+<div class="tools"><button class="btn main" id="tm-add">${esc(t("add2"))}</button><span class="err" id="tm-err"></span></div>`:""}
+${owner?`<h3>${esc(t("permsT"))}</h3><p class="note" style="margin:0">${esc(t("permsS"))}</p><div class="scroll"><table class="pm"><thead><tr><th></th>${RR.map(r=>`<th>${esc(t("role-"+r))}</th>`).join("")}</tr></thead><tbody>${PERMS.map(p=>`<tr><td>${esc(t("p-"+p))}</td>${RR.map(r=>`<td><input type="checkbox" data-pr="${r}" data-pp="${p}"${permOf(r,p,matrix)?" checked":""} aria-label="${esc(t("role-"+r))}: ${esc(t("p-"+p))}"></td>`).join("")}</tr>`).join("")}</tbody></table></div>${cloud?"":`<p class="note" style="margin:0">${esc(t("permsLocal"))}</p>`}`:""}
+<div class="tools foot"><button class="btn" id="tm-join">${esc(t("switchEst"))}</button><button class="btn" id="tm-new">${esc(t("createEst"))}</button><button class="btn danger" id="tm-out">${esc(t("logout"))}</button>${cloud?`<button class="btn" id="tm-so">${esc(t("signout"))}</button>`:""}</div></div>`;
+  const M=$("m-team");
+  $("tm-x").onclick=()=>{M.hidden=true};
+  $("tm-est").onchange=e=>{const v=e.target.value.trim();if(v){est.name=v;saveEst()}};
+  if($("tm-inv"))$("tm-inv").onclick=async()=>{await copyText(tf("inviteMsg",est.name,link,est.code));toast(t("codeCopied"))};
+  M.querySelectorAll(".rolesel").forEach(s=>s.onchange=async()=>{const id=s.dataset.role,r=s.value;
+    if(cloud){const {data,error}=await sb.rpc("asignar_rol",{c:est.code,p_member:id,p_rol:r});if(error){toast(error.message);renderTeam();return}est={...data,code:est.code,online:true}}
+    else{const m=est.members.find(x=>x.id===id);if(m)m.role=r;await saveEst()}
+    if(me&&me.id===id){me.role=r;await loadPerms();applyPerms()}renderTeamCard();renderTeam()});
+  M.querySelectorAll("[data-use]").forEach(b=>b.onclick=()=>{me=est.members.find(m=>m.id===b.dataset.use);setSess({code:est.code,pid:me.id});renderTeamCard();applyPerms();renderTeam()});
+  M.querySelectorAll("[data-rm]").forEach(b=>b.onclick=async()=>{const m=est.members.find(x=>x.id===b.dataset.rm);
+    if(cloud){const {data,error}=await sb.rpc("quitar_miembro",{c:est.code,p_member:b.dataset.rm});if(error){toast(error.message);return}est={...data,code:est.code,online:true}}
+    else{est.members=est.members.filter(x=>x.id!==b.dataset.rm);await saveEst()}
+    renderTeamCard();renderTeam();toast(tf("removed",m?m.name:""))});
+  M.querySelectorAll("[data-pr]").forEach(cb=>cb.onchange=async()=>{const mx={};RR.forEach(r=>{mx[r]={}});M.querySelectorAll("[data-pr]").forEach(x=>{mx[x.dataset.pr][x.dataset.pp]=x.checked});
+    if(cloud){const {error}=await sb.rpc("guardar_permisos",{c:est.code,p:mx});if(error){toast(error.message);return}permMatrix=mx}else{est.perms=mx;await saveEst()}
+    applyPerms()});
+  if($("tm-add"))$("tm-add").onclick=()=>{const nm=$("tm-name").value.trim();if(!nm){$("tm-err").textContent=t("needName");return}est.members.push({id:uid(),name:nm,role:$("tm-role").value,uid:null,added:Date.now()});saveEst();renderTeam()};
+  if($("tm-share"))$("tm-share").onclick=SHARE_HANDLER;
+  $("tm-join").onclick=()=>{M.hidden=true;openOnb("join")};
+  $("tm-new").onclick=()=>{M.hidden=true;openOnb("create")};
+  if($("tm-so"))$("tm-so").onclick=async()=>{flush();setSess(null);await sb.auth.signOut();location.reload()};
+  $("tm-out").onclick=()=>{flush();M.hidden=true;if(unsubR)unsubR();if(unsubE)unsubE();unsubR=unsubE=null;setSess(null);est=null;me=null;cur=null;myPerms=null;rounds=loadLocal();renderTeamCard();renderRounds();renderRows();applyPerms();openOnb("create")};
+}
+$("teambtn").onclick=()=>{if(!est){openOnb("create");return}renderTeam();$("m-team").hidden=false};
+/* tutorial */
+const TI=[
+'<circle cx="60" cy="60" r="34" fill="none" stroke="#fff" stroke-width="5"/><text x="60" y="76" text-anchor="middle" font-family="Bodoni Moda,Georgia,serif" font-size="44" font-weight="700" fill="#fff">G</text>',
+'<circle cx="44" cy="46" r="14" fill="#fff"/><path d="M18 96c2-18 13-28 26-28s24 10 26 28z" fill="#fff"/><circle cx="80" cy="50" r="12" fill="#ffffffaa"/><path d="M60 96c2-15 10-24 20-24s20 9 22 24z" fill="#ffffffaa"/>',
+'<rect x="22" y="38" width="76" height="54" rx="10" fill="#fff"/><rect x="46" y="28" width="28" height="14" rx="4" fill="#fff"/><circle cx="60" cy="65" r="17" fill="#0b7d2a"/><circle cx="60" cy="65" r="9" fill="#fff"/>',
+'<rect x="30" y="22" width="60" height="78" rx="8" fill="#fff"/><path d="M44 60l10 10 22-24" stroke="#0b7d2a" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="47" y="16" width="26" height="12" rx="4" fill="#f2c41f"/>',
+'<rect x="24" y="64" width="16" height="30" rx="3" fill="#fff"/><rect x="46" y="44" width="16" height="50" rx="3" fill="#fff"/><rect x="68" y="30" width="16" height="64" rx="3" fill="#f2c41f"/><rect x="90" y="54" width="10" height="40" rx="3" fill="#fff"/>',
+'<circle cx="38" cy="60" r="11" fill="#fff"/><circle cx="82" cy="36" r="11" fill="#fff"/><circle cx="82" cy="84" r="11" fill="#fff"/><path d="M47 55l26-14M47 65l26 14" stroke="#fff" stroke-width="5"/>'];
+function openTour(){tourI=0;renderTour();$("m-tour").hidden=false;try{localStorage.setItem("gauchoai-tour","1")}catch(e){}}
+function renderTour(){
+  const S=T[lang].tour||T.es.tour,n=S.length,[h,b]=S[tourI];
+  $("m-tour").innerHTML=`<div class="sheet"><button class="xbtn" id="tr-x" aria-label="${esc(t("close"))}">×</button><div class="tourpic"><svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">${TI[tourI]}</svg></div>
+<p class="note" style="margin:0">${esc(tf("stepN",tourI+1,n))}</p><h2 id="tour-t">${esc(h)}</h2><p style="margin:0">${esc(b)}</p>
+<div class="dots">${S.map((_,i)=>`<button class="${i===tourI?"on":""}" data-go="${i}" aria-label="${i+1}"></button>`).join("")}</div>
+<div class="tools" style="justify-content:space-between">${tourI?`<button class="btn" id="tr-p">${esc(t("prev"))}</button>`:"<span></span>"}${tourI<n-1?`<button class="btn main" id="tr-n">${esc(t("next"))}</button>`:`<span class="tools"><button class="btn" id="tr-ex">${esc(t("tryEx"))}</button><button class="btn main" id="tr-d">${esc(t("done"))}</button></span>`}</div></div>`;
+  const M=$("m-tour"),close=()=>{M.hidden=true};
+  $("tr-x").onclick=close;if($("tr-d"))$("tr-d").onclick=close;
+  if($("tr-p"))$("tr-p").onclick=()=>{tourI--;renderTour()};if($("tr-n"))$("tr-n").onclick=()=>{tourI++;renderTour()};
+  M.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{tourI=+b.dataset.go;renderTour()});
+  if($("tr-ex"))$("tr-ex").onclick=()=>{close();if(!est){openOnb("create");return}setMode("iatf");if(cur&&cur.rows.length){flush();open(fresh())}$("example").click();$("work").scrollIntoView({behavior:"smooth"})};
+}
+$("help").onclick=openTour;
+document.addEventListener("keydown",e=>{
+  if(!$("m-tour").hidden){if(e.key==="Escape")$("m-tour").hidden=true;else if(e.key==="ArrowRight"&&tourI<(T[lang].tour||T.es.tour).length-1){tourI++;renderTour()}else if(e.key==="ArrowLeft"&&tourI>0){tourI--;renderTour()}return}
+  if(e.key==="Escape"&&!$("m-team").hidden)$("m-team").hidden=true;
+  if(e.key==="Escape"&&!$("m-onb").hidden&&est)$("m-onb").hidden=true;
+});
+["m-tour","m-team"].forEach(id=>$(id).addEventListener("click",e=>{if(e.target.id===id)$(id).hidden=true}));
+
+/* ---------- cloud (Supabase) ---------- */
+const CFG=window.GAUCHO_CONFIG||{};
+const cloud=!inClaude&&!!(CFG.supabaseUrl&&CFG.supabaseAnonKey);
+let sb=null;
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.append(s)})}
+function makeCloudDb(sb){
+  const KEY={establecimientos:"code",rondas:"id"},L=new Set(),poke=()=>L.forEach(f=>f());
+  setInterval(poke,20000);addEventListener("focus",poke);document.addEventListener("visibilitychange",()=>{if(!document.hidden)poke()});
+  const snap=(id,data)=>({id,exists:!!data,data:()=>data||undefined,metadata:{fromCache:false,hasPendingWrites:false}});
+  const fail=(e,c)=>({code:c||"unavailable",message:e&&e.message||String(e)});
+  const watch=(get,next)=>{let alive=true;const f=async()=>{try{const s=await get();if(alive)next(s)}catch(e){}};L.add(f);f();return()=>{alive=false;L.delete(f)}};
+  function doc(path){const [tb,id]=path.split("/");const k=KEY[tb];
+    const ref={id,path,
+      async get(){const {data,error}=await sb.from(tb).select("data").eq(k,id).maybeSingle();if(error)throw fail(error);return snap(id,data&&data.data)},
+      async set(body){let cost=null;if(tb==="rondas"){const {cost:c0,...rest}=body;cost=c0;body=rest}
+        const row={[k]:id,data:body,updated_at:new Date().toISOString()};if(tb==="rondas")row.est_code=body.estId;const {error}=await sb.from(tb).upsert(row);if(error)throw fail(error,"invalid_argument");
+        if(tb==="rondas"&&cost&&can("ver_costos")){await sb.from("costos").upsert({ronda_id:id,est_code:body.estId,data:cost,updated_at:new Date().toISOString()})}},
+      async update(p){const s=await ref.get();if(!s.exists)throw fail("missing","invalid_argument");await ref.set({...s.data(),...p})},
+      async delete(){const {error}=await sb.from(tb).delete().eq(k,id);if(error)throw fail(error)},
+      onSnapshot(next){return watch(ref.get,next)}};
+    return ref}
+  function coll(tb,f){const k=KEY[tb];
+    const q={doc:id=>doc(tb+"/"+id),where:(field,op,v)=>coll(tb,v),limit:()=>q,orderBy:()=>q,
+      async get(){
+        if(tb==="rondas"&&f!=null&&!can("ver_rondas")){const {data,error}=await sb.rpc("vista_basica",{c:f});if(error)throw fail(error);const docs=(data||[]).map(x=>snap(x.id,x.data));return{docs,size:docs.length,empty:!docs.length,metadata:{fromCache:false,hasPendingWrites:false}}}
+        let r=sb.from(tb).select(k+",data");if(f!=null)r=r.eq("est_code",f);const {data,error}=await r;if(error)throw fail(error);
+        if(tb==="rondas"&&f!=null&&can("ver_costos")){const {data:cs}=await sb.from("costos").select("ronda_id,data").eq("est_code",f);const cm={};(cs||[]).forEach(c=>{cm[c.ronda_id]=c.data});data.forEach(x=>{if(cm[x.id])x.data={...x.data,cost:cm[x.id]}})}
+        const docs=data.map(x=>snap(x[k],x.data));return{docs,size:docs.length,empty:!docs.length,metadata:{fromCache:false,hasPendingWrites:false}}},
+      onSnapshot(next){return watch(q.get,next)}};
+    return q}
+  return{doc,collection:tb=>coll(tb),poke};
+}
+function makeCloudSample(sb){
+  const toJpeg=f=>new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const s=Math.min(1,1600/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);res(c.toDataURL("image/jpeg",.85).split(",")[1])};img.onerror=()=>rej({code:"image_rejected"});img.src=URL.createObjectURL(f)});
+  return{limits:async()=>({images:{maxCount:4,maxInputBytes:20e6,mediaTypes:["image/jpeg","image/png","image/webp"]}}),
+    json:async(prompt,o)=>{
+      const kind=/pregnancy-check/.test(prompt)?"tacto":"iatf",year=(prompt.match(/assume (\d{4})/)||[])[1]||String(new Date().getFullYear());
+      const images=await Promise.all([...(o&&o.images||[])].map(toJpeg));
+      const {data,error}=await sb.functions.invoke("leer-planilla",{body:{kind,year,images}});
+      if(error){const st=error.context&&error.context.status;throw{code:st===429?"rate_limited":st===401?"not_granted":"upstream_error",message:String(error.message||error)}}
+      return data}};
+}
+let authMode="login";
+function renderAuth(msg,isErr){
+  const M=$("m-auth"),login=authMode==="login",reset=authMode==="newpass";
+  M.innerHTML=`<div class="sheet"><div class="head"><div class="brand sm"><b>Gaucho</b><span>AI</span></div><h2 id="auth-t">${esc(t(reset?"newPass":"authT"))}</h2><p>${esc(t("authS"))}</p></div>
+${reset?`<label><span>${esc(t("newPass"))}</span><input id="a-pass" type="password" autocomplete="new-password" minlength="8"></label><button class="btn main" id="a-go">${esc(t("savePass"))}</button>`:
+`<label><span>${esc(t("email"))}</span><input id="a-mail" type="email" autocomplete="email" inputmode="email"></label>
+<label><span>${esc(t("password"))}</span><input id="a-pass" type="password" autocomplete="${login?"current-password":"new-password"}" minlength="8"></label>
+<button class="btn main" id="a-go">${esc(t(login?"login":"signup"))}</button>
+<div class="tools" style="justify-content:space-between"><button class="linkbtn" id="a-sw">${esc(t(login?"noAcc":"haveAcc"))}</button>${login?`<button class="linkbtn" id="a-forgot">${esc(t("forgot"))}</button>`:""}</div>`}
+<p class="${isErr?"err":"note"}" id="a-msg">${esc(msg||"")}</p></div>`;
+  const go=async()=>{const pass=$("a-pass").value,b=$("a-go");b.disabled=true;
+    try{
+      if(reset){const {error}=await sb.auth.updateUser({password:pass});if(error)throw error;M.hidden=true;init();return}
+      const email=$("a-mail").value.trim();
+      if(login){const {error}=await sb.auth.signInWithPassword({email,password:pass});if(error)throw error;M.hidden=true;init()}
+      else{const {data,error}=await sb.auth.signUp({email,password:pass,options:{emailRedirectTo:location.href.split("#")[0]}});if(error)throw error;
+        if(data.session){M.hidden=true;init()}else{authMode="login";renderAuth(t("checkMail"))}}
+    }catch(e){b.disabled=false;$("a-msg").className="err";$("a-msg").textContent=/invalid/i.test(e.message||"")?t("authErr"):(e.message||t("authErr"))}};
+  $("a-go").onclick=go;$("a-pass").onkeydown=e=>{if(e.key==="Enter")go()};
+  if($("a-sw"))$("a-sw").onclick=()=>{authMode=login?"signup":"login";renderAuth()};
+  if($("a-forgot"))$("a-forgot").onclick=async()=>{const email=$("a-mail").value.trim();if(!email){$("a-mail").focus();return}
+    await sb.auth.resetPasswordForEmail(email,{redirectTo:location.href.split("#")[0]});renderAuth(t("resetSent"))};
+  M.hidden=false;setTimeout(()=>{const f=M.querySelector("input");if(f)f.focus()},30);
+}
+async function cloudBoot(){
+  try{if(!window.supabase)await loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js")}catch(e){toast(t("noconn"));return false}
+  sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey);
+  db=makeCloudDb(sb);sample=makeCloudSample(sb);$("noai").hidden=true;
+  sb.auth.onAuthStateChange(ev=>{if(ev==="PASSWORD_RECOVERY"){authMode="newpass";renderAuth()}});
+  const {data}=await sb.auth.getSession();
+  if(!data.session){authMode="login";renderAuth();return false}
+  myUid=data.session.user.id;canWrite=true;return true;
+}
+async function cloudLatest(){
+  const {data}=await sb.from("establecimientos").select("code,data").order("updated_at",{ascending:false}).limit(20);
+  return (data||[]).map(r=>({...r.data,code:r.code,online:true}));
+}
+/* ---------- start ---------- */
+rounds=loadLocal();
+applyLang();
+if(!inClaude&&!cloud)$("noai").hidden=false;
+async function init(){
+  if(cloud&&!sb){if(!await cloudBoot())return}
+  else if(cloud){const {data}=await sb.auth.getSession();if(!data.session){renderAuth();return}myUid=data.session.user.id}
+  setDbNote();
+  let sess=getSess();
+  if(cloud&&!(sess&&sess.code)){const list=await cloudLatest();const e=list.find(x=>(x.members||[]).some(m=>m.uid===myUid))||list[0];if(e)sess={code:e.code}}
+  if(sess&&sess.code){const e=await getEst(sess.code);
+    if(e){let pid=e.members.some(m=>m.id===sess.pid)?sess.pid:null;
+      if(!pid&&myUid){const m=e.members.find(m=>m.uid===myUid);pid=m&&m.id}
+      if(pid){await enterEst(e,pid);return}
+      onbTab="join";joinEst=e;renderOnb();$("m-onb").hidden=false;return}}
+  openOnb("create");
+}
+(async()=>{
+  if(inClaude){
+    claude.use("sample").then(s=>{sample=s;if(!s){$("noai").hidden=false;$("noai").textContent=t("needLogin")}}).catch(()=>{});
+    claude.use("downloads").then(d=>{downloads=d}).catch(()=>{});
+    const u=await claude.use("user").catch(()=>null);if(u){myUid=await u.id().catch(()=>null);canWrite=await u.can("data.write").catch(()=>null)}
+    db=await claude.use("db").catch(()=>null);setDbNote();
+  }
+  await init();
+})();
+/* ---------- installable app (PWA) ---------- */
+let deferredInstall=null;
+if(!inClaude&&"serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+const standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("install").hidden=false});
+if(!inClaude&&!standalone&&/iphone|ipad|ipod/i.test(navigator.userAgent))$("install").hidden=false;
+$("install").onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice.catch(()=>{});deferredInstall=null;$("install").hidden=true}else toast(t("iosInstall"))};
+}
+
+</script>
+</body>
+</html>

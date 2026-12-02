@@ -1,0 +1,17 @@
+{
+  "name": "GauchoAI · Libreta de IATF",
+  "short_name": "GauchoAI",
+  "description": "Libreta de IATF y tacto con lectura de planillas. Un producto de Livestock.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e1611",
+  "theme_color": "#05461a",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
