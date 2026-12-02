@@ -186,7 +186,7 @@ language sql security definer set search_path = public stable as $$
     'id', r.id, 'estId', r.est_code, 'name', r.data->>'name', 'date', r.data->>'date', 'updated', r.data->'updated',
     'rows', coalesce((select jsonb_agg(jsonb_build_object('tag', x->>'tag', 'category', x->>'category', 'result', x->>'result'))
                       from jsonb_array_elements(r.data->'rows') x), '[]'::jsonb)))), '[]'::jsonb) end
-  from rondas r where r.est_code = c and coalesce(r.data->>'kind','') <> 'campo'
+  from rondas r where r.est_code = c and r.data->>'kind' is null
 $$;
 
 -- ============ Reglas de acceso (RLS) ============

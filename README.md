@@ -36,6 +36,14 @@ En la versión en la nube los permisos los hace cumplir la base de datos: los co
 - **Lluvias**: registro por pluviómetro, acumulado del mes, del año y de 12 meses. Se puede pasar la lluvia estimada de los últimos 7 días al registro con un botón.
 - **Lotes**: hectáreas, uso, cultivo y fecha de siembra.
 
+## Pesadas, balanzas y bastones lectores
+
+- **Importar de cualquier marca**: subís el archivo CSV que exporta la balanza o el bastón (Tru-Test/Datamars, Allflex, Gallagher, marcas locales). GauchoAI detecta solo qué columna es la caravana electrónica (15 dígitos), la visual, el peso y la fecha; si se equivoca, la corregís antes de importar. Si el archivo tiene varias fechas, arma una pesada por fecha.
+- **Escanear**: cualquier bastón en modo teclado (HID) escribe la caravana solo. Sirve para buscar un animal en Rodeo, para cargar una pesada (caravana + kg) y para hacer el tacto escaneando (Libreta → Escanear).
+- **Caravana electrónica ↔ visual**: queda unida la primera vez que aparecen juntas; después alcanza con escanear la electrónica.
+- **Ganancia diaria**: por animal y promedio de cada pesada, comparando con la pesada anterior del mismo animal.
+- Conexión directa en vivo con la balanza (sin archivo) todavía no: necesita la app nativa y el protocolo de cada marca.
+
 ## Avisos
 
 Pestaña con lo que carga el equipo (IATF, tacto, lluvias), recordatorios del día y novedades de GauchoAI, Livestock y SENASA (`novedades.json`). En la versión online con cuentas también manda notificaciones push al celular (ver SETUP.md, paso 4).

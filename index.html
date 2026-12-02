@@ -387,7 +387,7 @@ td .miss,.sheet .miss{border:1.5px dashed var(--warn)!important;background:#fff8
 .avi b{display:block;font-weight:600}.avi small{color:var(--soft);font-size:13px}.avi p{margin:4px 0;font-size:14px;color:var(--ink)}
 .avi.new{box-shadow:inset 3px 0 0 var(--field);background:color-mix(in srgb,var(--field) 7%,var(--bg))}
 .avic{width:10px;height:10px;border-radius:50%;background:var(--soft)}
-.avic.t-tacto,.avic.t-res{background:var(--ok)}.avic.t-iatf{background:var(--tag)}.avic.t-rain{background:#2f7fb5}
+.avic.t-tacto,.avic.t-res{background:var(--ok)}.avic.t-iatf{background:var(--tag)}.avic.t-rain{background:#2f7fb5}.avic.t-pes{background:#7a5a2f}
 .avsrc{justify-self:start;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--hover);color:var(--ink)}
 .avsrc.s-senasa{background:#e3eefb;color:#1d4f7a}.avsrc.s-livestock{background:#111;color:#fff}
 @media(max-width:899px){
@@ -400,6 +400,27 @@ html{-webkit-text-size-adjust:100%;touch-action:manipulation}
 button,a,label,input,select,textarea,.acard{touch-action:manipulation}
 input,select,textarea{font-size:max(16px,1em)}
 .newsf{margin-top:14px;display:grid;gap:8px}.newsf summary{cursor:pointer;font-weight:600}.newsf input,.newsf textarea{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--ink);width:100%;font:inherit;font-size:16px;margin-top:8px}
+.pes-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pesrow{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);cursor:pointer;font:inherit;color:inherit;text-align:left}
+.pesrow .ai{flex:1;min-width:0;display:grid}.pesrow small{color:var(--soft);font-size:13px}
+.adg{display:grid;justify-items:end;font-weight:700;font-size:17px;line-height:1.1}.adg small{font-weight:500;font-size:11px}
+.psadd{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.8fr) auto;gap:8px;align-items:end}
+.psadd input,.pskg,.scanin{border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;background:var(--bg);font-size:17px;color:var(--ink);width:100%}
+.psadd .note{grid-column:1/-1;margin:0}
+.psrows{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:44vh;overflow:auto}
+.psrows li{display:grid;grid-template-columns:auto minmax(0,1fr) 92px auto;gap:10px;align-items:center;padding:6px 8px;border-radius:10px;background:var(--bg)}
+.psrows .ai{display:grid}.psrows small{font-size:12px;color:var(--soft);overflow:hidden;text-overflow:ellipsis}
+.pskg{min-height:40px;text-align:right;font-variant-numeric:tabular-nums}
+.sheet.wide{max-width:900px}
+.imptbl{font-size:14px;border-collapse:collapse;min-width:100%}
+.imptbl th{vertical-align:bottom;padding:4px;text-align:left;min-width:150px}.imptbl th small{display:block;color:var(--soft);font-weight:400;margin-top:2px}
+.imptbl select{border:1px solid var(--line);border-radius:8px;padding:6px;background:var(--bg);color:var(--ink);font-size:14px;min-height:38px;max-width:170px}
+.imptbl td{padding:6px 4px;border-top:1px solid var(--line);white-space:nowrap}.imptbl .skipc{color:var(--soft);opacity:.55}
+.scanin{font-size:22px;min-height:58px;text-align:center;letter-spacing:.04em}
+.scbox{display:grid;gap:10px;padding:12px;border-radius:12px;background:var(--bg)}.scbox.ok{background:color-mix(in srgb,var(--ok) 12%,var(--bg));font-weight:600}.scbox.miss{border:1.5px dashed var(--warn)}
+.schd{display:flex;align-items:center;gap:12px}.schd .ai{display:grid}.schd small{color:var(--soft)}
+.listhead .btn.sm{min-height:40px}
+@media(max-width:600px){.psadd{grid-template-columns:minmax(0,1fr) 96px}.psadd button{grid-column:1/-1}.psrows li{grid-template-columns:auto minmax(0,1fr) 84px auto}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -468,7 +489,7 @@ input,select,textarea{font-size:max(16px,1em)}
     <div class="unm" id="unm" hidden></div>
   </div>
   <div class="card pad listcard">
-    <div class="listhead"><h2><span data-i="animals-t">Animales</span> <span class="cnt dark" id="acount">0</span></h2><input class="q" id="q" type="search" placeholder="Buscar caravana o toro" aria-label="Buscar"></div>
+    <div class="listhead"><h2><span data-i="animals-t">Animales</span> <span class="cnt dark" id="acount">0</span></h2><span class="tools" style="gap:8px;flex-wrap:nowrap"><input class="q" id="q" type="search" placeholder="Buscar caravana o toro" aria-label="Buscar"><button class="btn sm edit-only" id="scan-lib" data-i="scan">Escanear</button></span></div>
     <div class="miniksp" id="miniksp"></div>
     <p class="dupnote" id="dupnote" hidden></p>
     <div class="cards" id="cards"></div>
@@ -520,10 +541,13 @@ input,select,textarea{font-size:max(16px,1em)}
 </section>
 
 <section class="view" id="v-rodeo" data-view="rodeo" hidden>
-  <div class="card pad"><div class="listhead"><h2 data-i="rodeoT">Fichas del rodeo</h2><input class="q" id="rq" type="search" placeholder="Buscar caravana" aria-label="Buscar caravana"></div>
+  <div class="card pad"><div class="listhead"><h2 data-i="rodeoT">Fichas del rodeo</h2><span class="tools" style="gap:8px;flex-wrap:nowrap"><input class="q" id="rq" type="search" placeholder="Buscar caravana" aria-label="Buscar caravana"><button class="btn sm" id="scan-rodeo" data-i="scan">Escanear</button></span></div>
     <div class="chips filt" id="rfilt"></div>
     <div id="rlist" class="rlist"></div>
   </div>
+  <div class="card pad" id="pes-sec"><h2 data-i="pesT">Pesadas</h2><p class="note" data-i="pesS"></p>
+    <div class="tools edit-only"><button class="btn main" id="pes-new" data-i="pesNew">+ Nueva pesada</button><label class="btn" for="pesin"><span data-i="pesImp">Importar archivo de balanza o bastón</span></label><input type="file" id="pesin" accept=".csv,.txt,.tsv,.dat,text/csv,text/plain" class="vh" tabindex="-1"></div>
+    <div class="kpis" id="pes-kpis"></div><ul class="pes-list" id="pes-list"></ul></div>
   <div class="card pad" id="senasa-sec"><h2 data-i="senasaT">SENASA y TRAZA</h2><p class="note" data-i="senasaS"></p><div id="senasa-body" class="stackg"></div></div>
 </section>
 
@@ -550,6 +574,9 @@ input,select,textarea{font-size:max(16px,1em)}
 <div class="modal" id="m-team" hidden role="dialog" aria-modal="true"></div>
 <div class="modal" id="m-tour" hidden role="dialog" aria-modal="true" aria-labelledby="tour-t"></div>
 <div class="modal" id="m-edit" hidden role="dialog" aria-modal="true" aria-labelledby="edit-t"></div>
+<div class="modal" id="m-pes" hidden role="dialog" aria-modal="true" aria-labelledby="pes-t"></div>
+<div class="modal" id="m-imp" hidden role="dialog" aria-modal="true"></div>
+<div class="modal" id="m-scan" hidden role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast" hidden><span id="toastmsg"></span><button id="toastbtn"></button></div>
 <script>
 {
@@ -581,6 +608,9 @@ Object.assign(T.pt,{"wx-claude":"O clima não carrega dentro do Claude, que bloq
 Object.assign(T.es,{"nf-t":"Mandar una novedad a todos","nf-title":"Título","nf-body":"Texto (máx. 300 caracteres)","nf-send":"Enviar notificación","nf-note":"Llega como notificación a todos los que las activaron. Para que también quede en la pestaña Avisos, agregala a novedades.json.","nf-sent":n=>`Enviada a ${n} ${n===1?"dispositivo":"dispositivos"}.`,"tab-avisos":"Avisos",avT:"Avisos",avRead:"Marcar como leído","av-all":"Todo","av-team":"Equipo","av-news":"Novedades","av-todo":"Para hacer","av-you":"Vos","av-iatf":(w,n)=>`${w} cargó la IATF: ${n} ${n===1?"animal":"animales"}`,"av-tacto":(w,n)=>`${w} cargó el tacto: ${n} ${n===1?"vaca actualizada":"vacas actualizadas"}`,"av-res":(w,n)=>`${w} marcó a mano el tacto de ${n} ${n===1?"vaca":"vacas"}`,"av-rain":(w,n)=>`${w} registró ${n} mm de lluvia`,"av-iatf-me":n=>`Cargaste la IATF: ${n} ${n===1?"animal":"animales"}`,"av-tacto-me":n=>`Cargaste el tacto: ${n} ${n===1?"vaca actualizada":"vacas actualizadas"}`,"av-res-me":n=>`Marcaste a mano el tacto de ${n} ${n===1?"vaca":"vacas"}`,"av-rain-me":n=>`Registraste ${n} mm de lluvia`,"av-h":n=>`hace ${n} h`,"av-see":"Ver","av-more":"Leer más","av-empty":"Todavía no hay avisos. Cuando alguien del equipo cargue una IATF, un tacto o una lluvia, aparece acá.","push-t":"Notificaciones en el celular","push-why":"Te avisa cuando alguien del equipo carga una IATF, un tacto o una lluvia, y las novedades de GauchoAI, Livestock y SENASA, aunque tengas la app cerrada.","push-on":"Activar notificaciones","push-off":"Desactivar en este dispositivo","push-yes":"Notificaciones activadas en este dispositivo.","push-denied":"No se dio permiso para notificaciones.","push-blocked":"Las notificaciones están bloqueadas para este sitio. Activalas desde los ajustes del navegador o del celular.","push-fail":"No se pudieron activar","push-ios":"En iPhone: primero agregá GauchoAI a la pantalla de inicio (botón Compartir → Agregar a inicio), abrila desde ese ícono y volvé a esta pestaña para activar las notificaciones.","push-na":"Este navegador no admite notificaciones.","push-local":"Con la app abierta en segundo plano te avisa de lo nuevo. Para recibirlas con la app cerrada hace falta la versión online con cuentas.","push-locon":"Avisos activados en este navegador.","push-claude":"Las notificaciones al celular funcionan en tu sitio web con cuentas, no dentro de Claude. Acá igual ves los avisos del equipo."});
 Object.assign(T.en,{"nf-t":"Send news to everyone","nf-title":"Title","nf-body":"Text (max 300 characters)","nf-send":"Send notification","nf-note":"Arrives as a notification for everyone who turned them on. To also keep it in the Alerts tab, add it to novedades.json.","nf-sent":n=>`Sent to ${n} ${n===1?"device":"devices"}.`,"tab-avisos":"Alerts",avT:"Alerts",avRead:"Mark as read","av-all":"All","av-team":"Team","av-news":"News","av-todo":"To do","av-you":"You","av-iatf":(w,n)=>`${w} uploaded the FTAI: ${n} ${n===1?"animal":"animals"}`,"av-tacto":(w,n)=>`${w} uploaded the preg check: ${n} ${n===1?"cow":"cows"} updated`,"av-res":(w,n)=>`${w} marked the preg check of ${n} ${n===1?"cow":"cows"} by hand`,"av-rain":(w,n)=>`${w} logged ${n} mm of rain`,"av-h":n=>`${n} h ago`,"av-see":"View","av-more":"Read more","av-empty":"No alerts yet. When someone on the team uploads an FTAI, a preg check or rain, it shows up here.","push-t":"Phone notifications","push-why":"Get notified when someone on the team uploads an FTAI, a preg check or rain, plus news from GauchoAI, Livestock and SENASA, even with the app closed.","push-on":"Turn on notifications","push-off":"Turn off on this device","push-yes":"Notifications are on for this device.","push-denied":"Notification permission wasn't granted.","push-blocked":"Notifications are blocked for this site. Turn them on in your browser or phone settings.","push-fail":"Couldn't turn them on","push-ios":"On iPhone: first add GauchoAI to your Home Screen (Share → Add to Home Screen), open it from that icon and come back to this tab to turn on notifications.","push-na":"This browser doesn't support notifications.","push-local":"While the app is open in the background it alerts you of new activity. Getting them with the app closed needs the online version with accounts.","push-locon":"Alerts are on in this browser.","push-claude":"Phone notifications work on your website with accounts, not inside Claude. You still see team alerts here."});
 Object.assign(T.pt,{"nf-t":"Enviar uma novidade a todos","nf-title":"Título","nf-body":"Texto (máx. 300 caracteres)","nf-send":"Enviar notificação","nf-note":"Chega como notificação para todos que ativaram. Para ficar também na aba Avisos, adicione em novedades.json.","nf-sent":n=>`Enviada para ${n} ${n===1?"aparelho":"aparelhos"}.`,"tab-avisos":"Avisos",avT:"Avisos",avRead:"Marcar como lido","av-all":"Tudo","av-team":"Equipe","av-news":"Novidades","av-todo":"Para fazer","av-you":"Você","av-iatf":(w,n)=>`${w} carregou a IATF: ${n} ${n===1?"animal":"animais"}`,"av-tacto":(w,n)=>`${w} carregou o diagnóstico: ${n} ${n===1?"vaca atualizada":"vacas atualizadas"}`,"av-res":(w,n)=>`${w} marcou à mão o diagnóstico de ${n} ${n===1?"vaca":"vacas"}`,"av-rain":(w,n)=>`${w} registrou ${n} mm de chuva`,"av-h":n=>`há ${n} h`,"av-see":"Ver","av-more":"Ler mais","av-empty":"Ainda não há avisos. Quando alguém da equipe carregar uma IATF, um diagnóstico ou uma chuva, aparece aqui.","push-t":"Notificações no celular","push-why":"Avisa quando alguém da equipe carrega uma IATF, um diagnóstico ou uma chuva, e as novidades do GauchoAI, Livestock e SENASA, mesmo com o app fechado.","push-on":"Ativar notificações","push-off":"Desativar neste aparelho","push-yes":"Notificações ativadas neste aparelho.","push-denied":"A permissão de notificações não foi dada.","push-blocked":"As notificações estão bloqueadas para este site. Ative nos ajustes do navegador ou do celular.","push-fail":"Não foi possível ativar","push-ios":"No iPhone: primeiro adicione o GauchoAI à Tela de Início (Compartilhar → Adicionar à Tela de Início), abra por esse ícone e volte a esta aba para ativar as notificações.","push-na":"Este navegador não aceita notificações.","push-local":"Com o app aberto em segundo plano, avisa o que há de novo. Para receber com o app fechado é preciso a versão on-line com contas.","push-locon":"Avisos ativados neste navegador.","push-claude":"As notificações no celular funcionam no seu site com contas, não dentro do Claude. Aqui você vê os avisos da equipe mesmo assim."});
+Object.assign(T.es,{"pes-anim":"animales",cancel:"Cancelar",pesT:"Pesadas",pesS:"Cargá pesadas a mano, escaneando o importando el archivo de cualquier balanza o bastón lector (Tru-Test, Allflex, Gallagher y otros). GauchoAI calcula la ganancia diaria y une cada caravana electrónica con su caravana visual.",pesNew:"+ Nueva pesada",pesImp:"Importar archivo de balanza o bastón",scan:"Escanear",pesT1:"Pesada","pes-name":"Nombre","pes-name-ph":"Ej: Terneros destete","pes-tag":"Caravana","pes-tag-ph":"Escaneá o escribí","pes-add":"Agregar","pes-del":"Eliminar pesada","pes-eid-known":v=>`Caravana electrónica de la ${v}`,"pes-eid-new":"Caravana electrónica nueva: podés escribir la visual en la ficha después.","pes-upd":v=>`${v} ya estaba: actualicé el peso.`,"pes-k-n":"pesadas","pes-k-avg":"kg promedio","pes-k-adg":"kg/día promedio","pes-k-eid":"con caravana electrónica","pes-k-range":"kg mín–máx","pes-avg":"promedio","pes-idonly":"solo lectura de caravanas","pes-day":"día","pes-none":"Todavía no hay pesadas.","pes-empty":"Escaneá o escribí la primera caravana y su peso.","pes-noeid":"sin caravana electrónica","pes-untitled":"Pesada","pes-default":"Pesada","pes-default-id":"Lectura","imp-t":"Revisá las columnas","imp-s":f=>`Archivo: ${f}. Detecté las columnas solo; si alguna está mal, cambiala.`,"imp-skip":"No importar","imp-eid":"Caravana electrónica","imp-tag":"Caravana visual","imp-kg":"Peso (kg)","imp-col":"Columna","imp-multi":n=>`El archivo tiene ${n} fechas: se crea una pesada por fecha.`,"imp-onedate":d=>`Fecha de la pesada: ${d}.`,"imp-need":"Elegí al menos una columna de caravana (electrónica o visual).","imp-sum":(n,k,l)=>`${n} animales · ${k} con peso · ${l} con caravana electrónica y visual.`,"imp-go":n=>`Importar ${n}`,"imp-done":(n,m)=>`Importados ${n} animales${m>1?` en ${m} pesadas`:""}.`,"imp-bad":"No pude leer ese archivo. Exportalo como CSV desde el programa de la balanza o del bastón.","sc-t":"Escanear caravana","sc-t-tacto":"Tacto escaneando","sc-s":"Con un bastón lector en modo teclado, escaneá y la caravana se escribe sola. También podés escribirla a mano.","sc-ph":"Caravana visual o electrónica","sc-nf":v=>`${v} no está en esta ronda.`,"sc-nf-r":v=>`No encontré ${v} en el rodeo.`,"sc-add":"Agregar a la ronda","sc-ok":(a,b)=>`✓ ${a}: ${b}. Escaneá la siguiente.`,"sc-count":n=>`${n} ${n===1?"vaca marcada":"vacas marcadas"} en esta tanda.`,"r-w":"Pesos","r-lastw":(kg,g)=>`Último peso ${kg} kg`+(g!=null?` · ${g>0?"+":""}${g} kg/día`:""),"r-eid":"Caravana electrónica","av-pes":(w,n)=>`${w} cargó una pesada: ${n} ${n===1?"animal":"animales"}`,"av-pes-me":n=>`Cargaste una pesada: ${n} ${n===1?"animal":"animales"}`});
+Object.assign(T.en,{"pes-anim":"animals",cancel:"Cancel",pesT:"Weighings",pesS:"Record weighings by hand, by scanning, or by importing the file from any scale or stick reader (Tru-Test, Allflex, Gallagher and others). GauchoAI works out daily gain and links each electronic tag to its visual tag.",pesNew:"+ New weighing",pesImp:"Import scale or reader file",scan:"Scan",pesT1:"Weighing","pes-name":"Name","pes-name-ph":"E.g. Weaned calves","pes-tag":"Tag","pes-tag-ph":"Scan or type","pes-add":"Add","pes-del":"Delete weighing","pes-eid-known":v=>`Electronic tag of ${v}`,"pes-eid-new":"New electronic tag: you can add the visual tag in the record later.","pes-upd":v=>`${v} was already there: weight updated.`,"pes-k-n":"weighings","pes-k-avg":"avg kg","pes-k-adg":"avg kg/day","pes-k-eid":"with electronic tag","pes-k-range":"kg min–max","pes-avg":"avg","pes-idonly":"tag reading only","pes-day":"day","pes-none":"No weighings yet.","pes-empty":"Scan or type the first tag and its weight.","pes-noeid":"no electronic tag","pes-untitled":"Weighing","pes-default":"Weighing","pes-default-id":"Reading","imp-t":"Check the columns","imp-s":f=>`File: ${f}. I detected the columns automatically; change any that are wrong.`,"imp-skip":"Don't import","imp-eid":"Electronic tag","imp-tag":"Visual tag","imp-kg":"Weight (kg)","imp-col":"Column","imp-multi":n=>`The file has ${n} dates: one weighing per date.`,"imp-onedate":d=>`Weighing date: ${d}.`,"imp-need":"Pick at least one tag column (electronic or visual).","imp-sum":(n,k,l)=>`${n} animals · ${k} with weight · ${l} with electronic and visual tag.`,"imp-go":n=>`Import ${n}`,"imp-done":(n,m)=>`Imported ${n} animals${m>1?` in ${m} weighings`:""}.`,"imp-bad":"I couldn't read that file. Export it as CSV from the scale or reader software.","sc-t":"Scan tag","sc-t-tacto":"Preg check by scanning","sc-s":"With a stick reader in keyboard mode, scan and the tag types itself. You can also type it.","sc-ph":"Visual or electronic tag","sc-nf":v=>`${v} isn't in this round.`,"sc-nf-r":v=>`Couldn't find ${v} in the herd.`,"sc-add":"Add to the round","sc-ok":(a,b)=>`✓ ${a}: ${b}. Scan the next one.`,"sc-count":n=>`${n} ${n===1?"cow":"cows"} marked in this batch.`,"r-w":"Weights","r-lastw":(kg,g)=>`Last weight ${kg} kg`+(g!=null?` · ${g>0?"+":""}${g} kg/day`:""),"r-eid":"Electronic tag","av-pes":(w,n)=>`${w} uploaded a weighing: ${n} ${n===1?"animal":"animals"}`});
+Object.assign(T.pt,{"pes-anim":"animais",cancel:"Cancelar",pesT:"Pesagens",pesS:"Lance pesagens à mão, escaneando ou importando o arquivo de qualquer balança ou bastão leitor (Tru-Test, Allflex, Gallagher e outros). O GauchoAI calcula o ganho diário e une cada brinco eletrônico ao brinco visual.",pesNew:"+ Nova pesagem",pesImp:"Importar arquivo de balança ou bastão",scan:"Escanear",pesT1:"Pesagem","pes-name":"Nome","pes-name-ph":"Ex: Bezerros desmama","pes-tag":"Brinco","pes-tag-ph":"Escaneie ou digite","pes-add":"Adicionar","pes-del":"Excluir pesagem","pes-eid-known":v=>`Brinco eletrônico de ${v}`,"pes-eid-new":"Brinco eletrônico novo: dá para escrever o visual na ficha depois.","pes-upd":v=>`${v} já estava: atualizei o peso.`,"pes-k-n":"pesagens","pes-k-avg":"kg médio","pes-k-adg":"kg/dia médio","pes-k-eid":"com brinco eletrônico","pes-k-range":"kg mín–máx","pes-avg":"média","pes-idonly":"só leitura de brincos","pes-day":"dia","pes-none":"Ainda não há pesagens.","pes-empty":"Escaneie ou digite o primeiro brinco e o peso.","pes-noeid":"sem brinco eletrônico","pes-untitled":"Pesagem","pes-default":"Pesagem","pes-default-id":"Leitura","imp-t":"Confira as colunas","imp-s":f=>`Arquivo: ${f}. Detectei as colunas sozinho; se alguma estiver errada, troque.`,"imp-skip":"Não importar","imp-eid":"Brinco eletrônico","imp-tag":"Brinco visual","imp-kg":"Peso (kg)","imp-col":"Coluna","imp-multi":n=>`O arquivo tem ${n} datas: uma pesagem por data.`,"imp-onedate":d=>`Data da pesagem: ${d}.`,"imp-need":"Escolha pelo menos uma coluna de brinco (eletrônico ou visual).","imp-sum":(n,k,l)=>`${n} animais · ${k} com peso · ${l} com brinco eletrônico e visual.`,"imp-go":n=>`Importar ${n}`,"imp-done":(n,m)=>`Importados ${n} animais${m>1?` em ${m} pesagens`:""}.`,"imp-bad":"Não consegui ler esse arquivo. Exporte como CSV pelo programa da balança ou do bastão.","sc-t":"Escanear brinco","sc-t-tacto":"Diagnóstico escaneando","sc-s":"Com um bastão leitor em modo teclado, escaneie e o brinco é digitado sozinho. Também dá para digitar.","sc-ph":"Brinco visual ou eletrônico","sc-nf":v=>`${v} não está nesta rodada.`,"sc-nf-r":v=>`Não encontrei ${v} no rebanho.`,"sc-add":"Adicionar à rodada","sc-ok":(a,b)=>`✓ ${a}: ${b}. Escaneie o próximo.`,"sc-count":n=>`${n} ${n===1?"vaca marcada":"vacas marcadas"} nesta leva.`,"r-w":"Pesos","r-lastw":(kg,g)=>`Último peso ${kg} kg`+(g!=null?` · ${g>0?"+":""}${g} kg/dia`:""),"r-eid":"Brinco eletrônico","av-pes":(w,n)=>`${w} carregou uma pesagem: ${n} ${n===1?"animal":"animais"}`});
 T.es.tour[0]=["Bienvenido a GauchoAI","Tu mano derecha en el campo. Abajo tenés las pestañas: Inicio (agenda del día), Libreta (IATF y tacto), Informe, Rodeo (fichas por animal y SENASA) y Campo (clima, lluvias y lotes)."];
 T.en.tour[0]=["Welcome to GauchoAI","Your right hand on the ranch. The tabs: Home (today's to-dos), Log (FTAI and checks), Report, Herd (records per animal and SENASA) and Farm (weather, rain and fields)."];
 T.pt.tour[0]=["Bem-vindo ao GauchoAI","Seu braço direito no campo. As abas: Início (agenda do dia), Caderneta (IATF e diagnóstico), Relatório, Rebanho (fichas por animal e SENASA) e Campo (clima, chuvas e talhões)."];
@@ -629,7 +659,7 @@ function applyLang(){
   ["es","en","pt"].forEach(l=>$("l-"+l).setAttribute("aria-pressed",lang===l));
   document.querySelectorAll(".stack td").forEach(td=>td.removeAttribute("data-l"));
   modeText();renderRounds();renderRows();renderUnm();setDbNote();renderTeamCard();renderAuthors();renderSenasa();
-  syncFlag();if(est){renderHome();if(curTab==="rodeo")renderRodeo();if(curTab==="campo"){renderCampo();renderWx()}if(curTab==="avisos")renderAvisos()}
+  syncFlag();if(est){renderHome();if(curTab==="rodeo"){renderRodeo();renderPes()}if(curTab==="campo"){renderCampo();renderWx()}if(curTab==="avisos")renderAvisos()}
   if(!$("m-onb").hidden)renderOnb();if(!$("m-auth").hidden&&sb)renderAuth();if(!$("m-team").hidden)renderTeam();if(!$("m-tour").hidden)renderTour();
 }
 function setLang(l){lang=l;try{localStorage.setItem("gaucho-lang",l)}catch(e){}applyLang()}
@@ -640,7 +670,7 @@ function rateOf(r){const rows=r.rows||[];const p=rows.filter(x=>x.result==="pre�
 function renderRounds(){
   const list=vis().sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.updated||0)-(a.updated||0));
   $("rounds").innerHTML=list.map(r=>{const n=(r.rows||[]).length,rt=rateOf(r);return `<li><button data-id="${esc(r.id)}" aria-current="${!!(cur&&r.id===cur.id)}">${esc(r.name||t("untitled"))}<small>${esc(fmt(r.date))} · ${n} ${esc(t("animals"))}${rt?" · "+rt.pc+"%":""}${memName(r.createdBy)?" · "+esc(t("by2")+" "+memName(r.createdBy)):""}</small></button></li>`}).join("");
-  renderHist();if(est&&curTab==="inicio")renderHome();if(est&&curTab==="rodeo")renderRodeo();
+  renderHist();if(est&&curTab==="inicio")renderHome();if(est&&curTab==="rodeo"){renderRodeo();renderPes();if(pesCur&&!$("m-pes").hidden){const f=rounds.find(r=>r.id===pesCur.id);if(f&&f!==pesCur){pesCur=f;renderPesRows()}}}
   if(est){updateBadge();if(curTab==="avisos")renderAvisos()}
 }
 function renderHist(){
@@ -923,7 +953,7 @@ $("wa").onclick=()=>{
 };
 
 /* ---------- backup ---------- */
-$("bk").onclick=async()=>{flush();const name="gauchoai-copia-"+today()+".json",data=JSON.stringify({app:"gauchoai",v:3,est,rounds:vis().concat(campoDoc()?[campoDoc()]:[])},null,1);
+$("bk").onclick=async()=>{flush();const name="gauchoai-copia-"+today()+".json",data=JSON.stringify({app:"gauchoai",v:3,est,rounds:vis().concat(campoDoc()?[campoDoc()]:[]).concat(pesDocs())},null,1);
   if(downloads){try{await downloads.save({filename:name,data:new Blob([data],{type:"application/json"})});return}catch(e){}}
   if(!inClaude){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));a.download=name;document.body.append(a);a.click();a.remove();return}
   copyText(data)};
@@ -933,7 +963,7 @@ $("bkin").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)r
   const ok=j.rounds.filter(r=>r&&typeof r.id==="string"&&(Array.isArray(r.rows)||r.kind==="campo"));if(est)ok.forEach(r=>{r.estId=est.code;if(r.kind==="campo")r.id="campo-"+est.code});
   for(const r of ok){const i=rounds.findIndex(x=>x.id===r.id);if(i<0)rounds.push(r);else rounds[i]=r;
     if(online()){try{const {id,...body}=r;await db.collection("rondas").doc(id).set(body)}catch(x){}}}
-  if(!online())saveLocal();renderRounds();const fr=ok.find(r=>r.kind!=="campo");if(fr)open(clone(fr));toast(tf("restored",ok.length))};
+  if(!online())saveLocal();renderRounds();const fr=ok.find(r=>!r.kind);if(fr)open(clone(fr));toast(tf("restored",ok.length))};
 
 /* ---------- permissions ---------- */
 const PERMS=["ver_rondas","editar","ver_informe","ver_costos","exportar","admin_equipo"];
@@ -1041,7 +1071,7 @@ async function saveEst(){est.updated=Date.now();
   if(online()){const {code,online:_o,...body}=est;try{await db.doc("establecimientos/"+code).set(body)}catch(e){toast(t("cantSave"))}}
   else saveLocalEst(est);
   renderTeamCard()}
-const vis=()=>(est?rounds.filter(r=>r.estId===est.code):rounds).filter(r=>r.kind!=="campo");
+const vis=()=>(est?rounds.filter(r=>r.estId===est.code):rounds).filter(r=>!r.kind);
 const memName=id=>{const m=est&&id&&est.members.find(x=>x.id===id);return m?m.name:""};
 const initials=n=>String(n||"?").trim().split(/\s+/).map(w=>w[0]||"").slice(0,2).join("").toUpperCase()||"?";
 const COLORS=["#0b7d2a","#1f6f8b","#8a5a12","#7b3f8c","#b3412c","#2d5a3a"];
@@ -1293,7 +1323,7 @@ function go(tab,noHash){if(!TABS.includes(tab))tab="inicio";curTab=tab;
   document.querySelectorAll(".view").forEach(v=>{v.hidden=v.dataset.view!==tab});
   document.querySelectorAll(".tab").forEach(b=>{if(b.dataset.tab===tab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
   if(!noHash&&location.hash!=="#"+tab){try{history.replaceState(null,"","#"+tab)}catch(e){location.hash=tab}}
-  if(tab==="inicio")renderHome();if(tab==="rodeo"){renderRodeo();renderSenasa()}if(tab==="campo"){renderCampo();renderWx()}if(tab==="avisos")renderAvisos();if(tab==="informe"){renderReport();renderHist()}
+  if(tab==="inicio")renderHome();if(tab==="rodeo"){renderRodeo();renderPes();renderSenasa()}if(tab==="campo"){renderCampo();renderWx()}if(tab==="avisos")renderAvisos();if(tab==="informe"){renderReport();renderHist()}
   window.scrollTo({top:0})}
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>go(b.dataset.tab));
 addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(TABS.includes(h)&&h!==curTab)go(h,true)});
@@ -1353,19 +1383,24 @@ function animals(){
   vis().slice().sort((a,b)=>(a.date||"").localeCompare(b.date||"")).forEach(r=>(r.rows||[]).forEach(x=>{const k=norm(x.tag);if(!k)return;
     const a=m.get(k)||{tag:x.tag,cat:x.category,hist:[]};a.tag=x.tag;a.cat=x.category||a.cat;
     a.hist.push({rid:r.id,round:r.name||t("untitled"),date:x.date||r.date||"",bull:x.bull||"",result:x.result,calv:calvOf({...x,date:x.date||r.date})});m.set(k,a)}));
-  return [...m.values()].map(a=>{const last=a.hist[a.hist.length-1],v=a.hist.filter(h=>h.result==="vacía").length,p=a.hist.filter(h=>h.result==="preñada").length;return{...a,last,v,p,cull:v>=2}});
+  weightsMap().forEach((w,k)=>{let a=m.get(k);if(!a){a={tag:w.tag,cat:"",hist:[]};m.set(k,a)}a.w=w.w;a.adg=w.adg;a.eid=w.eid});
+  return [...m.values()].map(a=>{const last=a.hist[a.hist.length-1]||null,v=a.hist.filter(h=>h.result==="vacía").length,p=a.hist.filter(h=>h.result==="preñada").length;return{...a,w:a.w||[],last,v,p,cull:v>=2}});
 }
 function renderRodeo(){
-  const all=animals(),q=$("rq").value.trim().toLowerCase();
-  const F={all:()=>true,p:a=>a.last.result==="preñada",v:a=>a.last.result==="vacía",pe:a=>a.last.result==="pendiente",cull:a=>a.cull};
+  const all=animals(),q=$("rq").value.trim().toLowerCase(),qe=extractEID(q);
+  const R=a=>a.last?a.last.result:"";
+  const F={all:()=>true,p:a=>R(a)==="preñada",v:a=>R(a)==="vacía",pe:a=>R(a)==="pendiente",cull:a=>a.cull};
   const cnt=k=>all.filter(F[k]).length;
   $("rfilt").innerHTML=[["all","rf-all"],["p","rf-p"],["v","rf-v"],["pe","rf-pe"],["cull","rf-cull"]].map(([k,l])=>`<button data-rf="${k}" aria-pressed="${rfilt===k}">${esc(t(l))}<span>${cnt(k)}</span></button>`).join("");
   $("rfilt").querySelectorAll("[data-rf]").forEach(b=>b.onclick=()=>{rfilt=b.dataset.rf;renderRodeo()});
-  const list=all.filter(F[rfilt]).filter(a=>!q||a.tag.toLowerCase().includes(q)).sort((a,b)=>b.cull-a.cull||a.tag.localeCompare(b.tag,undefined,{numeric:true}));
+  const list=all.filter(F[rfilt]).filter(a=>!q||a.tag.toLowerCase().includes(q)||(a.eid&&(qe?a.eid===qe:a.eid.includes(q)))).sort((a,b)=>b.cull-a.cull||String(a.tag).localeCompare(String(b.tag),undefined,{numeric:true}));
   if(!all.length){$("rlist").innerHTML=`<p class="empty">${esc(t("r-none"))}</p>`;return}
   const show=list.slice(0,150);
-  $("rlist").innerHTML=show.map(a=>`<details class="ficha"><summary><span class="tg">${esc(a.tag)}</span><span class="ai"><b>${esc(t(a.cat))}${a.cull?` <span class="pill r-vacía">${esc(t("r-cull"))}</span>`:""}</b><small>${esc(tf("r-serv",a.hist.length,a.p))}</small></span><span class="pill r-${esc(a.last.result)}">${esc(t(a.last.result))}</span></summary>
-<div class="fbody"><table><thead><tr><th>${esc(t("date"))}</th><th>${esc(t("r-round"))}</th><th class="c-det">${esc(t("c-bull"))}</th><th>${esc(t("c-res"))}</th><th class="c-det">${esc(t("c-calv"))}</th></tr></thead><tbody>${a.hist.slice().reverse().map(h=>`<tr><td>${esc(fmt(h.date))}</td><td>${esc(h.round)}</td><td class="c-det">${esc(h.bull)}</td><td><span class="pill r-${esc(h.result)}">${esc(t(h.result))}</span></td><td class="c-det">${esc(fmt(h.calv))}</td></tr>`).join("")}</tbody></table></div></details>`).join("")+(list.length>show.length?`<p class="note">${esc(tf("r-more",show.length,list.length))}</p>`:"")+(!list.length?`<p class="note">—</p>`:"");
+  $("rlist").innerHTML=show.map(a=>{const lw=a.w.length?a.w[a.w.length-1]:null,lwT=lw?tf("r-lastw",r1(lw.kg),a.adg!=null?r2(a.adg):null):"";
+    const sub=a.hist.length?tf("r-serv",a.hist.length,a.p)+(lw?" · "+lwT:""):lwT;
+    return `<details class="ficha"><summary><span class="tg">${esc(a.tag)}</span><span class="ai"><b>${esc(a.cat?t(a.cat):(a.eid||""))}${a.cull?` <span class="pill r-vacía">${esc(t("r-cull"))}</span>`:""}</b><small>${esc(sub)}</small></span>${a.last?`<span class="pill r-${esc(a.last.result)}">${esc(t(a.last.result))}</span>`:lw?`<span class="pill">${Math.round(lw.kg)} kg</span>`:""}</summary>
+<div class="fbody">${a.eid?`<p class="note" style="margin:0 0 8px">${esc(t("r-eid"))}: <b>${esc(a.eid)}</b></p>`:""}${a.hist.length?`<table><thead><tr><th>${esc(t("date"))}</th><th>${esc(t("r-round"))}</th><th class="c-det">${esc(t("c-bull"))}</th><th>${esc(t("c-res"))}</th><th class="c-det">${esc(t("c-calv"))}</th></tr></thead><tbody>${a.hist.slice().reverse().map(h=>`<tr><td>${esc(fmt(h.date))}</td><td>${esc(h.round)}</td><td class="c-det">${esc(h.bull)}</td><td><span class="pill r-${esc(h.result)}">${esc(t(h.result))}</span></td><td class="c-det">${esc(fmt(h.calv))}</td></tr>`).join("")}</tbody></table>`:""}
+${a.w.length?`<h3 class="avh" style="margin-top:10px">${esc(t("r-w"))}</h3><table><tbody>${a.w.slice().reverse().map((w,i,arr)=>{const pr=arr[i+1];const d=pr?daysBetween(pr.date,w.date):0,g=pr&&d>0?(w.kg-pr.kg)/d:null;return `<tr><td>${esc(fmt(w.date))}</td><td><b>${r1(w.kg)} kg</b></td><td>${g!=null?`<span class="${g<0?"badc":"okc"}">${g>0?"+":""}${r2(g)} kg/${esc(t("pes-day"))}</span>`:""}</td></tr>`}).join("")}</tbody></table>`:""}</div></details>`}).join("")+(list.length>show.length?`<p class="note">${esc(tf("r-more",show.length,list.length))}</p>`:"");
 }
 $("rq").addEventListener("input",renderRodeo);
 
@@ -1534,7 +1569,7 @@ function getSeen(){try{const v=localStorage.getItem(seenKey());if(v)return +v;co
 function setSeen(){try{localStorage.setItem(seenKey(),Date.now())}catch(e){}}
 function avisoItems(){
   const items=[];if(!est)return items;
-  vis().concat(campoDoc()?[campoDoc()]:[]).forEach(r=>(r.log||[]).forEach(e=>items.push({k:"ev",id:e.id,at:e.at,mine:!!(me&&e.by===me.id),who:memName(e.by)||e.name||"?",type:e.type,n:e.n,round:r.kind==="campo"?"":(r.name||t("untitled")),rid:r.kind==="campo"?null:r.id})));
+  vis().concat(campoDoc()?[campoDoc()]:[]).concat(pesDocs()).forEach(r=>(r.log||[]).forEach(e=>items.push({k:"ev",kind:r.kind||"",id:e.id,at:e.at,mine:!!(me&&e.by===me.id),who:memName(e.by)||e.name||"?",type:e.type,n:e.n,round:r.kind==="campo"?"":(r.name||t(r.kind==="pesada"?"pes-untitled":"untitled")),rid:r.kind==="campo"?null:r.id})));
   NEWS.concat(remoteNews).forEach(x=>items.push({k:"news",id:x.id,at:Date.parse(x.date+"T12:00:00")||0,src:x.src||"GauchoAI",title:tx(x.title),body:tx(x.body),link:x.link}));
   return items.sort((a,b)=>b.at-a.at).slice(0,80);
 }
@@ -1562,7 +1597,7 @@ function renderAvisos(){
   $("av-list").innerHTML=items.length?items.map((i,j)=>{const nw=!i.mine&&i.at>seen;
     if(i.k==="news")return `<li class="avi news${nw?" new":""}"><span class="avsrc s-${esc(i.src.toLowerCase())}">${esc(i.src)}</span><div><b>${esc(i.title)}</b><p>${esc(i.body)}</p><small>${esc(agoTxt(i.at))}${i.link&&/^https?:\/\//.test(i.link)?` · <a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(t("av-more"))}</a>`:""}</small></div></li>`;
     return `<li class="avi${nw?" new":""}"><span class="avic t-${esc(i.type)}" aria-hidden="true"></span><div><b>${esc(evText(i))}</b><small>${esc([i.round,agoTxt(i.at)].filter(Boolean).join(" · "))}</small></div><button class="btn sm" data-avg="${j}">${esc(t("av-see"))}</button></li>`}).join(""):`<li class="note" style="list-style:none">${esc(t("av-empty"))}</li>`;
-  $("av-list").querySelectorAll("[data-avg]").forEach(b=>b.onclick=()=>{const i=items[+b.dataset.avg];if(!i.rid){go("campo");return}const r=rounds.find(x=>x.id===i.rid);if(r){flush();open(clone(r))}go(i.type==="tacto"||i.type==="res"?"informe":"libreta")});
+  $("av-list").querySelectorAll("[data-avg]").forEach(b=>b.onclick=()=>{const i=items[+b.dataset.avg];if(!i.rid){go("campo");return}if(i.kind==="pesada"){go("rodeo");openPes(i.rid);return}const r=rounds.find(x=>x.id===i.rid);if(r){flush();open(clone(r))}go(i.type==="tacto"||i.type==="res"?"informe":"libreta")});
   setSeen();updateBadge();renderPush();
 }
 $("av-read").onclick=()=>{setSeen();renderAvisos()};
@@ -1598,9 +1633,156 @@ async function renderPush(){
     const {data,error}=await sb.functions.invoke("notificar",{body:{action:"news",title,body}});toast(error?t("push-fail")+" ("+error.message+")":tf("nf-sent",data&&data.sent||0));if(!error){$("nf-title").value="";$("nf-body").value=""}}}
   const off=$("push-off");if(off)off.onclick=async()=>{const s=await pushSub();if(s){try{await sb.from("push_subs").delete().eq("endpoint",s.endpoint)}catch(e){}await s.unsubscribe().catch(()=>{})}renderPush()};
 }
-function pushNotify(e,doc){if(!cloud||!sb||!est||!e||!["iatf","tacto","rain"].includes(e.type))return;
+function pushNotify(e,doc){if(!cloud||!sb||!est||!e||!["iatf","tacto","rain","pes"].includes(e.type))return;
   setTimeout(()=>{sb.functions.invoke("notificar",{body:{action:"event",est_code:est.code,type:e.type,n:e.n,round:doc.kind==="campo"?"":String(doc.name||"").slice(0,80)}}).catch(()=>{})},2500)}
 if(pushOk())pushSub().then(s=>{pushIsOn=!!s});
+/* ---------- pesadas, importación de balanza/bastón y escaneo ---------- */
+const extractEID=s=>{const m=String(s||"").replace(/[^\d ]/g," ").match(/(?:^|\D)(\d{3}) ?(\d{12})(?!\d)/);return m?m[1]+m[2]:""};
+const pesDocs=()=>est?rounds.filter(r=>r.kind==="pesada"&&r.estId===est.code).sort((a,b)=>(a.date||"").localeCompare(b.date||"")||(a.updated||0)-(b.updated||0)):[];
+function eidLinks(){const m=new Map();
+  vis().forEach(r=>(r.calves||[]).forEach(c=>{const e=extractEID(c.rfid);if(e&&c.visual)m.set(e,c.visual)}));
+  pesDocs().forEach(p=>(p.rows||[]).forEach(x=>{if(x.eid&&x.tag)m.set(x.eid,x.tag)}));return m}
+function resolveTag(v,L){L=L||eidLinks();const e=extractEID(v);if(e)return{eid:e,tag:L.get(e)||""};return{eid:"",tag:String(v||"").trim()}}
+const animalKey=(x,L)=>norm(x.tag||(x.eid&&L.get(x.eid))||x.eid);
+function saveDoc(d){d.updated=Date.now();clearTimeout(saveDoc["t"+d.id]);
+  saveDoc["t"+d.id]=setTimeout(async()=>{if(online()){const {id,...body}=d;try{await db.collection("rondas").doc(id).set(body)}catch(e){toast(t("cantSave"))}}else saveLocal()},500)}
+async function delDoc(d){rounds=rounds.filter(r=>r.id!==d.id);if(online()){try{await db.collection("rondas").doc(d.id).delete()}catch(e){}}else saveLocal()}
+const kgN=v=>{const n=parseFloat(String(v??"").replace(",","."));return isFinite(n)&&n>0?n:null};
+const r1=n=>Math.round(n*10)/10,r2=n=>Math.round(n*100)/100;
+const daysBetween=(a,b)=>Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/864e5);
+/* historial de pesos por animal */
+function weightsMap(){const L=eidLinks(),m=new Map();
+  pesDocs().forEach(p=>(p.rows||[]).forEach(x=>{const k=animalKey(x,L),kg=kgN(x.kg);if(!k)return;const a=m.get(k)||{tag:x.tag||L.get(x.eid)||x.eid,eid:"",w:[]};
+    if(x.eid)a.eid=x.eid;if(x.tag)a.tag=x.tag;if(kg&&isD(p.date))a.w.push({date:p.date,kg,pid:p.id});m.set(k,a)}));
+  m.forEach(a=>{a.w.sort((x,y)=>x.date.localeCompare(y.date));const n=a.w.length;if(n>=2){const d=daysBetween(a.w[n-2].date,a.w[n-1].date);if(d>0)a.adg=(a.w[n-1].kg-a.w[n-2].kg)/d}});
+  return m}
+function pesStats(p,W){W=W||weightsMap();const L=eidLinks(),ks=(p.rows||[]).map(x=>({x,kg:kgN(x.kg),k:animalKey(x,L)})).filter(o=>o.kg);
+  const n=ks.length,avg=n?ks.reduce((s,o)=>s+o.kg,0)/n:0;const g=[];
+  ks.forEach(o=>{const a=W.get(o.k);if(!a)return;const i=a.w.findIndex(w=>w.pid===p.id);if(i>0){const d=daysBetween(a.w[i-1].date,a.w[i].date);if(d>0)g.push((a.w[i].kg-a.w[i-1].kg)/d)}});
+  return{n,avg,min:n?Math.min(...ks.map(o=>o.kg)):0,max:n?Math.max(...ks.map(o=>o.kg)):0,adg:g.length?g.reduce((s,v)=>s+v,0)/g.length:null,ng:g.length,total:(p.rows||[]).length}}
+function renderPes(){
+  const box=$("pes-list");if(!box||!est)return;const P=pesDocs().slice().reverse(),W=weightsMap();
+  const last=P[0],st=last?pesStats(last,W):null;
+  $("pes-kpis").innerHTML=last?`<div class="kpi"><b>${P.length}</b>${esc(t("pes-k-n"))}</div><div class="kpi"><b>${st.n?Math.round(st.avg):"–"}</b>${esc(t("pes-k-avg"))}</div><div class="kpi"><b>${st.adg!=null?(st.adg>0?"+":"")+r2(st.adg):"–"}</b>${esc(t("pes-k-adg"))}</div><div class="kpi"><b>${[...W.values()].filter(a=>a.eid).length}</b>${esc(t("pes-k-eid"))}</div>`:"";
+  box.innerHTML=P.length?P.map(p=>{const s=pesStats(p,W);return `<li><button class="pesrow" data-pes="${esc(p.id)}"><span class="ai"><b>${esc(p.name||t("pes-untitled"))}</b><small>${esc(fmt(p.date))} · ${s.total} ${esc(t("pes-anim"))}${s.n?` · ${esc(t("pes-avg"))} ${Math.round(s.avg)} kg`:` · ${esc(t("pes-idonly"))}`}</small></span>${s.adg!=null?`<span class="adg ${s.adg<0?"badc":"okc"}">${s.adg>0?"+":""}${r2(s.adg)}<small>kg/${esc(t("pes-day"))}</small></span>`:""}<span class="chev" aria-hidden="true">›</span></button></li>`}).join(""):`<li class="note" style="list-style:none">${esc(t("pes-none"))}</li>`;
+  box.querySelectorAll("[data-pes]").forEach(b=>b.onclick=()=>openPes(b.dataset.pes));
+}
+function newPes(extra){const p={id:uid(),kind:"pesada",estId:est.code,name:"",date:today(),rows:[],createdBy:me?me.id:"",updated:Date.now(),...extra};rounds.push(p);return p}
+$("pes-new").onclick=()=>{if(!est)return;const p=newPes({});saveDoc(p);openPes(p.id,true)};
+/* editor de pesada */
+let pesCur=null,pesDel=false;
+function openPes(id,focus){
+  pesCur=rounds.find(r=>r.id===id);if(!pesCur)return;pesDel=false;const ed=can("editar"),M=$("m-pes");
+  M.innerHTML=`<div class="sheet"><button class="xbtn" id="ps-x" aria-label="${esc(t("close"))}">×</button>
+<h2 id="pes-t">${esc(t("pesT1"))}</h2>
+<div class="two"><label>${esc(t("pes-name"))}<input id="ps-name" value="${esc(pesCur.name||"")}" placeholder="${esc(t("pes-name-ph"))}"${ed?"":" disabled"}></label><label>${esc(t("date"))}<input type="date" id="ps-date" value="${esc(pesCur.date||"")}"${ed?"":" disabled"}></label></div>
+${ed?`<form class="psadd" id="ps-form" autocomplete="off"><label>${esc(t("pes-tag"))}<input id="ps-tag" inputmode="text" enterkeyhint="next" placeholder="${esc(t("pes-tag-ph"))}"></label><label>kg<input id="ps-kg" inputmode="decimal" enterkeyhint="done" placeholder="0"></label><button class="btn main" type="submit">${esc(t("pes-add"))}</button><small class="note" id="ps-hint"></small></form>`:""}
+<div class="kpis" id="ps-kpis"></div>
+<ul class="psrows" id="ps-rows"></ul>
+<div class="tools edfoot" style="justify-content:space-between">${ed?`<button class="btn danger" id="ps-del">${esc(t("pes-del"))}</button>`:"<span></span>"}<button class="btn main" id="ps-ok">${esc(t("ok"))}</button></div></div>`;
+  M.hidden=false;renderPesRows();
+  const close=()=>{M.hidden=true;pesCur=null;renderPes();if(curTab==="rodeo")renderRodeo()};
+  $("ps-x").onclick=close;$("ps-ok").onclick=close;M.onclick=e=>{if(e.target===M)close()};
+  if(!ed)return;
+  $("ps-name").oninput=e=>{pesCur.name=e.target.value;saveDoc(pesCur)};$("ps-date").onchange=e=>{pesCur.date=e.target.value;saveDoc(pesCur);renderPesRows()};
+  const tg=$("ps-tag"),kg=$("ps-kg"),L=eidLinks();
+  tg.oninput=()=>{const r=resolveTag(tg.value,L);$("ps-hint").textContent=r.eid?(r.tag?tf("pes-eid-known",r.tag):t("pes-eid-new")):""};
+  tg.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();if(tg.value.trim())kg.focus()}};
+  $("ps-form").onsubmit=e=>{e.preventDefault();const v=tg.value.trim();if(!v){tg.focus();return}const r=resolveTag(v,L);
+    const row={tag:r.tag,eid:r.eid,kg:kgN(kg.value)||""};
+    const k=animalKey(row,L),dup=pesCur.rows.findIndex(x=>animalKey(x,L)===k);
+    if(dup>=0){pesCur.rows[dup]={...pesCur.rows[dup],...row,tag:row.tag||pesCur.rows[dup].tag};toast(tf("pes-upd",row.tag||row.eid))}else pesCur.rows.push(row);
+    if(!pesCur.log||!pesCur.log.length)logEv("pes",pesCur.rows.length,pesCur);else{const l=pesCur.log[pesCur.log.length-1];l.n=pesCur.rows.length;l.at=Date.now()}
+    saveDoc(pesCur);tg.value="";kg.value="";$("ps-hint").textContent="";renderPesRows();tg.focus()};
+  $("ps-del").onclick=async()=>{if(!pesDel){pesDel=true;$("ps-del").textContent=t("sure");setTimeout(()=>{pesDel=false;const b=$("ps-del");if(b)b.textContent=t("pes-del")},4000);return}
+    const d=pesCur;M.hidden=true;pesCur=null;await delDoc(d);renderPes();renderRodeo();toast(t("deleted"),t("undo"),()=>{rounds.push(d);saveDoc(d);renderPes();renderRodeo()})};
+  if(focus)setTimeout(()=>tg.focus(),60);
+}
+function renderPesRows(){
+  if(!pesCur)return;const W=weightsMap(),L=eidLinks(),s=pesStats(pesCur,W),ed=can("editar");
+  $("ps-kpis").innerHTML=`<div class="kpi"><b>${s.total}</b>${esc(t("pes-anim"))}</div><div class="kpi"><b>${s.n?Math.round(s.avg):"–"}</b>${esc(t("pes-k-avg"))}</div><div class="kpi"><b>${s.n?Math.round(s.min)+"–"+Math.round(s.max):"–"}</b>${esc(t("pes-k-range"))}</div><div class="kpi"><b>${s.adg!=null?(s.adg>0?"+":"")+r2(s.adg):"–"}</b>${esc(t("pes-k-adg"))}</div>`;
+  const rows=pesCur.rows.map((x,i)=>({x,i})).reverse();
+  $("ps-rows").innerHTML=rows.length?rows.map(({x,i})=>{const a=W.get(animalKey(x,L));let g="";if(a){const j=a.w.findIndex(w=>w.pid===pesCur.id);if(j>0){const d=daysBetween(a.w[j-1].date,a.w[j].date);if(d>0){const v=(a.w[j].kg-a.w[j-1].kg)/d;g=`<small class="${v<0?"badc":"okc"}">${v>0?"+":""}${r2(v)} kg/${esc(t("pes-day"))}</small>`}}}
+    const lab=x.tag||L.get(x.eid)||(x.eid?"…"+x.eid.slice(-6):"—");return `<li><span class="tg">${esc(lab)}</span><span class="ai"><small>${x.eid?esc(x.eid):esc(t("pes-noeid"))}</small>${g}</span><input class="pskg" data-pk="${i}" inputmode="decimal" value="${esc(x.kg??"")}" placeholder="kg" aria-label="kg ${esc(x.tag||x.eid)}"${ed?"":" disabled"}>${ed?`<button class="del" data-pd="${i}" aria-label="${esc(t("del"))}">×</button>`:""}</li>`}).join(""):`<li class="note" style="list-style:none">${esc(t("pes-empty"))}</li>`;
+  $("ps-rows").querySelectorAll("[data-pk]").forEach(el=>el.onchange=()=>{pesCur.rows[+el.dataset.pk].kg=kgN(el.value)||"";saveDoc(pesCur);renderPesRows()});
+  $("ps-rows").querySelectorAll("[data-pd]").forEach(b=>b.onclick=()=>{const i=+b.dataset.pd,[x]=pesCur.rows.splice(i,1);saveDoc(pesCur);renderPesRows();const p=pesCur;toast(t("deleted"),t("undo"),()=>{p.rows.splice(i,0,x);saveDoc(p);if(pesCur===p)renderPesRows()})});
+}
+/* importación genérica */
+const COLS=["skip","eid","tag","kg","date","notes"];
+const hn=h=>String(h||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]/g,"");
+const HH={eid:/^(eid|rfid|electronic|electronica|electronico|chip|transponder|iso|caravanaelectronica|idelectronico|tagelectronico|eidnumber|eidtag|rfidtag|lid)/,tag:/^(vid|visual|caravana|caravanavisual|brinco|idv|managementtag|mgmt|tag|animal|animalid|id|rp|nro|numero|ident)/,kg:/^(peso|weight|kg|wt|liveweight|pesovivo|pesokg|weightkg|lw)/,date:/^(fecha|date|data|dia|day)/,notes:/^(obs|nota|note|comment|coment|remark)/};
+function dateParser(vals){let md=false;vals.forEach(v=>{const m=String(v).trim().match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/);if(m&&+m[2]>12)md=true});
+  return v=>{v=String(v||"").trim();let m=v.match(/^(\d{4})-(\d{2})-(\d{2})/);if(m)return `${m[1]}-${m[2]}-${m[3]}`;m=v.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/);if(!m)return "";
+    let d=+m[1],mo=+m[2];if(md)[d,mo]=[mo,d];const y=m[3].length===2?"20"+m[3]:m[3];if(mo<1||mo>12||d<1||d>31)return "";return `${y}-${String(mo).padStart(2,"0")}-${String(d).padStart(2,"0")}`}}
+function detectCols(rows){
+  const first=rows[0]||[],hasH=first.some(c=>/[a-z]{2}/i.test(c))&&!first.some(c=>extractEID(c))&&!first.some(c=>kgN(c)&&/^\s*\d+([.,]\d+)?\s*$/.test(c));
+  const data=hasH?rows.slice(1):rows,nc=Math.max(...rows.map(r=>r.length)),hdr=hasH?first:[];
+  const S=[];for(let j=0;j<nc;j++){const v=data.slice(0,300).map(r=>String(r[j]??"").trim()).filter(Boolean),n=v.length||1,h=hn(hdr[j]),dp=dateParser(v);
+    S.push({j,h,n:v.length,eid:v.filter(x=>extractEID(x)).length/n,kg:v.filter(x=>/^\d{1,4}([.,]\d+)?$/.test(x)&&kgN(x)>=15&&kgN(x)<=1600).length/n,dec:v.filter(x=>/[.,]\d/.test(x)).length/n,mean:v.reduce((s,x)=>s+(kgN(x)||0),0)/n,
+      date:v.filter(x=>dp(x)).length/n,tag:v.filter(x=>/^[A-Za-z0-9\-\/ ]{1,12}$/.test(x)&&!extractEID(x)).length/n,time:v.filter(x=>/^\d{1,2}:\d{2}/.test(x)).length/n,uniq:new Set(v).size/n})}
+  const map=Array(nc).fill("skip"),used=new Set(),take=(k,j)=>{if(j!=null&&!used.has(j)){map[j]=k;used.add(j)}};
+  ["eid","kg","date","notes","tag"].forEach(k=>{const c=S.find(s=>!used.has(s.j)&&s.n&&HH[k].test(s.h)&&!(k==="tag"&&s.eid>.6)&&!(k==="kg"&&s.kg<.5)&&!(k==="date"&&s.date<.5));if(c)take(k,c.j)});
+  if(!map.includes("eid")){const c=S.filter(s=>!used.has(s.j)&&s.eid>=.6).sort((a,b)=>b.eid-a.eid)[0];if(c)take("eid",c.j)}
+  if(!map.includes("date")){const c=S.filter(s=>!used.has(s.j)&&s.date>=.8&&s.time<.5)[0];if(c)take("date",c.j)}
+  const num=S.filter(s=>!used.has(s.j)&&s.kg>=.8);
+  if(!map.includes("kg")&&num.length){const c=num.slice().sort((a,b)=>(b.dec-a.dec)||(b.j-a.j))[0];if(num.length===1&&!map.includes("tag")&&S.some(s=>!used.has(s.j)&&s.j!==c.j&&s.tag>=.8)||num.length>=1)take("kg",c.j)}
+  if(!map.includes("tag")){const c=S.filter(s=>!used.has(s.j)&&s.tag>=.8&&s.time<.5&&s.date<.5&&(s.uniq>=.7||s.n<4))[0];if(c)take("tag",c.j)}
+  return{hasH,hdr,data,map,nc}
+}
+let impState=null;
+async function importDevice(file){
+  if(!file||!est)return;let rows;try{rows=parseCSV(await file.text())}catch(e){toast(t("imp-bad"));return}
+  if(!rows.length){toast(t("imp-bad"));return}
+  impState={...detectCols(rows),file:file.name,date:today(),name:""};renderImp();
+}
+function impResult(){const s=impState,col=k=>s.map.indexOf(k),dp=dateParser(s.data.map(r=>r[col("date")]||""));
+  const out=[];s.data.forEach(r=>{const g=k=>col(k)>=0?String(r[col(k)]??"").trim():"";const eid=extractEID(g("eid")),tag=g("tag"),kg=kgN(g("kg"));
+    if(!eid&&!tag)return;out.push({eid,tag,kg:kg&&kg<=2000?kg:"",date:col("date")>=0?dp(g("date")):"",notes:g("notes")})});return out}
+function renderImp(){
+  const s=impState,M=$("m-imp"),prev=s.data.slice(0,6),res=impResult(),dates=[...new Set(res.map(x=>x.date).filter(Boolean))].sort();
+  const lab={skip:t("imp-skip"),eid:t("imp-eid"),tag:t("imp-tag"),kg:t("imp-kg"),date:t("date"),notes:t("c-notes")};
+  M.innerHTML=`<div class="sheet wide"><button class="xbtn" id="im-x" aria-label="${esc(t("close"))}">×</button><h2>${esc(t("imp-t"))}</h2>
+<p class="note" style="margin:0">${esc(tf("imp-s",s.file))}</p>
+<div class="scroll"><table class="imptbl"><thead><tr>${Array.from({length:s.nc},(_,j)=>`<th><select data-ic="${j}" aria-label="${esc(t("imp-col"))} ${j+1}">${COLS.map(k=>`<option value="${k}"${s.map[j]===k?" selected":""}>${esc(lab[k])}</option>`).join("")}</select>${s.hasH?`<small>${esc(s.hdr[j]||"")}</small>`:""}</th>`).join("")}</tr></thead><tbody>${prev.map(r=>`<tr>${Array.from({length:s.nc},(_,j)=>`<td class="${s.map[j]==="skip"?"skipc":""}">${esc(r[j]??"")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+${s.map.includes("date")&&dates.length?`<p class="note" style="margin:0">${esc(dates.length>1?tf("imp-multi",dates.length):tf("imp-onedate",fmt(dates[0])))}</p>`:`<div class="two"><label>${esc(t("pes-name"))}<input id="im-name" value="${esc(s.name)}" placeholder="${esc(t("pes-name-ph"))}"></label><label>${esc(t("date"))}<input type="date" id="im-date" value="${esc(s.date)}"></label></div>`}
+<p class="note" style="margin:0">${esc(!s.map.includes("eid")&&!s.map.includes("tag")?t("imp-need"):tf("imp-sum",res.length,res.filter(x=>x.kg).length,res.filter(x=>x.eid&&x.tag).length))}</p>
+<div class="tools edfoot" style="justify-content:flex-end"><button class="btn" id="im-cancel">${esc(t("cancel"))}</button><button class="btn main" id="im-go"${res.length?"":" disabled"}>${esc(tf("imp-go",res.length))}</button></div></div>`;
+  M.hidden=false;const close=()=>{M.hidden=true;impState=null};
+  $("im-x").onclick=close;$("im-cancel").onclick=close;M.onclick=e=>{if(e.target===M)close()};
+  M.querySelectorAll("[data-ic]").forEach(sel=>sel.onchange=()=>{const j=+sel.dataset.ic,v=sel.value;if(v!=="skip"){const o=s.map.indexOf(v);if(o>=0)s.map[o]="skip"}s.map[j]=v;renderImp()});
+  if($("im-name")){$("im-name").oninput=e=>{s.name=e.target.value};$("im-date").onchange=e=>{s.date=e.target.value}}
+  $("im-go").onclick=()=>{const res=impResult(),groups=new Map();res.forEach(x=>{const d=x.date||s.date||today();if(!groups.has(d))groups.set(d,[]);groups.get(d).push(x)});
+    const LL=eidLinks();res.forEach(x=>{if(!x.tag&&x.eid&&LL.get(x.eid))x.tag=LL.get(x.eid)});
+    let made=0,last=null;groups.forEach((rows,d)=>{const hasKg=rows.some(x=>x.kg);const p=newPes({date:d,name:s.name||(hasKg?t("pes-default"):t("pes-default-id"))+" "+fmtS(d),source:s.file,rows:rows.map(({eid,tag,kg,notes})=>({eid,tag,kg,notes}))});logEv("pes",rows.length,p);saveDoc(p);made++;last=p});
+    close();renderPes();renderRodeo();renderSenasa&&renderSenasa();toast(tf("imp-done",res.length,made));if(made===1&&last)openPes(last.id)};
+}
+$("pesin").onchange=e=>{importDevice(e.target.files[0]);e.target.value=""};
+/* escaneo (lectores en modo teclado o a mano) */
+let scanCtx="rodeo",scanN=0;
+function openScan(ctx){scanCtx=ctx;scanN=0;const M=$("m-scan");
+  M.innerHTML=`<div class="sheet"><button class="xbtn" id="sc-x" aria-label="${esc(t("close"))}">×</button><h2>${esc(t(ctx==="tacto"?"sc-t-tacto":"sc-t"))}</h2>
+<p class="note" style="margin:0">${esc(t("sc-s"))}</p>
+<form id="sc-form" autocomplete="off"><input id="sc-in" class="scanin" inputmode="text" enterkeyhint="search" placeholder="${esc(t("sc-ph"))}" aria-label="${esc(t("sc-ph"))}"></form>
+<div id="sc-res" aria-live="polite"></div><p class="note" id="sc-count" style="margin:0"></p></div>`;
+  M.hidden=false;const close=()=>{M.hidden=true};$("sc-x").onclick=close;M.onclick=e=>{if(e.target===M)close()};
+  $("sc-form").onsubmit=e=>{e.preventDefault();scanHit($("sc-in").value)};setTimeout(()=>$("sc-in").focus(),60);
+}
+function scanHit(v){v=String(v||"").trim();if(!v)return;const L=eidLinks(),r=resolveTag(v,L),box=$("sc-res"),inp=$("sc-in");inp.value="";
+  const label=r.tag||r.eid;
+  if(scanCtx==="rodeo"){$("m-scan").hidden=true;$("rq").value=r.tag||r.eid;renderRodeo();const f=document.querySelector("#rlist details");if(f){f.open=true;f.scrollIntoView({block:"center"})}else toast(tf("sc-nf-r",label));return}
+  if(!cur){box.innerHTML="";return}
+  const keyT=norm(r.tag),i=cur.rows.findIndex(x=>(keyT&&norm(x.tag)===keyT)||(r.eid&&norm(x.tag)===norm(r.eid)));
+  if(i<0){box.innerHTML=`<div class="scbox miss"><b>${esc(tf("sc-nf",label))}</b>${can("editar")?`<button class="btn" id="sc-add">${esc(t("sc-add"))}</button>`:""}</div>`;
+    const b=$("sc-add");if(b)b.onclick=()=>{const x=blank();x.tag=r.tag||r.eid;x.date=cur.date||"";cur.rows.push(x);touch();renderRows();scanShow(cur.rows.length-1)};inp.focus();return}
+  scanShow(i);
+}
+function scanShow(i){const x=cur.rows[i],box=$("sc-res");
+  box.innerHTML=`<div class="scbox"><div class="schd"><span class="tg">${esc(x.tag)}</span><span class="ai"><b>${esc([t(x.category),x.bull].filter(Boolean).join(" · "))}</b><small>${esc(fmt(x.date))}</small></span></div>
+${can("editar")?`<div class="rq">${RES.map(v=>`<button type="button" class="${x.result===v?"on r-"+v:""}" data-sv="${v}">${esc(t(v))}</button>`).join("")}</div>`:`<span class="pill r-${esc(x.result)}">${esc(t(x.result))}</span>`}</div>`;
+  box.querySelectorAll("[data-sv]").forEach(b=>b.onclick=()=>{const v=b.dataset.sv;if(x.result!==v){x.result=v;if(v!=="pendiente"&&!x.tactoDate)x.tactoDate=today();if(v!=="pendiente")logEv("res",1);touch();renderRows();scanN++}
+    box.innerHTML=`<div class="scbox ok">${esc(tf("sc-ok",x.tag,t(v)))}</div>`;$("sc-count").textContent=tf("sc-count",scanN);$("sc-in").focus()});
+}
+$("scan-rodeo").onclick=()=>openScan("rodeo");$("scan-lib").onclick=()=>{if(!cur||!cur.rows.length){toast(t("noIatf"));return}openScan("tacto")};
 /* ---------- start ---------- */
 rounds=loadLocal();
 applyLang();

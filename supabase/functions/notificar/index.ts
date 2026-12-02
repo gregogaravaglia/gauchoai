@@ -26,16 +26,19 @@ const TXT: Record<string, Record<string, Fn>> = {
     iatf: (w, n) => `${w} cargó la IATF: ${n} ${n === 1 ? "animal" : "animales"}`,
     tacto: (w, n) => `${w} cargó el tacto: ${n} ${n === 1 ? "vaca actualizada" : "vacas actualizadas"}`,
     rain: (w, n) => `${w} registró ${n} mm de lluvia`,
+    pes: (w, n) => `${w} cargó una pesada: ${n} ${n === 1 ? "animal" : "animales"}`,
   },
   en: {
     iatf: (w, n) => `${w} uploaded the FTAI: ${n} ${n === 1 ? "animal" : "animals"}`,
     tacto: (w, n) => `${w} uploaded the preg check: ${n} ${n === 1 ? "cow" : "cows"} updated`,
     rain: (w, n) => `${w} logged ${n} mm of rain`,
+    pes: (w, n) => `${w} uploaded a weighing: ${n} ${n === 1 ? "animal" : "animals"}`,
   },
   pt: {
     iatf: (w, n) => `${w} carregou a IATF: ${n} ${n === 1 ? "animal" : "animais"}`,
     tacto: (w, n) => `${w} carregou o diagnóstico: ${n} ${n === 1 ? "vaca atualizada" : "vacas atualizadas"}`,
     rain: (w, n) => `${w} registrou ${n} mm de chuva`,
+    pes: (w, n) => `${w} carregou uma pesagem: ${n} ${n === 1 ? "animal" : "animais"}`,
   },
 };
 const clip = (s: unknown, n: number) => String(s ?? "").replace(/\s+/g, " ").trim().slice(0, n);
